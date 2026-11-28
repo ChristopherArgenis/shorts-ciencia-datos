@@ -386,6 +386,14 @@ Plan en `docs/plan-serie-intuicion-3d.md`; guiones en `docs/guiones-intuicion-1-
 > Simulamos 100,000 personas con la misma puntería: el 90 % de los peores mejoró y el 90 % de los mejores empeoró, sin que nadie las regañara. Animación 3D.
 **#:** #estadistica #psicologia #kahneman #cienciadedatos #shorts
 
+## Intuición 5: Tus amigos tienen más amigos que tú (3D)
+**Título:** Tus amigos tienen más amigos que tú
+**Miniatura:** `MiniIntuicion5-Amigos` → "3 VS 14"
+**Descripción:**
+> ¿Sientes que tus amigos tienen más amigos que tú? Probablemente es cierto, y a casi todos nos pasa: es la paradoja de la amistad (Scott Feld, 1991). Las personas populares aparecen en muchas listas de amigos, así que pesan de más en el promedio.
+> Simulamos una red de 1,000 personas: el 89 % tiene menos amigos que el promedio de sus amigos (4 contra 14). Simulación hecha en Python. Animación 3D.
+**#:** #estadistica #redes #psicologia #cienciadedatos #shorts
+
 ---
 
 # Serie: Matemáticas que sí usa un científico de datos (8 partes)
