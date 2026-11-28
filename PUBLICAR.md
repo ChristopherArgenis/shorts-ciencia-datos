@@ -378,6 +378,14 @@ Plan en `docs/plan-serie-intuicion-3d.md`; guiones en `docs/guiones-intuicion-1-
 > Es la falacia del jugador, también llamada falacia de Montecarlo. Probabilidad de la racha calculada en Python (≈ 1 en 137 millones contando el cero). Animación 3D.
 **#:** #probabilidad #estadistica #casino #cienciadedatos #shorts
 
+## Intuición 4: Regaños que "funcionan"… y es pura estadística (3D)
+**Título:** Regaños que "funcionan"… y es pura estadística
+**Miniatura:** `MiniIntuicion4-Regano` → "SUERTE, NO GRITOS"
+**Descripción:**
+> ¿Regañar funciona? Un instructor de vuelo notaba que tras gritar un mal intento el siguiente salía mejor, y tras felicitar uno bueno salía peor. Daniel Kahneman le mostró que era regresión a la media: después de un resultado extremo, el siguiente casi siempre vuelve al promedio, con regaño o sin él.
+> Simulamos 100,000 personas con la misma puntería: el 90 % de los peores mejoró y el 90 % de los mejores empeoró, sin que nadie las regañara. Animación 3D.
+**#:** #estadistica #psicologia #kahneman #cienciadedatos #shorts
+
 ---
 
 # Serie: Matemáticas que sí usa un científico de datos (8 partes)

@@ -26,6 +26,7 @@ import { AnilloMini } from "../shorts/astro/AgujeroNegro";
 import { MultitudMini } from "../shorts/intuicion/Positivo";
 import { PuertasMini } from "../shorts/intuicion/MontyHall";
 import { RuletaMini } from "../shorts/intuicion/Ruleta";
+import { ReganoMini } from "../shorts/intuicion/Regano";
 
 // Miniaturas verticales 1080×1920 para los Shorts.
 // Regla: máximo 3 palabras, distintas al título, legibles al tamaño del feed.
@@ -1932,6 +1933,26 @@ export const MiniIntuicion3: React.FC = () => (
     <AbsoluteFill style={{ alignItems: "center", paddingTop: 240 }}>
       <Grande size={190} color={C.ink}>
         ¿<span style={{ color: "#ff6b6b" }}>ROJO</span> AHORA?
+      </Grande>
+    </AbsoluteFill>
+  </AbsoluteFill>
+);
+
+export const MiniIntuicion4: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: "#10131c" }}>
+    <ReganoMini />
+    <AbsoluteFill
+      style={{
+        background:
+          "linear-gradient(#10131cee 0%, #10131c99 32%, transparent 50%)",
+      }}
+    />
+    <AbsoluteFill style={{ alignItems: "center", paddingTop: 230 }}>
+      <Grande size={200} color={C.yellow}>
+        SUERTE,
+      </Grande>
+      <Grande size={150} color={C.ink}>
+        NO GRITOS
       </Grande>
     </AbsoluteFill>
   </AbsoluteFill>
