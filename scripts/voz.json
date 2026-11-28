@@ -690,5 +690,14 @@
   "g5": "Cien mil personas, misma puntería, sin regaños: los peores mejoran y los mejores empeoran.",
   "g6": "Después de un extremo, casi todo vuelve al promedio: regresión a la media.",
   "g7": "Por eso parece que…"
+ },
+ "amigos": {
+  "a1": "Tus amigos tienen más amigos que tú… y a casi todos nos pasa.",
+  "a2": "No es que seas raro. Mira la red completa.",
+  "a3": "Casi todos tienen dos o tres. Unos pocos, muchísimos.",
+  "a4": "El truco: el popular aparece en ciento diecinueve listas.",
+  "a5": "Al promediar a tus amigos, los populares cuentan muchas veces.",
+  "a6": "En esta red, el ochenta y nueve por ciento tiene menos amigos que sus amigos.",
+  "a7": "Así que, si sientes que todos son más populares, recuerda:"
  }
 }

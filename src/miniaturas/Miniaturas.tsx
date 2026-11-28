@@ -27,6 +27,7 @@ import { MultitudMini } from "../shorts/intuicion/Positivo";
 import { PuertasMini } from "../shorts/intuicion/MontyHall";
 import { RuletaMini } from "../shorts/intuicion/Ruleta";
 import { ReganoMini } from "../shorts/intuicion/Regano";
+import { AmigosMini } from "../shorts/intuicion/Amigos";
 
 // Miniaturas verticales 1080×1920 para los Shorts.
 // Regla: máximo 3 palabras, distintas al título, legibles al tamaño del feed.
@@ -1953,6 +1954,24 @@ export const MiniIntuicion4: React.FC = () => (
       </Grande>
       <Grande size={150} color={C.ink}>
         NO GRITOS
+      </Grande>
+    </AbsoluteFill>
+  </AbsoluteFill>
+);
+
+export const MiniIntuicion5: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: "#0a0f1e" }}>
+    <AmigosMini />
+    <AbsoluteFill
+      style={{
+        background:
+          "linear-gradient(#0a0f1eee 0%, #0a0f1e99 30%, transparent 46%)",
+      }}
+    />
+    <AbsoluteFill style={{ alignItems: "center", paddingTop: 260 }}>
+      <Grande size={260} color={C.ink}>
+        <span style={{ color: "#ffd43b" }}>3</span> VS{" "}
+        <span style={{ color: "#4dabf7" }}>14</span>
       </Grande>
     </AbsoluteFill>
   </AbsoluteFill>

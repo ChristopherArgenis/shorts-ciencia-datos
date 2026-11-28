@@ -87,6 +87,7 @@ import { Positivo, TOTAL_POSITIVO } from "./shorts/intuicion/Positivo";
 import { MontyHall, TOTAL_MONTY } from "./shorts/intuicion/MontyHall";
 import { Ruleta, TOTAL_RULETA } from "./shorts/intuicion/Ruleta";
 import { Regano, TOTAL_REGANO } from "./shorts/intuicion/Regano";
+import { Amigos, TOTAL_AMIGOS } from "./shorts/intuicion/Amigos";
 import { PulgarEstrella, TOTAL_PULGAR } from "./shorts/astro/Pulgar";
 import { TransitoPlanetas, TOTAL_TRANSITO } from "./shorts/astro/Transito";
 import {
@@ -177,6 +178,7 @@ import {
   MiniIntuicion2,
   MiniIntuicion3,
   MiniIntuicion4,
+  MiniIntuicion5,
 } from "./miniaturas/Miniaturas";
 
 export const RemotionRoot: React.FC = () => {
@@ -887,6 +889,14 @@ export const RemotionRoot: React.FC = () => {
           width={1080}
           height={1920}
         />
+        <Composition
+          id="Intuicion5-Amigos"
+          component={Amigos}
+          durationInFrames={TOTAL_AMIGOS}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
       </Folder>
       <Folder name="Miniaturas">
         <Still
@@ -1284,6 +1294,12 @@ export const RemotionRoot: React.FC = () => {
         <Still
           id="MiniIntuicion4-Regano"
           component={MiniIntuicion4}
+          width={1080}
+          height={1920}
+        />
+        <Still
+          id="MiniIntuicion5-Amigos"
+          component={MiniIntuicion5}
           width={1080}
           height={1920}
         />
