@@ -88,7 +88,7 @@ const Gente: React.FC<{
   return (
     <group>
       <instancedMesh ref={cuerpos} args={[undefined, undefined, N]} castShadow>
-        <cylinderGeometry args={[0.07, 0.1, 1, 10]} />
+        <cylinderGeometry args={[0.05, 0.075, 1, 10]} />
         <meshStandardMaterial roughness={0.6} />
       </instancedMesh>
       <instancedMesh ref={cabezas} args={[undefined, undefined, N]}>
@@ -219,7 +219,7 @@ const Velo: React.FC<{ alto?: number }> = ({ alto = 760 }) => (
   />
 );
 
-const ALTO_NORMAL = () => 0.55;
+const ALTO_NORMAL = () => 0.3;
 const GRIS = "#5c6784";
 
 // Cámara que encuadra a "tú" y sus 3 amigos.
@@ -235,8 +235,8 @@ const CENTRO_TU = (() => {
 const CAM_TU: Camara = {
   pos: [
     CENTRO_TU.x,
-    1.6 + CENTRO_TU.r * 2.6,
-    CENTRO_TU.z + 1.4 + CENTRO_TU.r * 2.2,
+    1.6 + CENTRO_TU.r * 3.4,
+    CENTRO_TU.z + 1.4 + CENTRO_TU.r * 3.0,
   ],
   mira: [CENTRO_TU.x, 0.2, CENTRO_TU.z - CENTRO_TU.r * 0.5],
   fov: 50,
@@ -247,11 +247,11 @@ const TuYAmigos: React.FC<{ cam: Camara }> = ({ cam }) => (
   <Escena cam={cam}>
     <Red opacidad={0.18} />
     <Gente
-      alto={ALTO_NORMAL}
-      color={(i) => (i === TU ? ORO : AMIGOS_TU.includes(i) ? AZUL : GRIS)}
+      alto={(i) => (i === TU || AMIGOS_TU.includes(i) ? 0.75 : 0.25)}
+      color={(i) => (i === TU ? ORO : AMIGOS_TU.includes(i) ? AZUL : "#3d4766")}
     />
     {AMIGOS_TU.map((j) => (
-      <Enlace key={j} a={TU} b={j} color={ORO} />
+      <Enlace key={j} a={TU} b={j} color={ORO} grosor={0.09} />
     ))}
     <Etiqueta i={TU} txt="TÚ" color={ORO} />
     {AMIGOS_TU.map((j) => (
@@ -379,7 +379,7 @@ const RedCompleta = () => {
 };
 
 /** Alto de torre según los amigos (raíz cuadrada para que quepa el más popular). */
-const torre = (i: number) => 0.3 + Math.sqrt(NODOS[i][2]) * 0.55;
+const torre = (i: number) => 0.2 + Math.sqrt(NODOS[i][2]) * 0.34;
 const colorTorre = (g: number) =>
   g >= 30 ? "#ff6b6b" : g >= 10 ? "#ff922b" : g >= 5 ? "#ffd43b" : GRIS;
 const BINS: [string, (g: number) => boolean][] = [
@@ -417,7 +417,7 @@ const Torres = () => {
             gap: 22,
             alignItems: "flex-end",
             height: 300,
-            marginTop: 10,
+            marginTop: 50,
           }}
         >
           {BINS.map(([t], i) => {
@@ -495,10 +495,10 @@ const Popular = () => {
   const cam = temblor(
     camaraEn(
       [
-        [0, { pos: [px, 9, pz + 9], mira: [px, 0.6, pz - 1], fov: 50 }],
+        [0, { pos: [px, 12, pz + 7], mira: [px, 0, pz - 1.2], fov: 50 }],
         [
           3.5,
-          { pos: [px + 1, 11, pz + 10.5], mira: [px, 0.4, pz - 1.4], fov: 52 },
+          { pos: [px + 0.6, 14, pz + 8.5], mira: [px, 0, pz - 1.5], fov: 52 },
         ],
       ],
       s,
@@ -511,7 +511,7 @@ const Popular = () => {
       <Escena cam={cam} luz>
         <Red opacidad={0.22} />
         <Gente
-          alto={(i) => (i === POP ? torre(i) : 0.55)}
+          alto={(i) => (i === POP ? torre(i) : 0.25)}
           color={(i) =>
             i === POP
               ? "#ff6b6b"
