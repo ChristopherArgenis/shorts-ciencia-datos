@@ -7,6 +7,7 @@ import {
   staticFile,
   useCurrentFrame,
   useVideoConfig,
+  getInputProps,
 } from "remotion";
 import { Audio } from "@remotion/media";
 import { FONT } from "../../kit/theme";
@@ -903,23 +904,32 @@ export const Nano: React.FC = () => {
         {esc.over ? esc.over(s, d, t) : null}
         <Subtitulos f={f} lado={!!pres} />
       </AbsoluteFill>
-      <Narracion short="nano" lineas={LINEAS} />
-      <Sequence layout="none" name="Música">
-        <Audio
-          src={staticFile("music-curious.wav")}
-          loop
-          volume={(fr) => {
-            const habla = LINEAS.some(
-              (x) => fr >= x.at - 4 && fr < x.at + DUR[x.id] * FPS + 6,
-            );
-            const fin = interpolate(fr, [TOTAL_NANO - 40, TOTAL_NANO], [1, 0], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-            });
-            return (habla ? 0.07 : 0.18) * fin;
-          }}
-        />
-      </Sequence>
+      {getInputProps().sinAudio ? null : (
+        <>
+          <Narracion short="nano" lineas={LINEAS} />
+          <Sequence layout="none" name="Música">
+            <Audio
+              src={staticFile("music-curious.wav")}
+              loop
+              volume={(fr) => {
+                const habla = LINEAS.some(
+                  (x) => fr >= x.at - 4 && fr < x.at + DUR[x.id] * FPS + 6,
+                );
+                const fin = interpolate(
+                  fr,
+                  [TOTAL_NANO - 40, TOTAL_NANO],
+                  [1, 0],
+                  {
+                    extrapolateLeft: "clamp",
+                    extrapolateRight: "clamp",
+                  },
+                );
+                return (habla ? 0.07 : 0.18) * fin;
+              }}
+            />
+          </Sequence>
+        </>
+      )}
     </RelojCtx.Provider>
   );
 };
