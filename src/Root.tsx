@@ -89,7 +89,7 @@ import { Ruleta, TOTAL_RULETA } from "./shorts/intuicion/Ruleta";
 import { Regano, TOTAL_REGANO } from "./shorts/intuicion/Regano";
 import { Amigos, TOTAL_AMIGOS } from "./shorts/intuicion/Amigos";
 import { NanoPrueba, NanoPruebaCara } from "./encargos/nano/Prueba";
-import { Nano, TOTAL_NANO } from "./encargos/nano/Nano";
+import { Nano, CUADROS_NANO, FPS_NANO } from "./encargos/nano/Nano";
 import { PulgarEstrella, TOTAL_PULGAR } from "./shorts/astro/Pulgar";
 import { TransitoPlanetas, TOTAL_TRANSITO } from "./shorts/astro/Transito";
 import {
@@ -904,8 +904,8 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="Nano-SpaceArmor"
           component={Nano}
-          durationInFrames={TOTAL_NANO}
-          fps={30}
+          durationInFrames={CUADROS_NANO}
+          fps={FPS_NANO}
           width={1080}
           height={1920}
         />

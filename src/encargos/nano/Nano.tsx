@@ -14,7 +14,7 @@ import { FONT } from "../../kit/theme";
 import { Narracion, type Linea } from "../../kit/voz";
 import duraciones from "../../voz-duraciones.json";
 import VOZ from "../../../scripts/voz.json";
-import { RelojCtx, Presentador, type Gesto } from "./CarboVivo";
+import { RelojCtx, type Gesto } from "./CarboVivo";
 import type { Camara } from "../../kit/three/Lienzo";
 import {
   Cabello,
@@ -826,6 +826,9 @@ const TRAMOS: Tramo[] = (() => {
   return out;
 })();
 export const TOTAL_NANO = TRAMOS[TRAMOS.length - 1].hasta;
+/** El video se entrega a 24 fps (20 % menos cuadros); internamente todo se calcula en cuadros de 30 fps. */
+export const FPS_NANO = 24;
+export const CUADROS_NANO = Math.ceil((TOTAL_NANO * FPS_NANO) / FPS);
 
 /** Subtítulos: la frase en pedazos de ~6 palabras, repartidos según su largo. */
 const Subtitulos: React.FC<{ f: number; lado: boolean }> = ({ f, lado }) => {
@@ -878,7 +881,7 @@ const Subtitulos: React.FC<{ f: number; lado: boolean }> = ({ f, lado }) => {
 };
 
 export const Nano: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = Math.round((useCurrentFrame() * FPS) / FPS_NANO);
   const tramo =
     TRAMOS.find((x) => f >= x.desde && f < x.hasta) ??
     TRAMOS[TRAMOS.length - 1];
@@ -887,10 +890,6 @@ export const Nano: React.FC = () => {
   const s = (f - tramo.desde) / FPS;
   const d = (tramo.hasta - tramo.desde) / FPS;
   const { esc, t } = tramo;
-  const pres =
-    typeof esc.presentador === "function"
-      ? esc.presentador(s, t)
-      : esc.presentador;
   const entra = interpolate(f - tramo.desde, [0, 8], [1.06, 1], {
     extrapolateRight: "clamp",
   });
@@ -900,9 +899,8 @@ export const Nano: React.FC = () => {
         <AbsoluteFill style={{ transform: `scale(${entra})` }}>
           <esc.Comp s={s} d={d} t={t} />
         </AbsoluteFill>
-        {pres ? <Presentador gesto={pres} /> : null}
         {esc.over ? esc.over(s, d, t) : null}
-        <Subtitulos f={f} lado={!!pres} />
+        <Subtitulos f={f} lado={false} />
       </AbsoluteFill>
       {getInputProps().sinAudio ? null : (
         <>
