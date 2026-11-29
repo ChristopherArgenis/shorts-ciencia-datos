@@ -33,7 +33,7 @@ const Rig: React.FC<{ cam: Camara }> = ({ cam }) => {
 };
 
 /** Iluminación ambiental de interior generada por Three.js (RoomEnvironment): sin imágenes externas. */
-const Ambiente: React.FC<{ intensidad: number }> = ({ intensidad }) => {
+export const Ambiente: React.FC<{ intensidad: number }> = ({ intensidad }) => {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   useLayoutEffect(() => {

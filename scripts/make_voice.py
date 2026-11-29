@@ -38,12 +38,15 @@ def main():
     k = Kokoro(*modelo())
     dur_path = os.path.join(ROOT, "src", "voz-duraciones.json")
     dur = json.load(open(dur_path)) if os.path.exists(dur_path) else {}
+    voces = lineas.get("_voces", {})
     for short in pedir:
+        cfg = voces.get(short, {})
+        voz, idioma, vel = cfg.get("voz", VOZ), cfg.get("lang", "es"), cfg.get("velocidad", VELOCIDAD)
         carpeta = os.path.join(ROOT, "public", "voz", short)
         os.makedirs(carpeta, exist_ok=True)
         dur[short] = {}
         for id_, texto in lineas[short].items():
-            s, sr = k.create(texto, voice=VOZ, speed=VELOCIDAD, lang="es")
+            s, sr = k.create(texto, voice=voz, speed=vel, lang=idioma)
             crudo = os.path.join(carpeta, id_ + ".raw.wav")
             final = os.path.join(carpeta, id_ + ".wav")
             sf.write(crudo, s, sr)

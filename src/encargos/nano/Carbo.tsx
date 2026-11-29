@@ -112,7 +112,11 @@ const Ojo: React.FC<{
   parpado: number;
   espejo: number;
 }> = ({ a, mirada, parpado, espejo }) => (
-  <group position={enEsfera(0.5, a, 0.17)} rotation={[-0.17, a, 0]}>
+  <group
+    position={enEsfera(0.49, a, 0.17)}
+    rotation={[-0.17, a, 0]}
+    scale={0.76}
+  >
     <mesh scale={[1, 1.1, 0.6]}>
       <sphereGeometry args={[0.19, 32, 24]} />
       <meshPhysicalMaterial color="#ffffff" roughness={0.15} clearcoat={1} />
@@ -148,9 +152,9 @@ const Ojo: React.FC<{
 /** Goggles: marco amarillo (tubo que sigue la curva de la cabeza) y mica transparente. */
 const Goggles: React.FC = () => {
   const R = 0.6;
-  const U = 0.78; // medio ancho (azimut)
-  const V = 0.3; // media altura (elevación)
-  const E = 0.16; // elevación del centro
+  const U = 0.64; // medio ancho (azimut)
+  const V = 0.25; // media altura (elevación)
+  const E = 0.17; // elevación del centro
   const marco = useMemo(() => {
     // rectángulo redondeado en (azimut, elevación), proyectado sobre la esfera
     const pts: THREE.Vector3[] = [];
@@ -286,8 +290,8 @@ const Cabeza: React.FC<{ p: PoseCarbo }> = ({ p }) => {
           clearcoatRoughness={0.25}
         />
       </mesh>
-      <Ojo a={-0.36} mirada={p.mirada} parpado={p.parpado} espejo={-1} />
-      <Ojo a={0.36} mirada={p.mirada} parpado={p.parpado} espejo={1} />
+      <Ojo a={-0.3} mirada={p.mirada} parpado={p.parpado} espejo={-1} />
+      <Ojo a={0.3} mirada={p.mirada} parpado={p.parpado} espejo={1} />
       <Goggles />
       <Boca abre={p.boca} />
     </group>
@@ -386,7 +390,7 @@ const Gafete: React.FC = () => {
         g.font = "bold 130px sans-serif";
         g.fillText("C", 128, 140);
         g.font = "bold 44px sans-serif";
-        g.fillText("Carbono", 128, 210);
+        g.fillText("Carbon", 128, 210);
         g.font = "40px sans-serif";
         g.fillText("12.01", 128, 265);
       }),

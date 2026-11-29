@@ -699,5 +699,46 @@
   "a5": "Al promediar a tus amigos, los populares cuentan muchas veces.",
   "a6": "En esta red, el ochenta y nueve por ciento tiene menos amigos que sus amigos.",
   "a7": "Así que, si sientes que todos son más populares, recuerda:"
+ },
+ "nano": {
+  "n01": "Space Armor: How Nanotechnology Protects Satellites!",
+  "n02": "Have you ever looked up at the sky and wondered how satellites survive in outer space?",
+  "n03": "Satellites help us watch the weather, use GPS, communicate with people and even access the internet!",
+  "n04": "But did you know that space can be a very dangerous place for them?",
+  "n05": "Scientists are finding a surprising solution: something extremely small called nanotechnology!",
+  "n06": "Imagine wearing a T-shirt outside during a freezing winter, then suddenly standing next to a very hot fire.",
+  "n07": "That would be difficult, right?",
+  "n08": "Satellites face similar challenges in space!",
+  "n09": "They experience extreme temperature changes, powerful radiation, and tiny pieces of space debris that can hit them at very high speeds.",
+  "n10": "But there is another invisible enemy: atomic oxygen.",
+  "n11": "It is made of individual oxygen atoms that can damage the outside surfaces of satellites, slowly wearing away their materials.",
+  "n12": "So, how can scientists protect them?",
+  "n13": "Here comes the exciting part!",
+  "n14": "Nanotechnology is the science of working with incredibly tiny materials.",
+  "n15": "To understand how small they are, imagine dividing a single strand of your hair into thousands of tiny pieces!",
+  "n16": "The article we are exploring focuses on special carbon-based nanomaterials, including graphene and carbon nanotubes.",
+  "n17": "Graphene is an extremely thin material made of carbon atoms arranged in a honeycomb pattern.",
+  "n18": "Carbon nanotubes are tiny structures shaped like microscopic tubes.",
+  "n19": "Even though they are incredibly small, they can have amazing mechanical, electrical and thermal properties!",
+  "n20": "Scientists are studying how to combine these tiny materials with other substances to create something called nanocomposites.",
+  "n21": "Think of a nanocomposite as a superhero team: different materials working together to become stronger and more resistant!",
+  "n22": "These special materials could help protect satellites against atomic oxygen and other harmful conditions.",
+  "n23": "For example, one study discussed in the article found that adding graphene to a plastic-like material called polyimide reduced its mass loss by 47 percent when exposed to atomic oxygen.",
+  "n24": "Even more interestingly, when scientists added tiny silica particles too, the reduction reached 71 percent!",
+  "n25": "That means the material lost much less of its mass during the experiment.",
+  "n26": "These results show how combining nanomaterials can improve protection for future space technology.",
+  "n27": "So, what does all this mean?",
+  "n28": "Nanotechnology could help scientists create satellites that are lighter, stronger and more resistant to the challenging conditions of space.",
+  "n29": "However, researchers still need to continue testing and improving these materials before they can be widely used.",
+  "n30": "Remember: sometimes, the biggest scientific discoveries come from the smallest things!",
+  "n31": "Who knows? Maybe one day, nanotechnology will help us explore space even farther.",
+  "n32": "Thanks for watching, and never stop being curious about science!"
+ },
+ "_voces": {
+  "nano": {
+   "voz": "am_puck",
+   "lang": "en-us",
+   "velocidad": 1.0
+  }
  }
 }
