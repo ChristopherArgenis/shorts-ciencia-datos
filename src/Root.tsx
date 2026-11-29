@@ -88,6 +88,7 @@ import { MontyHall, TOTAL_MONTY } from "./shorts/intuicion/MontyHall";
 import { Ruleta, TOTAL_RULETA } from "./shorts/intuicion/Ruleta";
 import { Regano, TOTAL_REGANO } from "./shorts/intuicion/Regano";
 import { Amigos, TOTAL_AMIGOS } from "./shorts/intuicion/Amigos";
+import { NanoPrueba, NanoPruebaCara } from "./encargos/nano/Prueba";
 import { PulgarEstrella, TOTAL_PULGAR } from "./shorts/astro/Pulgar";
 import { TransitoPlanetas, TOTAL_TRANSITO } from "./shorts/astro/Transito";
 import {
@@ -894,6 +895,20 @@ export const RemotionRoot: React.FC = () => {
           component={Amigos}
           durationInFrames={TOTAL_AMIGOS}
           fps={30}
+          width={1080}
+          height={1920}
+        />
+      </Folder>
+      <Folder name="Encargo-Nano">
+        <Still
+          id="Nano-Prueba"
+          component={NanoPrueba}
+          width={1080}
+          height={1920}
+        />
+        <Still
+          id="Nano-PruebaCara"
+          component={NanoPruebaCara}
           width={1080}
           height={1920}
         />
