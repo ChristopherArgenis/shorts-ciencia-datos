@@ -28,6 +28,21 @@ Mejor caso: StatsBomb (57.8 %), que abría con un número grande y una cancha ll
 - Títulos de curiosidad, no de tema: "Por qué casi todo mide lo mismo (y tú eres el raro)",
   no "Distribución normal | Mates #3". El linter de títulos mide forma, no curiosidad.
 
+### Lo que funciona en el canal (análisis de la IA de YouTube sobre los 5 Shorts con más Me gusta)
+Ganadores: "La foto del agujero negro viajó en avión", "El amarillo de tu pantalla no existe",
+"El Sol que ves es de hace 8 minutos" (94 % visto), "Puedes medir una estrella con tu pulgar" y
+"3,300 datos por partido: así trabaja StatsBomb". Se quedaron viendo 51–59 %; porcentaje medio visto 56–94 %.
+StatsBomb duró 39 s y bajó a 42.4 % visto: **no pasar de 30 s** (ideal 24–28 s, 65–75 palabras).
+1. **El choque (0–4 s):** una sola frase corta que niega algo que el espectador da por hecho o une dos
+   cosas opuestas ("Tu [objeto cotidiano] no hace X, hace Y"; "no viajó por internet, viajó en avión").
+2. **El mecanismo simple (5–12 s):** cómo funciona en una oración. Todo término técnico se traduce de inmediato.
+3. **La escala tangible (13–22 s):** comparar el número con algo físico o cotidiano ("una moneda vista a 5 km"),
+   o escalar paso a paso (Luna 1 s → Sol 8 min → estrella 4 años → Andrómeda 2.5 millones de años).
+4. **El remate (23–28 s):** reflexión rápida o dato práctico, y cortar justo al terminar la idea (invita a repetir).
+- **Anclar lo abstracto al cuerpo o a la pantalla del espectador:** pedir una acción física ("estira el brazo y
+  cierra un ojo") o usar su propia pantalla como prueba en tiempo real.
+- **Ritmo:** cada frase aporta un dato nuevo o sube la escala, cada 4–6 s, sin relleno.
+
 ### Plantilla fija de guion (aportes del dueño del canal)
 1. **Primera frase = conflicto o paradoja:** [premisa común que parece lógica] + [dato real que la
    contradice]. Prohibido contextualizar ("En el fútbol moderno, los datos…") o anunciar ("Hoy veremos…").
