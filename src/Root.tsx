@@ -90,6 +90,7 @@ import { Regano, TOTAL_REGANO } from "./shorts/intuicion/Regano";
 import { Amigos, TOTAL_AMIGOS } from "./shorts/intuicion/Amigos";
 import { Buey, TOTAL_BUEY } from "./shorts/intuicion/Buey";
 import { Citas, TOTAL_CITAS } from "./shorts/intuicion/Citas";
+import { PruebaPersonas } from "./kit/three/PruebaPersonas";
 import { NanoPrueba, NanoPruebaCara } from "./encargos/nano/Prueba";
 import { Nano, CUADROS_NANO, FPS_NANO } from "./encargos/nano/Nano";
 import { PulgarEstrella, TOTAL_PULGAR } from "./shorts/astro/Pulgar";
@@ -920,6 +921,12 @@ export const RemotionRoot: React.FC = () => {
           height={1920}
         />
       </Folder>
+      <Still
+        id="PruebaPersonas"
+        component={PruebaPersonas}
+        width={1080}
+        height={1920}
+      />
       <Folder name="Encargo-Nano">
         <Composition
           id="Nano-SpaceArmor"

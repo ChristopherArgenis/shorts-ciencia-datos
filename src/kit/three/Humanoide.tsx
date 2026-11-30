@@ -77,65 +77,135 @@ export const poseEn = (claves: [number, Pose][], s: number): Pose => {
 const deg = (d: number) => (d * Math.PI) / 180;
 export const D = (x: number, y = 0, z = 0): V3 => [deg(x), deg(y), deg(z)];
 
-/** Extremidad que se adelgaza: cápsula torneada de radio r1 (arriba) a r2 (abajo), largo `largo`, colgando hacia -Y. */
-const geoExtremidad = (largo: number, r1: number, r2: number) => {
+/**
+ * Extremidad con forma: perfil suave (t = 0 arriba → 1 abajo, radio) torneado y redondeado en las puntas,
+ * con sección ligeramente ovalada y un abultamiento de músculo hacia delante (`frente`) o atrás (`atras`).
+ */
+const geoMiembro = (
+  largo: number,
+  perfil: [number, number][],
+  bulto: { t: number; k: number; lado: 1 | -1 } | null = null,
+) => {
+  const curva = new THREE.SplineCurve(
+    perfil.map(([t, r]) => new THREE.Vector2(r, -t * largo)),
+  );
+  const medio = curva.getPoints(24);
+  const r0 = perfil[0][1];
+  const r1 = perfil[perfil.length - 1][1];
   const pts: THREE.Vector2[] = [];
-  const n = 10;
-  for (let i = 0; i <= n; i++) {
-    const a = (i / n) * (Math.PI / 2);
+  for (let i = 0; i <= 8; i++) {
+    const a = (i / 8) * (Math.PI / 2);
     pts.push(
       new THREE.Vector2(
-        Math.max(0.0001, r2 * Math.sin(a)),
-        -largo - r2 * Math.cos(a),
+        Math.max(1e-4, r1 * Math.sin(a)),
+        -largo - r1 * Math.cos(a) * 0.9,
       ),
     );
   }
-  for (let i = 0; i <= n; i++) {
-    const a = (i / n) * (Math.PI / 2);
+  for (let i = medio.length - 1; i >= 0; i--) pts.push(medio[i]);
+  for (let i = 1; i <= 8; i++) {
+    const a = (i / 8) * (Math.PI / 2);
     pts.push(
       new THREE.Vector2(
-        Math.max(0.0001, r1 * Math.cos(a)),
-        r1 * Math.sin(a) * 0.9,
+        Math.max(1e-4, r0 * Math.cos(a)),
+        r0 * Math.sin(a) * 0.85,
       ),
     );
   }
-  const g = new THREE.LatheGeometry(pts, 28);
+  pts.sort((p, q) => p.y - q.y);
+  const g = new THREE.LatheGeometry(pts, 32);
+  const pos = g.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const y = pos.getY(i);
+    let z = pos.getZ(i) * 0.9;
+    if (bulto) {
+      const t = -y / largo;
+      const b = Math.exp(-(((t - bulto.t) / 0.18) ** 2));
+      if (z * bulto.lado > 0) z *= 1 + bulto.k * b;
+    }
+    pos.setZ(i, z);
+  }
   g.computeVertexNormals();
   return g;
 };
 
-/** Torso torneado (cintura → pecho → hombros), aplanado en profundidad. */
+/** Torso con forma: cintura, pecho, espalda y curva lumbar (perfil torneado + ajustes por altura). */
 const geoTorso = (mujer: boolean) => {
   const perfil: [number, number][] = mujer
     ? [
-        [0.001, -0.02],
-        [0.13, 0.0],
-        [0.125, 0.1],
-        [0.115, 0.2],
-        [0.135, 0.3],
-        [0.15, 0.38],
-        [0.155, 0.44],
-        [0.13, 0.49],
-        [0.07, 0.52],
-        [0.001, 0.525],
+        [0.001, -0.03],
+        [0.12, -0.01],
+        [0.128, 0.04],
+        [0.118, 0.12],
+        [0.108, 0.2],
+        [0.122, 0.28],
+        [0.142, 0.36],
+        [0.152, 0.42],
+        [0.148, 0.47],
+        [0.12, 0.505],
+        [0.07, 0.525],
+        [0.001, 0.53],
       ]
     : [
-        [0.001, -0.02],
-        [0.15, 0.0],
-        [0.15, 0.1],
-        [0.148, 0.2],
-        [0.158, 0.3],
-        [0.17, 0.38],
-        [0.175, 0.44],
-        [0.15, 0.5],
-        [0.075, 0.53],
-        [0.001, 0.535],
+        [0.001, -0.03],
+        [0.14, -0.01],
+        [0.148, 0.05],
+        [0.142, 0.13],
+        [0.14, 0.2],
+        [0.152, 0.28],
+        [0.168, 0.36],
+        [0.178, 0.42],
+        [0.172, 0.475],
+        [0.14, 0.512],
+        [0.075, 0.532],
+        [0.001, 0.538],
       ];
-  const g = new THREE.LatheGeometry(
+  const curva = new THREE.SplineCurve(
     perfil.map(([r, y]) => new THREE.Vector2(r, y)),
-    36,
   );
-  g.scale(1, 1, 0.62);
+  const g = new THREE.LatheGeometry(curva.getPoints(40), 40);
+  const pos = g.attributes.position;
+  const gauss = (y: number, c: number, w: number) =>
+    Math.exp(-(((y - c) / w) ** 2));
+  for (let i = 0; i < pos.count; i++) {
+    const y = pos.getY(i);
+    let z = pos.getZ(i) * 0.6;
+    if (z > 0) z *= 1 + (mujer ? 0.28 : 0.14) * gauss(y, 0.36, 0.07); // pecho
+    if (z < 0) z *= 1 + 0.1 * gauss(y, 0.4, 0.1) + 0.12 * gauss(y, 0.0, 0.06); // omóplatos y glúteo
+    z += -0.012 * gauss(y, 0.16, 0.07); // curva lumbar
+    pos.setZ(i, z);
+  }
+  g.computeVertexNormals();
+  return g;
+};
+
+/** Cabeza ovoide (cráneo amplio, mandíbula y barbilla), sin rasgos. */
+const geoCabeza = () => {
+  const perfil: [number, number][] = [
+    [0.001, -0.108],
+    [0.03, -0.104],
+    [0.055, -0.09],
+    [0.07, -0.06],
+    [0.08, -0.02],
+    [0.086, 0.02],
+    [0.087, 0.05],
+    [0.08, 0.08],
+    [0.062, 0.1],
+    [0.034, 0.112],
+    [0.001, 0.116],
+  ];
+  const curva = new THREE.SplineCurve(
+    perfil.map(([r, y]) => new THREE.Vector2(r, y)),
+  );
+  const g = new THREE.LatheGeometry(curva.getPoints(36), 40);
+  const pos = g.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const y = pos.getY(i);
+    const z = pos.getZ(i);
+    // cráneo más profundo atrás, cara más plana adelante
+    pos.setZ(i, z > 0 ? z * (y < -0.03 ? 1.02 : 1.08) : z * 1.16);
+    pos.setX(i, pos.getX(i) * 0.94);
+  }
   g.computeVertexNormals();
   return g;
 };
@@ -209,13 +279,55 @@ export const Humanoide: React.FC<{
   enMunecaI?: React.ReactNode;
 }> = ({ pose: p, aspecto: a, enManoI, enManoD, enMunecaI }) => {
   const mujer = a.peinado === "chongo";
+  const k = (r: number) => (mujer ? r * 0.9 : r);
   const geo = useMemo(
     () => ({
       torso: geoTorso(mujer),
-      brazo: geoExtremidad(0.27, mujer ? 0.046 : 0.052, mujer ? 0.038 : 0.043),
-      ante: geoExtremidad(0.24, mujer ? 0.037 : 0.042, mujer ? 0.028 : 0.032),
-      muslo: geoExtremidad(0.41, mujer ? 0.07 : 0.076, mujer ? 0.052 : 0.056),
-      pierna: geoExtremidad(0.4, mujer ? 0.05 : 0.054, mujer ? 0.034 : 0.038),
+      cabeza: geoCabeza(),
+      // [t, radio]: hombro → bíceps → codo
+      brazo: geoMiembro(
+        0.27,
+        [
+          [0, k(0.052)],
+          [0.3, k(0.054)],
+          [0.7, k(0.044)],
+          [1, k(0.04)],
+        ],
+        { t: 0.35, k: 0.18, lado: 1 },
+      ),
+      // codo → antebrazo → muñeca
+      ante: geoMiembro(
+        0.24,
+        [
+          [0, k(0.041)],
+          [0.25, k(0.044)],
+          [0.7, k(0.033)],
+          [1, k(0.028)],
+        ],
+        { t: 0.25, k: 0.12, lado: -1 },
+      ),
+      // cadera → muslo → rodilla
+      muslo: geoMiembro(
+        0.41,
+        [
+          [0, k(0.08)],
+          [0.25, k(0.08)],
+          [0.75, k(0.06)],
+          [1, k(0.052)],
+        ],
+        { t: 0.3, k: 0.12, lado: 1 },
+      ),
+      // rodilla → pantorrilla → tobillo
+      pierna: geoMiembro(
+        0.4,
+        [
+          [0, k(0.052)],
+          [0.28, k(0.058)],
+          [0.75, k(0.04)],
+          [1, k(0.034)],
+        ],
+        { t: 0.28, k: 0.28, lado: -1 },
+      ),
     }),
     [mujer],
   );
@@ -235,14 +347,30 @@ export const Humanoide: React.FC<{
         <mesh castShadow geometry={geo.pierna}>
           <Mat color={a.pantalon} />
         </mesh>
+        {/* dobladillo del pantalón */}
+        <mesh position={[0, -0.39, 0]}>
+          <cylinderGeometry args={[k(0.04), k(0.042), 0.025, 20]} />
+          <Mat color={a.pantalon} rough={0.9} />
+        </mesh>
         <group position={[0, -0.42, 0]} rotation={[tobillo, 0, 0]}>
+          {/* zapato: empeine redondeado, punta y suela */}
           <mesh
             castShadow
-            position={[0, -0.035, 0.06]}
-            scale={[0.048, 0.04, 0.125]}
+            position={[0, -0.028, 0.05]}
+            scale={[0.046, 0.038, 0.115]}
           >
-            <sphereGeometry args={[1, 20, 14]} />
-            <Mat color={a.zapatos} rough={0.5} />
+            <sphereGeometry
+              args={[1, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.62]}
+            />
+            <Mat color={a.zapatos} rough={0.45} />
+          </mesh>
+          <mesh
+            castShadow
+            position={[0, -0.052, 0.05]}
+            scale={[0.05, 0.012, 0.122]}
+          >
+            <sphereGeometry args={[1, 24, 10]} />
+            <Mat color="#f1f3f5" rough={0.7} />
           </mesh>
         </group>
       </group>
@@ -295,10 +423,19 @@ export const Humanoide: React.FC<{
       <mesh
         castShadow
         position={[0, 0.02, 0]}
-        scale={[mujer ? 0.165 : 0.17, 0.11, 0.115]}
+        scale={[mujer ? 0.128 : 0.142, 0.1, 0.098]}
       >
         <sphereGeometry args={[1, 28, 18]} />
         <Mat color={a.pantalon} />
+      </mesh>
+      {/* cinturón */}
+      <mesh
+        position={[0, 0.07, 0]}
+        scale={[1, 1, 0.68]}
+        rotation={[deg(90), 0, 0]}
+      >
+        <torusGeometry args={[mujer ? 0.122 : 0.142, 0.012, 8, 40]} />
+        <Mat color="#3b2f2f" rough={0.5} />
       </mesh>
       {pierna(1, p.caderaI, p.rodillaI, p.tobilloI)}
       {pierna(-1, p.caderaD, p.rodillaD, p.tobilloD)}
@@ -307,6 +444,19 @@ export const Humanoide: React.FC<{
         <mesh castShadow geometry={geo.torso}>
           <Mat color={a.torso} />
         </mesh>
+        {/* trapecios: caída suave del cuello a los hombros */}
+        {[1, -1].map((s) => (
+          <mesh
+            key={s}
+            castShadow
+            position={[0.085 * s, 0.475, -0.01]}
+            rotation={[0, 0, deg(-24 * s)]}
+            scale={[0.1, 0.035, 0.065]}
+          >
+            <sphereGeometry args={[1, 20, 12]} />
+            <Mat color={a.torso} />
+          </mesh>
+        ))}
         {/* cuello de la camisa */}
         <mesh
           castShadow
@@ -320,14 +470,23 @@ export const Humanoide: React.FC<{
         {brazo(1, p.hombroI, p.codoI, p.munecaI, p.agarreI, enManoI, enMunecaI)}
         {brazo(-1, p.hombroD, p.codoD, p.munecaD, p.agarreD, enManoD)}
         <group position={[0, 0.52, 0]} rotation={p.cabeza}>
-          <mesh castShadow position={[0, 0.03, 0]}>
-            <cylinderGeometry args={[0.046, 0.052, 0.08, 18]} />
+          <mesh castShadow position={[0, 0.035, -0.004]} scale={[1, 1, 0.92]}>
+            <cylinderGeometry args={[0.04, 0.05, 0.09, 24]} />
             <Mat color={a.piel} rough={0.5} />
           </mesh>
           {/* cabeza lisa, sin rostro */}
           <group position={[0, 0.15, 0.012]}>
-            <mesh castShadow scale={[0.084, 0.108, 0.098]}>
-              <sphereGeometry args={[1, 32, 24]} />
+            <mesh castShadow geometry={geo.cabeza}>
+              <Mat color={a.piel} rough={0.45} />
+            </mesh>
+            {/* nariz sutil (sin otros rasgos: estilo maniquí) */}
+            <mesh
+              castShadow
+              position={[0, -0.005, 0.098]}
+              rotation={[deg(-12), 0, 0]}
+              scale={[0.012, 0.024, 0.016]}
+            >
+              <sphereGeometry args={[1, 12, 10]} />
               <Mat color={a.piel} rough={0.45} />
             </mesh>
             {/* orejas */}
@@ -347,12 +506,12 @@ export const Humanoide: React.FC<{
               <>
                 <mesh
                   castShadow
-                  position={[0, 0.012, -0.012]}
-                  scale={[0.09, 0.104, 0.1]}
-                  rotation={[deg(-18), 0, 0]}
+                  position={[0, 0.012, -0.002]}
+                  scale={[0.1, 0.124, 0.124]}
+                  rotation={[deg(-4), 0, 0]}
                 >
                   <sphereGeometry
-                    args={[1, 28, 18, 0, Math.PI * 2, 0, Math.PI * 0.5]}
+                    args={[1, 28, 18, 0, Math.PI * 2, 0, Math.PI * 0.55]}
                   />
                   <Mat color={a.cabello} rough={0.95} />
                 </mesh>
@@ -360,7 +519,7 @@ export const Humanoide: React.FC<{
                   <mesh
                     key={s}
                     castShadow
-                    position={[0.07 * s, -0.01, -0.03]}
+                    position={[0.074 * s, -0.01, -0.034]}
                     scale={[0.03, 0.05, 0.06]}
                   >
                     <sphereGeometry args={[1, 14, 10]} />
@@ -372,18 +531,18 @@ export const Humanoide: React.FC<{
               <>
                 <mesh
                   castShadow
-                  position={[0, 0.006, -0.008]}
-                  scale={[0.092, 0.115, 0.104]}
-                  rotation={[deg(-12), 0, 0]}
+                  position={[0, 0.006, 0.002]}
+                  scale={[0.102, 0.13, 0.126]}
+                  rotation={[deg(-3), 0, 0]}
                 >
                   <sphereGeometry
-                    args={[1, 28, 18, 0, Math.PI * 2, 0, Math.PI * 0.56]}
+                    args={[1, 28, 18, 0, Math.PI * 2, 0, Math.PI * 0.6]}
                   />
                   <Mat color={a.cabello} rough={0.8} />
                 </mesh>
                 <mesh
                   castShadow
-                  position={[0, 0.05, -0.105]}
+                  position={[0, 0.055, -0.118]}
                   scale={[0.05, 0.048, 0.045]}
                 >
                   <sphereGeometry args={[1, 20, 14]} />
