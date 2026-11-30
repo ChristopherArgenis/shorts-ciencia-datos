@@ -23,16 +23,29 @@ Mejor caso: StatsBomb (57.8 %), que abría con un número grande y una cancha ll
 - Prohibido abrir con definición, presentación del concepto, etiqueta de serie grande o pausa de "reto".
   El reto, si existe, va dentro del gancho, no como escena aparte.
 - Estructura: resultado sorprendente → por qué → giro. Nunca definición → funcionamiento → ejemplo.
-- 20–30 s máximo. Una sola idea.
+- 30–35 s máximo (75–90 palabras). Una sola idea.
 - Cierre en bucle: la última frase completa la primera. Sin "síguenos", "fin" ni avance de la siguiente parte.
 - Títulos de curiosidad, no de tema: "Por qué casi todo mide lo mismo (y tú eres el raro)",
   no "Distribución normal | Mates #3". El linter de títulos mide forma, no curiosidad.
+
+### PLANTILLA OFICIAL DE GUION (desde nov 2026; basada en el Short top: 189 % de retención por repeticiones)
+30–35 s, 75–90 palabras. Cada guion muestra en una columna **Bloque** qué parte cumple cada frase:
+1. **Gancho (1 frase):** problema cotidiano que resuelve o dato que sorprende. Se escribe sabiendo que la
+   última frase del guion debe conectar gramaticalmente con ella.
+2. **Analogía (2 frases):** ¿a qué objeto o situación del día a día se parece?
+3. **Concepto (1 frase):** cómo se llama en ciencia de datos y cómo funciona.
+4. **Ejemplo real (2 frases):** dónde se usa en Python o en un negocio real (simulación propia en Python
+   cuando se pueda, con el número que dio).
+5. **Cierre en bucle (1 frase):** oración incompleta o de transición que encaja con la primera palabra del
+   gancho, para que el video se reinicie sin pausa ni despedida ("…y esa es la razón por la que" → inicio).
+Formato del guion: tabla Tiempo | Bloque | Voz | En pantalla. Lo de abajo (fórmula de los ganadores y
+plantilla del dueño) sigue valiendo para el ritmo, el cuadro 0 y los cambios visuales cada ≤ 4 s.
 
 ### Lo que funciona en el canal (análisis de la IA de YouTube sobre los 5 Shorts con más Me gusta)
 Ganadores: "La foto del agujero negro viajó en avión", "El amarillo de tu pantalla no existe",
 "El Sol que ves es de hace 8 minutos" (94 % visto), "Puedes medir una estrella con tu pulgar" y
 "3,300 datos por partido: así trabaja StatsBomb". Se quedaron viendo 51–59 %; porcentaje medio visto 56–94 %.
-StatsBomb duró 39 s y bajó a 42.4 % visto: **no pasar de 30 s** (ideal 24–28 s, 65–75 palabras).
+StatsBomb duró 39 s y bajó a 42.4 % visto: **nunca pasar de 35 s** (la plantilla oficial de abajo fija 30–35 s).
 1. **El choque (0–4 s):** una sola frase corta que niega algo que el espectador da por hecho o une dos
    cosas opuestas ("Tu [objeto cotidiano] no hace X, hace Y"; "no viajó por internet, viajó en avión").
 2. **El mecanismo simple (5–12 s):** cómo funciona en una oración. Todo término técnico se traduce de inmediato.
