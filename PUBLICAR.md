@@ -402,6 +402,14 @@ Plan en `docs/plan-serie-intuicion-3d.md`; guiones en `docs/guiones-intuicion-1-
 > Es la "sabiduría de las masas", publicada por Francis Galton en Nature en 1907 ("Vox Populi"). Peso en canal. Animación 3D.
 **#:** #estadistica #sabiduriadelasmasas #datos #cienciadedatos #shorts
 
+## Intuición 7: Rechaza al primer 37 % de tus citas (3D)
+**Título:** Rechaza al primer 37 % de tus citas
+**Miniatura:** `MiniIntuicion7-Citas` → "PRUEBA, NO ELIJAS"
+**Descripción:**
+> ¿Cuándo dejar de buscar y elegir? Las matemáticas dicen: explora el primer 37 % de las opciones sin elegir y luego quédate con la primera que supere a todas. Es la "parada óptima", también llamada el problema de la secretaria.
+> Lo simulamos en Python con 10,000 búsquedas de 100 candidatos: la regla encontró al mejor 37 % de las veces; elegir al azar, solo 1 %. Modelo matemático simplificado. Animación 3D.
+**#:** #probabilidad #matematicas #cienciadedatos #citas #shorts
+
 ---
 
 # Serie: Matemáticas que sí usa un científico de datos (8 partes)

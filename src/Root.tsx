@@ -89,6 +89,7 @@ import { Ruleta, TOTAL_RULETA } from "./shorts/intuicion/Ruleta";
 import { Regano, TOTAL_REGANO } from "./shorts/intuicion/Regano";
 import { Amigos, TOTAL_AMIGOS } from "./shorts/intuicion/Amigos";
 import { Buey, TOTAL_BUEY } from "./shorts/intuicion/Buey";
+import { Citas, TOTAL_CITAS } from "./shorts/intuicion/Citas";
 import { NanoPrueba, NanoPruebaCara } from "./encargos/nano/Prueba";
 import { Nano, CUADROS_NANO, FPS_NANO } from "./encargos/nano/Nano";
 import { PulgarEstrella, TOTAL_PULGAR } from "./shorts/astro/Pulgar";
@@ -183,6 +184,7 @@ import {
   MiniIntuicion4,
   MiniIntuicion5,
   MiniIntuicion6,
+  MiniIntuicion7,
 } from "./miniaturas/Miniaturas";
 
 export const RemotionRoot: React.FC = () => {
@@ -909,6 +911,14 @@ export const RemotionRoot: React.FC = () => {
           width={1080}
           height={1920}
         />
+        <Composition
+          id="Intuicion7-Citas"
+          component={Citas}
+          durationInFrames={TOTAL_CITAS}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
       </Folder>
       <Folder name="Encargo-Nano">
         <Composition
@@ -1340,6 +1350,12 @@ export const RemotionRoot: React.FC = () => {
         <Still
           id="MiniIntuicion6-Buey"
           component={MiniIntuicion6}
+          width={1080}
+          height={1920}
+        />
+        <Still
+          id="MiniIntuicion7-Citas"
+          component={MiniIntuicion7}
           width={1080}
           height={1920}
         />

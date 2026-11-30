@@ -34,7 +34,7 @@
 5. **Cierre en bucle:** "Así que, si buscas pareja…" se completa con la primera palabra del gancho: "…rechaza al primer 37 % de tus citas".
 
 - **Título:** `Rechaza al primer 37 % de tus citas` (35 caracteres, linter 100/100).
-- **Miniatura:** "¿LA CUARTA?" sobre la fila de citas con las 3 primeras tachadas. Revisada con el linter: no repite palabras del título.
+- **Miniatura:** "PRUEBA, NO ELIJAS" sobre la fila de citas con las primeras 4 tachadas (linter: no repite palabras del título).
 - **#:** `#probabilidad #matematicas #cienciadedatos #citas #shorts`
 - **Descripción:**
   > ¿Cuándo dejar de buscar y elegir? Las matemáticas dicen: explora el primer 37 % de las opciones sin elegir y luego quédate con la primera que supere a todas. Es la "parada óptima", también llamada el problema de la secretaria.

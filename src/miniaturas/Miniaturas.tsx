@@ -29,6 +29,7 @@ import { RuletaMini } from "../shorts/intuicion/Ruleta";
 import { ReganoMini } from "../shorts/intuicion/Regano";
 import { AmigosMini } from "../shorts/intuicion/Amigos";
 import { BueyMini } from "../shorts/intuicion/Buey";
+import { CitasMini } from "../shorts/intuicion/Citas";
 
 // Miniaturas verticales 1080×1920 para los Shorts.
 // Regla: máximo 3 palabras, distintas al título, legibles al tamaño del feed.
@@ -1990,6 +1991,26 @@ export const MiniIntuicion6: React.FC = () => (
     <AbsoluteFill style={{ alignItems: "center", paddingTop: 250 }}>
       <Grande size={280} color={C.yellow}>
         543 KG
+      </Grande>
+    </AbsoluteFill>
+  </AbsoluteFill>
+);
+
+export const MiniIntuicion7: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: "#ffd6e7" }}>
+    <CitasMini />
+    <AbsoluteFill
+      style={{
+        background:
+          "linear-gradient(#1a1033ee 0%, #1a103399 28%, transparent 44%)",
+      }}
+    />
+    <AbsoluteFill style={{ alignItems: "center", paddingTop: 250 }}>
+      <Grande size={170} color={C.yellow}>
+        PRUEBA,
+      </Grande>
+      <Grande size={150} color="#ff8787">
+        NO ELIJAS
       </Grande>
     </AbsoluteFill>
   </AbsoluteFill>
