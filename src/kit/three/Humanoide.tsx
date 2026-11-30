@@ -29,6 +29,21 @@ export type Pose = {
   agarreD: number; // 0 mano abierta → 1 cerrada
 };
 
+export type Peinado =
+  | "canas"
+  | "corto"
+  | "copete"
+  | "chongo"
+  | "melena"
+  | "coleta"
+  | "largo";
+export const PEINADOS_MUJER: Peinado[] = [
+  "chongo",
+  "melena",
+  "coleta",
+  "largo",
+];
+
 export type Aspecto = {
   piel: string;
   torso: string; // suéter / blusa
@@ -36,7 +51,10 @@ export type Aspecto = {
   pantalon: string;
   zapatos: string;
   cabello: string;
-  peinado: "canas" | "chongo";
+  /** Hombre: "corto" (o "canas", el mismo corte) y "copete". Mujer: "chongo", "melena", "coleta" y "largo". */
+  peinado: Peinado;
+  /** Fuerza cuerpo de mujer u hombre (por defecto lo decide el peinado). */
+  mujer?: boolean;
   lentes?: boolean;
   escala?: number;
   cuello?: string; // cuello de la camisa
@@ -269,6 +287,238 @@ const Mano: React.FC<{
   </group>
 );
 
+/**
+ * Casquete de cabello: la parte de arriba se inclina hacia atrás para dejar la frente libre
+ * y una pieza aparte cubre los lados y la nuca. `alto` (0..1) baja la nuca.
+ */
+const Casquete: React.FC<{ color: string; alto?: number; rough?: number }> = ({
+  color,
+  alto = 0.62,
+  rough = 0.85,
+}) => (
+  <>
+    <mesh
+      castShadow
+      position={[0, 0.01, -0.004]}
+      scale={[0.1, 0.126, 0.126]}
+      rotation={[deg(-16), 0, 0]}
+    >
+      <sphereGeometry args={[1, 32, 20, 0, Math.PI * 2, 0, Math.PI * 0.5]} />
+      <Mat color={color} rough={rough} />
+    </mesh>
+    <mesh castShadow position={[0, 0.008, -0.006]} scale={[0.1, 0.126, 0.124]}>
+      <sphereGeometry
+        args={[
+          1,
+          32,
+          20,
+          Math.PI / 2 + 1.15,
+          Math.PI * 2 - 2.3,
+          Math.PI * 0.3,
+          Math.PI * (alto - 0.3),
+        ]}
+      />
+      <Mat color={color} rough={rough} />
+    </mesh>
+  </>
+);
+
+/** Concha de cabello alrededor de la cabeza, abierta al frente (para melena y largo). `largo` en radianes desde arriba. */
+const Cortina: React.FC<{
+  color: string;
+  largo: number;
+  abierto?: number;
+  escala?: number;
+}> = ({ color, largo, abierto = 0.95, escala = 1 }) => (
+  <mesh
+    castShadow
+    position={[0, 0.008, -0.004]}
+    scale={[0.106 * escala, 0.13, 0.128 * escala]}
+  >
+    <sphereGeometry
+      args={[
+        1,
+        36,
+        22,
+        Math.PI / 2 + abierto,
+        Math.PI * 2 - abierto * 2,
+        0,
+        largo,
+      ]}
+    />
+    <meshStandardMaterial
+      color={color}
+      roughness={0.8}
+      side={THREE.DoubleSide}
+    />
+  </mesh>
+);
+
+/** Peinados: 2 de hombre (corto, copete) y 4 de mujer (chongo, melena, coleta, largo). */
+const Cabello: React.FC<{ peinado: Peinado; color: string }> = ({
+  peinado,
+  color,
+}) => {
+  switch (peinado) {
+    case "canas":
+    case "corto":
+      return (
+        <>
+          <Casquete color={color} alto={0.52} rough={0.95} />
+          {/* patillas y nuca */}
+          {[1, -1].map((s) => (
+            <mesh
+              key={s}
+              castShadow
+              position={[0.077 * s, -0.018, -0.022]}
+              scale={[0.026, 0.05, 0.06]}
+            >
+              <sphereGeometry args={[1, 14, 10]} />
+              <Mat color={color} rough={0.95} />
+            </mesh>
+          ))}
+          <mesh
+            castShadow
+            position={[0, -0.03, -0.075]}
+            scale={[0.075, 0.055, 0.04]}
+          >
+            <sphereGeometry args={[1, 18, 12]} />
+            <Mat color={color} rough={0.95} />
+          </mesh>
+        </>
+      );
+    case "copete":
+      return (
+        <>
+          <Casquete color={color} alto={0.5} rough={0.7} />
+          {/* copete: volumen al frente, peinado hacia arriba y atrás */}
+          <mesh
+            castShadow
+            position={[0, 0.1, 0.035]}
+            rotation={[deg(-25), 0, 0]}
+            scale={[0.07, 0.04, 0.07]}
+          >
+            <sphereGeometry args={[1, 24, 16]} />
+            <Mat color={color} rough={0.7} />
+          </mesh>
+          <mesh
+            castShadow
+            position={[0.012, 0.118, 0.0]}
+            rotation={[deg(-10), 0, deg(-8)]}
+            scale={[0.06, 0.03, 0.08]}
+          >
+            <sphereGeometry args={[1, 20, 14]} />
+            <Mat color={color} rough={0.7} />
+          </mesh>
+          {/* lados rapados (más cortos) */}
+          {[1, -1].map((s) => (
+            <mesh
+              key={s}
+              castShadow
+              position={[0.079 * s, -0.005, -0.02]}
+              scale={[0.018, 0.045, 0.06]}
+            >
+              <sphereGeometry args={[1, 14, 10]} />
+              <Mat color={color} rough={0.95} />
+            </mesh>
+          ))}
+        </>
+      );
+    case "chongo":
+      return (
+        <>
+          <Casquete color={color} alto={0.6} rough={0.75} />
+          <mesh
+            castShadow
+            position={[0, 0.06, -0.12]}
+            scale={[0.052, 0.05, 0.046]}
+          >
+            <sphereGeometry args={[1, 22, 16]} />
+            <Mat color={color} rough={0.75} />
+          </mesh>
+        </>
+      );
+    case "melena":
+      return (
+        <>
+          <Casquete color={color} alto={0.58} rough={0.7} />
+          {/* melena a la altura de la mandíbula, con fleco de lado */}
+          <Cortina
+            color={color}
+            largo={Math.PI * 0.74}
+            abierto={0.85}
+            escala={1.06}
+          />
+          <mesh
+            castShadow
+            position={[0.02, 0.07, 0.085]}
+            rotation={[deg(-30), 0, deg(-18)]}
+            scale={[0.07, 0.03, 0.035]}
+          >
+            <sphereGeometry args={[1, 20, 12]} />
+            <Mat color={color} rough={0.7} />
+          </mesh>
+        </>
+      );
+    case "coleta":
+      return (
+        <>
+          <Casquete color={color} alto={0.6} rough={0.7} />
+          {/* liga y coleta que cae por la espalda */}
+          <mesh position={[0, 0.07, -0.122]} rotation={[deg(70), 0, 0]}>
+            <torusGeometry args={[0.022, 0.008, 8, 16]} />
+            <Mat color="#e64980" rough={0.5} />
+          </mesh>
+          <group position={[0, 0.07, -0.13]} rotation={[deg(18), 0, 0]}>
+            <mesh castShadow position={[0, -0.1, -0.02]} scale={[1, 1, 0.85]}>
+              <capsuleGeometry args={[0.03, 0.16, 8, 16]} />
+              <Mat color={color} rough={0.7} />
+            </mesh>
+            <mesh castShadow position={[0, -0.2, -0.035]}>
+              <coneGeometry args={[0.028, 0.08, 14]} />
+              <Mat color={color} rough={0.7} />
+            </mesh>
+          </group>
+        </>
+      );
+    case "largo":
+      return (
+        <>
+          <Casquete color={color} alto={0.6} rough={0.7} />
+          <Cortina
+            color={color}
+            largo={Math.PI * 0.8}
+            abierto={0.8}
+            escala={1.05}
+          />
+          {/* caída larga por la espalda (hasta media espalda) */}
+          <mesh
+            castShadow
+            position={[0, -0.16, -0.085]}
+            rotation={[deg(6), 0, 0]}
+            scale={[1, 1, 0.45]}
+          >
+            <capsuleGeometry args={[0.085, 0.2, 8, 20]} />
+            <Mat color={color} rough={0.7} />
+          </mesh>
+          {/* mechones al frente sobre los hombros */}
+          {[1, -1].map((s) => (
+            <mesh
+              key={s}
+              castShadow
+              position={[0.085 * s, -0.12, 0.0]}
+              rotation={[deg(-6), 0, deg(4 * s)]}
+              scale={[0.5, 1, 0.6]}
+            >
+              <capsuleGeometry args={[0.03, 0.14, 6, 12]} />
+              <Mat color={color} rough={0.7} />
+            </mesh>
+          ))}
+        </>
+      );
+  }
+};
+
 export const Humanoide: React.FC<{
   pose: Pose;
   aspecto: Aspecto;
@@ -278,7 +528,7 @@ export const Humanoide: React.FC<{
   /** Algo en la muñeca izquierda (el reloj). */
   enMunecaI?: React.ReactNode;
 }> = ({ pose: p, aspecto: a, enManoI, enManoD, enMunecaI }) => {
-  const mujer = a.peinado === "chongo";
+  const mujer = a.mujer ?? PEINADOS_MUJER.includes(a.peinado);
   const k = (r: number) => (mujer ? r * 0.9 : r);
   const geo = useMemo(
     () => ({
@@ -501,55 +751,7 @@ export const Humanoide: React.FC<{
                 <Mat color={a.piel} rough={0.5} />
               </mesh>
             ))}
-            {/* cabello */}
-            {a.peinado === "canas" ? (
-              <>
-                <mesh
-                  castShadow
-                  position={[0, 0.012, -0.002]}
-                  scale={[0.1, 0.124, 0.124]}
-                  rotation={[deg(-4), 0, 0]}
-                >
-                  <sphereGeometry
-                    args={[1, 28, 18, 0, Math.PI * 2, 0, Math.PI * 0.55]}
-                  />
-                  <Mat color={a.cabello} rough={0.95} />
-                </mesh>
-                {[1, -1].map((s) => (
-                  <mesh
-                    key={s}
-                    castShadow
-                    position={[0.074 * s, -0.01, -0.034]}
-                    scale={[0.03, 0.05, 0.06]}
-                  >
-                    <sphereGeometry args={[1, 14, 10]} />
-                    <Mat color={a.cabello} rough={0.95} />
-                  </mesh>
-                ))}
-              </>
-            ) : (
-              <>
-                <mesh
-                  castShadow
-                  position={[0, 0.006, 0.002]}
-                  scale={[0.102, 0.13, 0.126]}
-                  rotation={[deg(-3), 0, 0]}
-                >
-                  <sphereGeometry
-                    args={[1, 28, 18, 0, Math.PI * 2, 0, Math.PI * 0.6]}
-                  />
-                  <Mat color={a.cabello} rough={0.8} />
-                </mesh>
-                <mesh
-                  castShadow
-                  position={[0, 0.055, -0.118]}
-                  scale={[0.05, 0.048, 0.045]}
-                >
-                  <sphereGeometry args={[1, 20, 14]} />
-                  <Mat color={a.cabello} rough={0.8} />
-                </mesh>
-              </>
-            )}
+            <Cabello peinado={a.peinado} color={a.cabello} />
             {/* lentes */}
             {a.lentes && (
               <group position={[0, 0.012, 0.094]}>
