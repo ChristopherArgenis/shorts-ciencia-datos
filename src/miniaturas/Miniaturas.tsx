@@ -28,6 +28,7 @@ import { PuertasMini } from "../shorts/intuicion/MontyHall";
 import { RuletaMini } from "../shorts/intuicion/Ruleta";
 import { ReganoMini } from "../shorts/intuicion/Regano";
 import { AmigosMini } from "../shorts/intuicion/Amigos";
+import { BueyMini } from "../shorts/intuicion/Buey";
 
 // Miniaturas verticales 1080×1920 para los Shorts.
 // Regla: máximo 3 palabras, distintas al título, legibles al tamaño del feed.
@@ -1972,6 +1973,23 @@ export const MiniIntuicion5: React.FC = () => (
       <Grande size={260} color={C.ink}>
         <span style={{ color: "#ffd43b" }}>3</span> VS{" "}
         <span style={{ color: "#4dabf7" }}>14</span>
+      </Grande>
+    </AbsoluteFill>
+  </AbsoluteFill>
+);
+
+export const MiniIntuicion6: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: "#bde0fe" }}>
+    <BueyMini />
+    <AbsoluteFill
+      style={{
+        background:
+          "linear-gradient(#0b1630ee 0%, #0b163099 26%, transparent 42%)",
+      }}
+    />
+    <AbsoluteFill style={{ alignItems: "center", paddingTop: 250 }}>
+      <Grande size={280} color={C.yellow}>
+        543 KG
       </Grande>
     </AbsoluteFill>
   </AbsoluteFill>

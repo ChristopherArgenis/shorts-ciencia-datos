@@ -394,6 +394,14 @@ Plan en `docs/plan-serie-intuicion-3d.md`; guiones en `docs/guiones-intuicion-1-
 > Simulamos una red de 1,000 personas: el 89 % tiene menos amigos que el promedio de sus amigos (4 contra 14). Simulación hecha en Python. Animación 3D.
 **#:** #estadistica #redes #psicologia #cienciadedatos #shorts
 
+## Intuición 6: 800 extraños adivinaron el peso de un buey (3D)
+**Título:** 800 extraños adivinaron el peso de un buey
+**Miniatura:** `MiniIntuicion6-Buey` → "543 KG"
+**Descripción:**
+> En 1906, en una feria de Inglaterra, casi 800 personas apostaron cuánto pesaría un buey. Casi nadie atinó, pero la apuesta de en medio (547 kg) quedó a solo 4 kilos del peso real (543 kg): lo que pesa un gato. Los errores de unos cancelan los de otros, siempre que cada quien piense por su cuenta.
+> Es la "sabiduría de las masas", publicada por Francis Galton en Nature en 1907 ("Vox Populi"). Peso en canal. Animación 3D.
+**#:** #estadistica #sabiduriadelasmasas #datos #cienciadedatos #shorts
+
 ---
 
 # Serie: Matemáticas que sí usa un científico de datos (8 partes)
