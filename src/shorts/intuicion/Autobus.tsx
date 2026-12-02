@@ -17,7 +17,7 @@ import { Humanoide, poseEn, type Aspecto } from "../../kit/three/Humanoide";
 import { Multitud } from "../../kit/three/Escenario";
 import { azar } from "../../kit/three/Espacio";
 import { camaraEn } from "../../kit/three/Camara";
-import { resorte } from "../../kit/three/Fisica";
+import { rebote, resorte } from "../../kit/three/Fisica";
 import {
   ASPECTO_CONCURSANTE,
   CRUZADO,
@@ -28,14 +28,15 @@ import {
 // Verificado con simulación: autobuses exactos cada 10 min → espera media 5 min; al azar con media 10 → 10 min.
 // Salones (ilustrativo): 4 grupos de 10 y 1 de 60 → grupo promedio 20, el alumno promedio está en uno de 40
 // (paradoja del tamaño de clase, Feld y Grofman 1977). Plantilla de 5 bloques, ~27 s.
+// v2: sombras, paleta saturada (sin pasteles), autobuses detallados y canicas en la analogía.
 
 const S = "autobus" as const;
-const CIELO = "#cfe8ff";
+const CIELO = "#3a86c8";
 const PASAJERA: Aspecto = {
   ...ASPECTO_CONCURSANTE,
   peinado: "coleta",
-  cabello: "#5c3a1e",
-  torso: "#e64980",
+  cabello: "#3b2414",
+  torso: "#d6336c",
 };
 
 const lienzo = (
@@ -52,41 +53,146 @@ const lienzo = (
   return t;
 };
 
-/** Autobús de piezas (mira a +x). */
-const Bus: React.FC<{ color?: string }> = ({ color = "#fab005" }) => (
-  <group>
-    <mesh castShadow position={[0, 0.75, 0]}>
-      <boxGeometry args={[2.6, 1.1, 0.95]} />
-      <meshStandardMaterial color={color} roughness={0.4} />
-    </mesh>
-    <mesh position={[0.05, 0.95, 0]}>
-      <boxGeometry args={[2.4, 0.4, 0.97]} />
-      <meshStandardMaterial color="#1c2a3a" roughness={0.2} metalness={0.4} />
-    </mesh>
-    <mesh position={[1.31, 0.9, 0]}>
-      <boxGeometry args={[0.02, 0.55, 0.8]} />
-      <meshStandardMaterial color="#1c2a3a" roughness={0.2} />
-    </mesh>
-    {[
-      [0.85, 0.48],
-      [0.85, -0.48],
-      [-0.85, 0.48],
-      [-0.85, -0.48],
-    ].map(([x, z], i) => (
-      <mesh key={i} position={[x, 0.22, z]} rotation={[Math.PI / 2, 0, 0]}>
-        <cylinderGeometry args={[0.22, 0.22, 0.12, 20]} />
-        <meshStandardMaterial color="#212529" />
+/** Caja de esquinas redondeadas (perfil extruido). */
+const useCajaRedonda = (
+  largo: number,
+  alto: number,
+  ancho: number,
+  r: number,
+) =>
+  useMemo(() => {
+    const s = new THREE.Shape();
+    const x = largo / 2;
+    const y = alto / 2;
+    s.moveTo(-x + r, -y);
+    s.lineTo(x - r, -y);
+    s.quadraticCurveTo(x, -y, x, -y + r);
+    s.lineTo(x, y - r);
+    s.quadraticCurveTo(x, y, x - r, y);
+    s.lineTo(-x + r, y);
+    s.quadraticCurveTo(-x, y, -x, y - r);
+    s.lineTo(-x, -y + r);
+    s.quadraticCurveTo(-x, -y, -x + r, -y);
+    const g = new THREE.ExtrudeGeometry(s, {
+      depth: ancho - 0.08,
+      bevelEnabled: true,
+      bevelSize: 0.04,
+      bevelThickness: 0.04,
+      bevelSegments: 4,
+      curveSegments: 10,
+    });
+    g.translate(0, 0, -(ancho - 0.08) / 2);
+    g.computeVertexNormals();
+    return g;
+  }, [largo, alto, ancho, r]);
+
+/** Autobús urbano (mira a +x): carrocería redondeada, ventanas con marcos, puerta, faros, defensas y ruedas. */
+const Bus: React.FC<{ color?: string; ruta?: string }> = ({
+  color = "#e03131",
+  ruta = "10",
+}) => {
+  const cuerpo = useCajaRedonda(2.7, 1.15, 0.98, 0.18);
+  const letrero = useMemo(
+    () =>
+      lienzo(256, 64, (g) => {
+        g.fillStyle = "#111";
+        g.fillRect(0, 0, 256, 64);
+        g.fillStyle = "#ffa94d";
+        g.font = "bold 44px monospace";
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        g.fillText(`${ruta} CENTRO`, 128, 34);
+      }),
+    [ruta],
+  );
+  const vidrio = (
+    <meshPhysicalMaterial
+      color="#14202e"
+      roughness={0.08}
+      metalness={0.3}
+      clearcoat={1}
+    />
+  );
+  return (
+    <group>
+      <mesh castShadow receiveShadow geometry={cuerpo} position={[0, 0.82, 0]}>
+        <meshPhysicalMaterial color={color} roughness={0.35} clearcoat={0.8} />
       </mesh>
-    ))}
-  </group>
-);
+      <mesh castShadow position={[0, 0.55, 0]}>
+        <boxGeometry args={[2.74, 0.1, 1.0]} />
+        <meshStandardMaterial color="#f8f9fa" roughness={0.4} />
+      </mesh>
+      <mesh castShadow position={[-0.2, 1.44, 0]}>
+        <boxGeometry args={[1.6, 0.1, 0.7]} />
+        <meshStandardMaterial color="#adb5bd" roughness={0.5} />
+      </mesh>
+      {[1, -1].map((lado) =>
+        [-0.95, -0.5, -0.05, 0.4].map((x) => (
+          <mesh key={`${lado}${x}`} position={[x, 1.0, 0.5 * lado]}>
+            <boxGeometry args={[0.38, 0.38, 0.02]} />
+            {vidrio}
+          </mesh>
+        )),
+      )}
+      <mesh position={[1.39, 0.98, 0]}>
+        <boxGeometry args={[0.02, 0.5, 0.86]} />
+        {vidrio}
+      </mesh>
+      <mesh position={[1.4, 1.3, 0]} rotation={[0, Math.PI / 2, 0]}>
+        <planeGeometry args={[0.7, 0.16]} />
+        <meshBasicMaterial map={letrero} />
+      </mesh>
+      <mesh position={[0.95, 0.78, 0.5]}>
+        <boxGeometry args={[0.36, 0.86, 0.02]} />
+        {vidrio}
+      </mesh>
+      {[0.32, -0.32].map((z) => (
+        <mesh key={z} position={[1.42, 0.48, z]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.07, 0.07, 0.03, 16]} />
+          <meshStandardMaterial
+            color="#fff9db"
+            emissive="#ffe066"
+            emissiveIntensity={0.8}
+          />
+        </mesh>
+      ))}
+      {[1.42, -1.42].map((x) => (
+        <mesh key={x} castShadow position={[x, 0.32, 0]}>
+          <boxGeometry args={[0.08, 0.14, 1.02]} />
+          <meshStandardMaterial color="#343a40" roughness={0.6} />
+        </mesh>
+      ))}
+      {[
+        [0.85, 0.5],
+        [0.85, -0.5],
+        [-0.85, 0.5],
+        [-0.85, -0.5],
+      ].map(([x, z], i) => (
+        <group key={i} position={[x, 0.24, z]} rotation={[Math.PI / 2, 0, 0]}>
+          <mesh castShadow>
+            <cylinderGeometry args={[0.24, 0.24, 0.16, 24]} />
+            <meshStandardMaterial color="#1a1a1a" roughness={0.9} />
+          </mesh>
+          <mesh position={[0, 0.085 * Math.sign(z), 0]}>
+            <cylinderGeometry args={[0.12, 0.12, 0.01, 16]} />
+            <meshStandardMaterial
+              color="#ced4da"
+              metalness={0.8}
+              roughness={0.3}
+            />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
+};
 
 /** Letrero de la parada: "cada 10 min". */
 const Letrero: React.FC = () => {
   const t = useMemo(
     () =>
       lienzo(256, 256, (g) => {
-        g.fillStyle = "#1971c2";
+        g.fillStyle = "#1864ab";
         g.fillRect(0, 0, 256, 256);
         g.fillStyle = "#fff";
         g.textAlign = "center";
@@ -99,78 +205,84 @@ const Letrero: React.FC = () => {
   );
   return (
     <group position={[-0.7, 0, 0.6]}>
-      <mesh position={[0, 1.1, 0]}>
+      <mesh castShadow position={[0, 1.1, 0]}>
         <cylinderGeometry args={[0.03, 0.03, 2.2, 10]} />
         <meshStandardMaterial color="#868e96" metalness={0.6} />
       </mesh>
-      <mesh position={[0, 2.25, 0.03]}>
-        <planeGeometry args={[0.7, 0.7]} />
+      <mesh castShadow position={[0, 2.25, 0.03]}>
+        <boxGeometry args={[0.7, 0.7, 0.03]} />
         <meshStandardMaterial map={t} />
       </mesh>
     </group>
   );
 };
 
+const EDIFICIOS = [
+  "#c8553d",
+  "#2a9d8f",
+  "#e9c46a",
+  "#264653",
+  "#f28f3b",
+  "#6c757d",
+];
+
 /** La parada: banqueta, calle, techo y la pasajera esperando. */
 const Parada: React.FC<{
   cam: Camara;
   pose?: ReturnType<typeof poseEn>;
-  buses?: number[]; // posiciones x de autobuses en la calle
-  gente?: number; // personas esperando (además de la pasajera)
+  buses?: number[];
+  gente?: number;
 }> = ({ cam, pose = CRUZADO, buses = [], gente = 0 }) => (
   <Lienzo
     cam={cam}
     fondo={CIELO}
-    ambiente={0.75}
-    luz={{ pos: [4, 8, 5], intensidad: 2.4 }}
+    ambiente={0.32}
+    luz={{ pos: [3.5, 7, 4], intensidad: 4 }}
   >
-    {/* calle y banqueta */}
     <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 2.2]}>
       <planeGeometry args={[40, 2.6]} />
-      <meshStandardMaterial color="#495057" roughness={0.9} />
+      <meshStandardMaterial color="#3d4248" roughness={0.9} />
     </mesh>
     {Array.from({ length: 14 }).map((_, i) => (
       <mesh
         key={i}
+        receiveShadow
         rotation={[-Math.PI / 2, 0, 0]}
         position={[-13 + i * 2, 0.005, 2.2]}
       >
         <planeGeometry args={[0.9, 0.08]} />
-        <meshBasicMaterial color="#f8f9fa" />
+        <meshStandardMaterial color="#f1f3f5" />
       </mesh>
     ))}
-    <mesh receiveShadow position={[0, 0.06, -0.6]}>
+    <mesh receiveShadow castShadow position={[0, 0.06, -0.6]}>
       <boxGeometry args={[40, 0.12, 3]} />
-      <meshStandardMaterial color="#ced4da" roughness={0.9} />
+      <meshStandardMaterial color="#adb5bd" roughness={0.9} />
     </mesh>
-    {/* edificios al fondo */}
     {[-6, -3.5, -1, 1.5, 4, 6.5].map((x, i) => (
-      <mesh key={i} position={[x, 1.6 + (i % 3) * 0.6, -3.2]}>
+      <mesh
+        key={i}
+        castShadow
+        receiveShadow
+        position={[x, 1.6 + (i % 3) * 0.6, -3.2]}
+      >
         <boxGeometry args={[2.2, 3.2 + (i % 3) * 1.2, 1]} />
-        <meshStandardMaterial
-          color={
-            ["#ffd8a8", "#d0bfff", "#b2f2bb", "#ffc9c9", "#a5d8ff", "#fff3bf"][
-              i
-            ]
-          }
-        />
+        <meshStandardMaterial color={EDIFICIOS[i]} roughness={0.8} />
       </mesh>
     ))}
-    {/* techo de la parada */}
     <group position={[0.3, 0.12, -0.6]}>
       {[-0.9, 0.9].map((x) => (
-        <mesh key={x} position={[x, 1.1, -0.5]}>
+        <mesh key={x} castShadow position={[x, 1.1, -0.5]}>
           <boxGeometry args={[0.06, 2.2, 0.06]} />
-          <meshStandardMaterial color="#495057" />
+          <meshStandardMaterial color="#343a40" />
         </mesh>
       ))}
-      <mesh position={[0, 2.2, -0.1]} rotation={[0.15, 0, 0]}>
+      <mesh castShadow position={[0, 2.2, -0.1]} rotation={[0.15, 0, 0]}>
         <boxGeometry args={[2.2, 0.06, 1.2]} />
-        <meshPhysicalMaterial color="#a5d8ff" transparent opacity={0.6} />
+        <meshStandardMaterial color="#1c7ed6" roughness={0.4} />
       </mesh>
       <mesh position={[0, 1.1, -0.55]}>
         <boxGeometry args={[1.8, 1.6, 0.03]} />
-        <meshPhysicalMaterial color="#e7f5ff" transparent opacity={0.35} />
+        <meshPhysicalMaterial color="#a5d8ff" transparent opacity={0.3} />
       </mesh>
     </group>
     <Letrero />
@@ -190,7 +302,7 @@ const Parada: React.FC<{
     ) : null}
     {buses.map((x, i) => (
       <group key={i} position={[x, 0, 2.2]}>
-        <Bus color={i % 2 ? "#4dabf7" : "#fab005"} />
+        <Bus color={i % 2 ? "#1971c2" : "#e03131"} />
       </group>
     ))}
   </Lienzo>
@@ -235,7 +347,7 @@ const CAM_PARADA: Camara = {
   fov: 50,
 };
 
-// 1 · Gancho (y cierre): la parada, el letrero y un reloj que ya marca 10:00.
+// 1 · Gancho (y cierre)
 const Portada: React.FC = () => {
   const f = useCurrentFrame();
   const s = f / 30;
@@ -272,8 +384,8 @@ const Portada: React.FC = () => {
           ⏱ 10:00
         </div>
         <Sub size={54} color={C.ink}>
-          esperas <span style={{ color: "#ff8787" }}>10</span>, no{" "}
-          <span style={{ color: "#69db7c" }}>5</span>
+          esperas <span style={{ color: "#ff6b6b" }}>10</span>, no{" "}
+          <span style={{ color: "#51cf66" }}>5</span>
         </Sub>
       </Centro>
     </>
@@ -281,123 +393,142 @@ const Portada: React.FC = () => {
 };
 const Gancho = () => <Portada />;
 
-// 2-3 · Analogía: regla con huecos desiguales y dardos que caen en los grandes.
-const MARCAS = [0, 0.4, 2.6, 3.0, 3.3, 5.8, 6.1, 6.5, 8.6]; // posiciones de los autobuses (huecos desiguales)
-const X0 = -4.3;
-const huecoDe = (x: number) => {
+// 2-3 · Analogía: regla a lo largo de la pantalla con huecos grandes y chicos; caen canicas.
+const MARCAS = [0, 0.4, 2.6, 3.0, 3.3, 5.8, 6.1, 6.5, 8.6];
+const L = 0.44;
+const Z0 = -1.9;
+const zDe = (u: number) => Z0 + u * L;
+const huecoDe = (u: number) => {
   for (let i = 0; i < MARCAS.length - 1; i++)
-    if (x >= MARCAS[i] && x < MARCAS[i + 1]) return i;
+    if (u >= MARCAS[i] && u < MARCAS[i + 1]) return i;
   return -1;
 };
-const DARDOS = (() => {
+const grande = (i: number) => MARCAS[i + 1] - MARCAS[i] > 1.5;
+const CANICAS = (() => {
   const r = azar(12);
-  return Array.from({ length: 30 }, (_, i) => ({
-    x: r() * MARCAS[MARCAS.length - 1],
-    z: r() * 0.5 - 0.25,
-    t: 0.2 + i * 0.09,
-  }));
+  const colores = [
+    "#e03131",
+    "#1971c2",
+    "#2f9e44",
+    "#f08c00",
+    "#9c36b5",
+    "#0c8599",
+  ];
+  return Array.from({ length: 28 }, (_, i) => {
+    const u = r() * MARCAS[MARCAS.length - 1];
+    const h = huecoDe(u);
+    const a = MARCAS[h] + 0.12;
+    const b = MARCAS[h + 1] - 0.12;
+    return {
+      u: Math.min(b, Math.max(a, u)),
+      x: r() * 0.6 - 0.3,
+      t: 0.15 + i * 0.1,
+      color: colores[i % colores.length],
+    };
+  });
 })();
 
-const Regla: React.FC<{ dardos?: boolean }> = ({ dardos = false }) => {
+const Regla: React.FC<{ canicas?: boolean }> = ({ canicas = false }) => {
   const f = useCurrentFrame();
   const s = f / 30;
-  const caidos = DARDOS.filter((d) => s >= d.t + 0.45);
-  const cuenta = new Map<number, number>();
-  caidos.forEach((d) =>
-    cuenta.set(huecoDe(d.x), (cuenta.get(huecoDe(d.x)) ?? 0) + 1),
+  const cam = camaraEn(
+    [
+      [0, { pos: [0.0, 5.6, 2.3], mira: [0, 0, 0.05], fov: 50 }],
+      [3, { pos: [0.0, 5.2, 2.1], mira: [0, 0, 0.05], fov: 50 }],
+    ],
+    s,
   );
-  const cam: Camara = { pos: [0, 2.5, 2.9], mira: [0, 0, 0.15], fov: 50 };
-  const grandes = caidos.filter(
-    (d) => MARCAS[huecoDe(d.x) + 1] - MARCAS[huecoDe(d.x)] > 1.5,
-  ).length;
+  const caidas = canicas ? CANICAS.filter((c) => s >= c.t + 0.5) : [];
+  const cuenta = new Map<number, number>();
+  caidas.forEach((c) =>
+    cuenta.set(huecoDe(c.u), (cuenta.get(huecoDe(c.u)) ?? 0) + 1),
+  );
+  const enGrandes = caidas.filter((c) => grande(huecoDe(c.u))).length;
   return (
     <>
       <Lienzo
         cam={cam}
-        fondo="#fff9db"
-        ambiente={0.85}
-        luz={{ pos: [2, 6, 4], intensidad: 2.2 }}
+        fondo="#1b263b"
+        ambiente={0.3}
+        luz={{ pos: [2.5, 6, 3], intensidad: 4 }}
       >
-        <mesh rotation={[-Math.PI / 2, 0, 0]}>
+        <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]}>
           <planeGeometry args={[30, 30]} />
-          <meshStandardMaterial color="#fff3bf" />
+          <meshStandardMaterial color="#415a77" roughness={0.8} />
         </mesh>
-        <group scale={0.22}>
-          {MARCAS.slice(0, -1).map((m, i) => {
-            const ancho = MARCAS[i + 1] - m;
-            const lleno = dardos ? Math.min(1, (cuenta.get(i) ?? 0) / 4) : 0;
-            return (
-              <mesh
-                key={i}
-                position={[X0 + m + ancho / 2, 0.02, 0]}
-                rotation={[-Math.PI / 2, 0, 0]}
-              >
-                <planeGeometry args={[ancho - 0.04, 0.9]} />
-                <meshStandardMaterial
-                  color={ancho > 1.5 ? "#74c0fc" : "#ffc9c9"}
-                  emissive={ancho > 1.5 ? "#339af0" : "#000"}
-                  emissiveIntensity={lleno * 0.6}
-                />
-              </mesh>
-            );
-          })}
-          {MARCAS.map((m, i) => (
-            <group
+        {MARCAS.slice(0, -1).map((m, i) => {
+          const largo = (MARCAS[i + 1] - m) * L;
+          const lleno = Math.min(1, (cuenta.get(i) ?? 0) / 4);
+          return (
+            <mesh
               key={i}
-              position={[X0 + m, 0, -0.75]}
-              scale={0.18}
-              rotation={[0, Math.PI / 2, 0]}
+              receiveShadow
+              position={[0, 0.02, zDe(m) + largo / 2]}
             >
-              <Bus color="#fab005" />
-            </group>
-          ))}
-          {dardos
-            ? DARDOS.map((d, i) => {
-                const dt = s - d.t;
-                if (dt < 0) return null;
-                const y = Math.max(0.12, 3 - 14 * dt * dt);
-                return (
-                  <group
-                    key={i}
-                    position={[X0 + d.x, y, d.z]}
-                    rotation={[Math.PI, 0, 0]}
-                  >
-                    <mesh position={[0, -0.1, 0]}>
-                      <cylinderGeometry args={[0.012, 0.012, 0.2, 6]} />
-                      <meshStandardMaterial color="#343a40" />
-                    </mesh>
-                    <mesh position={[0, 0.02, 0]}>
-                      <coneGeometry args={[0.014, 0.05, 6]} />
-                      <meshStandardMaterial color="#adb5bd" metalness={0.8} />
-                    </mesh>
-                    <mesh position={[0, -0.22, 0]}>
-                      <boxGeometry args={[0.08, 0.06, 0.005]} />
-                      <meshStandardMaterial color="#e03131" />
-                    </mesh>
-                  </group>
-                );
-              })
-            : null}
-        </group>
+              <boxGeometry args={[0.9, 0.04, largo - 0.03]} />
+              <meshStandardMaterial
+                color={grande(i) ? "#1c7ed6" : "#e03131"}
+                emissive={grande(i) ? "#1c7ed6" : "#000"}
+                emissiveIntensity={lleno * 0.5}
+                roughness={0.5}
+              />
+            </mesh>
+          );
+        })}
+        {MARCAS.map((m, i) => (
+          <group
+            key={i}
+            position={[0.62, 0, zDe(m)]}
+            scale={0.14}
+            rotation={[0, Math.PI / 2, 0]}
+          >
+            <Bus color={i % 2 ? "#1971c2" : "#e03131"} />
+          </group>
+        ))}
+        {MARCAS.map((m, i) => (
+          <mesh key={`s${i}`} castShadow position={[0, 0.06, zDe(m)]}>
+            <boxGeometry args={[0.95, 0.08, 0.025]} />
+            <meshStandardMaterial color="#f8f9fa" />
+          </mesh>
+        ))}
+        {canicas
+          ? CANICAS.map((c, i) => {
+              const dt = s - c.t;
+              if (dt < 0) return null;
+              const y = 0.065 + rebote(dt, 1.6, 0.45);
+              return (
+                <mesh key={i} castShadow position={[c.x, y, zDe(c.u)]}>
+                  <sphereGeometry args={[0.055, 24, 16]} />
+                  <meshPhysicalMaterial
+                    color={c.color}
+                    roughness={0.05}
+                    clearcoat={1}
+                    clearcoatRoughness={0.05}
+                    metalness={0.1}
+                  />
+                </mesh>
+              );
+            })
+          : null}
       </Lienzo>
-      <Velo alto={640} />
+      <Velo alto={600} />
       <Centro top={250}>
-        {dardos ? (
+        {canicas ? (
           <>
-            <Grande mono={false} size={84} color={C.ink}>
-              🎯 casi siempre: el grande
+            <Grande mono={false} size={74} color={C.ink}>
+              casi siempre: el grande
             </Grande>
             <Sub size={46} color={C.dim}>
               en huecos grandes:{" "}
               <span style={{ color: "#74c0fc", fontFamily: MONO }}>
-                {grandes}
+                {enGrandes}
               </span>{" "}
-              de {caidos.length}
+              de {caidas.length}
             </Sub>
           </>
         ) : (
           <>
-            <Grande mono={false} size={84} color={C.ink}>
+            <Grande mono={false} size={74} color={C.ink}>
               huecos grandes y chicos
             </Grande>
             <Sub size={46} color={C.dim}>
@@ -406,13 +537,13 @@ const Regla: React.FC<{ dardos?: boolean }> = ({ dardos = false }) => {
           </>
         )}
       </Centro>
-      {dardos
-        ? [0, 1, 2, 3, 4].map((i) => (
+      {canicas
+        ? [0, 1, 2, 3, 4, 5].map((i) => (
             <Sfx
               key={i}
               src="tick.wav"
-              at={Math.round((0.65 + i * 0.45) * 30)}
-              volume={0.25}
+              at={Math.round((0.75 + i * 0.4) * 30)}
+              volume={0.22}
             />
           ))
         : null}
@@ -420,10 +551,10 @@ const Regla: React.FC<{ dardos?: boolean }> = ({ dardos = false }) => {
   );
 };
 const Analogia1 = () => <Regla />;
-const Analogia2 = () => <Regla dardos />;
+const Analogia2 = () => <Regla canicas />;
 
-// 4 · Concepto: autobuses que llegan juntos y luego un hueco largo; la gente se acumula en el hueco.
-const LLEGADAS = [0.2, 0.9, 4.6]; // segundos en que pasa un autobús por la parada
+// 4 · Concepto: autobuses juntos y luego un hueco largo; la gente se acumula.
+const LLEGADAS = [0.2, 0.9, 4.6];
 const Concepto = () => {
   const f = useCurrentFrame();
   const s = f / 30;
@@ -442,10 +573,10 @@ const Concepto = () => {
       />
       <Velo />
       <Centro top={240}>
-        <Etiqueta fondo="#a5d8ff">paradoja de la inspección</Etiqueta>
+        <Etiqueta fondo="#74c0fc">paradoja de la inspección</Etiqueta>
         <Sub size={48} color={C.ink}>
           la mayoría llega en la espera{" "}
-          <span style={{ color: "#ff8787" }}>larga</span>
+          <span style={{ color: "#ff6b6b" }}>larga</span>
         </Sub>
         <div
           style={{
@@ -465,7 +596,7 @@ const Concepto = () => {
   );
 };
 
-// 5 · Ejemplo real: exactos 5 min vs al azar 10 min (dos líneas de tiempo en 2D).
+// 5 · Ejemplo real: exactos 5 min vs al azar 10 min.
 const REGULAR = [0, 10, 20, 30, 40, 50];
 const ALAZAR = [0, 3, 4, 17, 19, 31, 50];
 const Relojes = () => {
@@ -535,8 +666,8 @@ const Relojes = () => {
         <Sub size={46} color={C.dim}>
           espera promedio
         </Sub>
-        {fila(REGULAR, "#69db7c", "exactos", 5, 1.4)}
-        {fila(ALAZAR, "#ff8787", "al azar", 10, 2.2)}
+        {fila(REGULAR, "#51cf66", "exactos", 5, 1.4)}
+        {fila(ALAZAR, "#ff6b6b", "al azar", 10, 2.2)}
         <div
           style={{
             marginTop: 34,
@@ -544,7 +675,7 @@ const Relojes = () => {
             opacity: s >= 2.2 ? 1 : 0,
           }}
         >
-          <Etiqueta fondo="#ffc9c9">¡el doble!</Etiqueta>
+          <Etiqueta fondo="#ff8787">¡el doble!</Etiqueta>
         </div>
         <div
           style={{
@@ -563,6 +694,16 @@ const Relojes = () => {
 };
 
 // 6 · Ejemplo real: 4 salones de 10 y uno de 60.
+const Piso: React.FC<{ w: number; d: number; color: string }> = ({
+  w,
+  d,
+  color,
+}) => (
+  <mesh receiveShadow castShadow position={[0, 0.04, 0]}>
+    <boxGeometry args={[w, 0.08, d]} />
+    <meshStandardMaterial color={color} roughness={0.7} />
+  </mesh>
+);
 const Salones = () => {
   const f = useCurrentFrame();
   const s = f / 30;
@@ -582,28 +723,27 @@ const Salones = () => {
   ];
   return (
     <>
-      <Lienzo cam={cam} fondo="#e7f5ff" ambiente={0.8}>
-        <mesh rotation={[-Math.PI / 2, 0, 0]}>
+      <Lienzo
+        cam={cam}
+        fondo="#1d3557"
+        ambiente={0.32}
+        luz={{ pos: [3, 8, 4], intensidad: 4 }}
+      >
+        <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]}>
           <planeGeometry args={[30, 30]} />
-          <meshStandardMaterial color="#dee2e6" />
+          <meshStandardMaterial color="#457b9d" roughness={0.9} />
         </mesh>
         {chicos.map(([x, z], i) => (
           <group key={i} position={[x, 0, z]}>
-            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]}>
-              <planeGeometry args={[1.4, 1.4]} />
-              <meshStandardMaterial color="#ffe8cc" />
-            </mesh>
-            <group scale={[0.42, 0.42 * sube, 0.42]}>
+            <Piso w={1.4} d={1.4} color="#b5835a" />
+            <group position={[0, 0.08, 0]} scale={[0.42, 0.42 * sube, 0.42]}>
               <Multitud filas={2} columnas={5} sep={0.62} semilla={i + 2} />
             </group>
           </group>
         ))}
         <group position={[1.9, 0, -0.65]}>
-          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]}>
-            <planeGeometry args={[2.8, 3.1]} />
-            <meshStandardMaterial color="#ffc9c9" />
-          </mesh>
-          <group scale={[0.42, 0.42 * sube, 0.42]}>
+          <Piso w={2.8} d={3.1} color="#c8553d" />
+          <group position={[0, 0.08, 0]} scale={[0.42, 0.42 * sube, 0.42]}>
             <Multitud
               filas={10}
               columnas={6}
@@ -657,7 +797,7 @@ const Final = () => <Portada />;
 const ESCENAS: EscenaCorta[] = [
   { nombre: "1 Gancho 3D", voz: "u1", Comp: Gancho, aire: 4 },
   { nombre: "2 Analogía regla 3D", voz: "u2", Comp: Analogia1, aire: 3 },
-  { nombre: "2 Analogía dardos 3D", voz: "u3", Comp: Analogia2, aire: 5 },
+  { nombre: "2 Analogía canicas 3D", voz: "u3", Comp: Analogia2, aire: 5 },
   { nombre: "3 Concepto 3D", voz: "u4", Comp: Concepto, aire: 6 },
   { nombre: "4 Ejemplo relojes", voz: "u5", Comp: Relojes, aire: 6 },
   { nombre: "4 Ejemplo salones 3D", voz: "u6", Comp: Salones, aire: 6 },
@@ -667,10 +807,10 @@ const ESCENAS: EscenaCorta[] = [
 export const TOTAL_AUTOBUS = linea(S, ESCENAS).total;
 
 export const Autobus: React.FC = () => (
-  <Corto short={S} escenas={ESCENAS} acento="#4dabf7" />
+  <Corto short={S} escenas={ESCENAS} acento="#1c7ed6" />
 );
 
-/** La parada con el letrero, para la miniatura. */
+/** La parada con el letrero y un autobús llegando, para la miniatura. */
 export const AutobusMini: React.FC = () => (
-  <Parada cam={CAM_PARADA} pose={PREOCUPADO} />
+  <Parada cam={CAM_PARADA} pose={PREOCUPADO} buses={[3.6]} />
 );

@@ -2018,7 +2018,7 @@ export const MiniIntuicion7: React.FC = () => (
 );
 
 export const MiniIntuicion8: React.FC = () => (
-  <AbsoluteFill style={{ backgroundColor: "#cfe8ff" }}>
+  <AbsoluteFill style={{ backgroundColor: "#3a86c8" }}>
     <AutobusMini />
     <AbsoluteFill
       style={{
