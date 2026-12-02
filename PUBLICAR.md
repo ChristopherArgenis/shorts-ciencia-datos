@@ -410,6 +410,14 @@ Plan en `docs/plan-serie-intuicion-3d.md`; guiones en `docs/guiones-intuicion-1-
 > Lo simulamos en Python con 10,000 búsquedas de 100 candidatos: la regla encontró al mejor 37 % de las veces; elegir al azar, solo 1 %. Modelo matemático simplificado. Animación 3D.
 **#:** #probabilidad #matematicas #cienciadedatos #citas #shorts
 
+## Intuición 8: Tu autobús pasa cada 10 min… y esperas 10 (3D)
+**Título:** Tu autobús pasa cada 10 min… y esperas 10
+**Miniatura:** `MiniIntuicion8-Autobus` → "¿NO ERAN 5?"
+**Descripción:**
+> Si tu autobús pasa "cada 10 minutos" pero llega de forma irregular, no esperas 5 minutos en promedio: puedes esperar 10. Es más probable llegar a la parada durante un hueco largo que durante uno corto.
+> Es la paradoja de la inspección. Por lo mismo, casi todos los alumnos están en los grupos más llenos. Ejemplo simplificado con autobuses que llegan al azar. Animación 3D.
+**#:** #probabilidad #estadistica #transporte #cienciadedatos #shorts
+
 ---
 
 # Serie: Matemáticas que sí usa un científico de datos (8 partes)

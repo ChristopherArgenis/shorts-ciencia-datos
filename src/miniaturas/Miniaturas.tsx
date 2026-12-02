@@ -30,6 +30,7 @@ import { ReganoMini } from "../shorts/intuicion/Regano";
 import { AmigosMini } from "../shorts/intuicion/Amigos";
 import { BueyMini } from "../shorts/intuicion/Buey";
 import { CitasMini } from "../shorts/intuicion/Citas";
+import { AutobusMini } from "../shorts/intuicion/Autobus";
 
 // Miniaturas verticales 1080×1920 para los Shorts.
 // Regla: máximo 3 palabras, distintas al título, legibles al tamaño del feed.
@@ -2011,6 +2012,23 @@ export const MiniIntuicion7: React.FC = () => (
       </Grande>
       <Grande size={150} color="#ff8787">
         NO ELIJAS
+      </Grande>
+    </AbsoluteFill>
+  </AbsoluteFill>
+);
+
+export const MiniIntuicion8: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: "#cfe8ff" }}>
+    <AutobusMini />
+    <AbsoluteFill
+      style={{
+        background:
+          "linear-gradient(#0b1630ee 0%, #0b163099 26%, transparent 42%)",
+      }}
+    />
+    <AbsoluteFill style={{ alignItems: "center", paddingTop: 260 }}>
+      <Grande size={165} color={C.yellow}>
+        ¿NO ERAN 5?
       </Grande>
     </AbsoluteFill>
   </AbsoluteFill>

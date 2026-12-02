@@ -758,5 +758,14 @@
   "c5": "Se le conoce como el problema de la secretaria: a quién contratar.",
   "c6": "En Python simulé diez mil búsquedas: así encuentras al mejor treinta y siete de cada cien veces. Al azar, solo una.",
   "c7": "Así que, si buscas pareja…"
+ },
+ "autobus": {
+  "u1": "Tu autobús pasa cada diez minutos… y aun así esperas diez, no cinco.",
+  "u2": "Imagina una regla con huecos grandes y chicos.",
+  "u3": "Lanza un dardo: casi siempre cae en uno grande.",
+  "u4": "Se llama paradoja de la inspección: llegas más seguido durante las esperas largas.",
+  "u5": "Si los autobuses llegan al azar, esperas el intervalo completo.",
+  "u6": "Y en la escuela: casi todos están en los grupos más llenos.",
+  "u7": "Así que, aunque te digan que…"
  }
 }
