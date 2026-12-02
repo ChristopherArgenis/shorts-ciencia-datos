@@ -81,6 +81,16 @@ StatsBomb duró 39 s y bajó a 42.4 % visto: **no pasar de 30 s** (ideal 24–28
   instanciada de miles, Sala, Puerta con bisagra, Cabra, Reflector) y más poses en `poses.ts`
   (caminar, preocupado, celebra, señala, lee, cruzado) con aspectos nuevos. Prueba: composición `PruebaKit`.
 - Render con WebGL por software (`swangle`, ya en `remotion.config.ts`); es más lento: renderizar de uno en uno.
+- **Estilo visual 3D obligatorio (desde el #8 rehecho):**
+  - **Sombras para dar profundidad:** todo objeto con `castShadow`, pisos y superficies con `receiveShadow`,
+    `Lienzo` con `ambiente` ≈ 0.3 y `luz.intensidad` ≈ 4 (luz direccional fuerte, poca luz ambiental).
+  - **Nada de colores pastel:** fondos y objetos con paleta saturada y contrastada (azules intensos, terracota,
+    verde petróleo, mostaza, rojo). Los pastel cansan la vista.
+  - **Utilería con detalle:** nada de cajas simples (ejemplo: el autobús de `Autobus.tsx`, con carrocería
+    redondeada, ventanas, faros, defensas y ruedas con rin).
+  - **Encuadre vertical:** si algo es largo, se acomoda a lo largo de la pantalla (eje vertical), no a lo ancho.
+- **Personas:** `Humanoide` con forma (músculos, torso, cabeza ovoide) y 6 peinados que definen el cuerpo:
+  hombre `corto`/`copete`; mujer `chongo`/`melena`/`coleta`/`largo`.
 
 ## Entrega de cada video nuevo
 Al terminar cada video, entregar SIEMPRE en el chat, listo para copiar a YouTube:
