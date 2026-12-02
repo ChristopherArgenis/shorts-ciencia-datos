@@ -31,6 +31,7 @@ import { AmigosMini } from "../shorts/intuicion/Amigos";
 import { BueyMini } from "../shorts/intuicion/Buey";
 import { CitasMini } from "../shorts/intuicion/Citas";
 import { AutobusMini } from "../shorts/intuicion/Autobus";
+import { BenfordMini } from "../shorts/intuicion/Benford";
 
 // Miniaturas verticales 1080×1920 para los Shorts.
 // Regla: máximo 3 palabras, distintas al título, legibles al tamaño del feed.
@@ -2029,6 +2030,26 @@ export const MiniIntuicion8: React.FC = () => (
     <AbsoluteFill style={{ alignItems: "center", paddingTop: 260 }}>
       <Grande size={165} color={C.yellow}>
         ¿NO ERAN 5?
+      </Grande>
+    </AbsoluteFill>
+  </AbsoluteFill>
+);
+
+export const MiniIntuicion9: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: "#14213d" }}>
+    <BenfordMini />
+    <AbsoluteFill
+      style={{
+        background:
+          "linear-gradient(#14213dee 0%, #14213d99 26%, transparent 42%)",
+      }}
+    />
+    <AbsoluteFill style={{ alignItems: "center", paddingTop: 230 }}>
+      <Grande size={220} color={C.yellow}>
+        30 %
+      </Grande>
+      <Grande size={120} color={C.ink}>
+        EMPIEZA ASÍ
       </Grande>
     </AbsoluteFill>
   </AbsoluteFill>

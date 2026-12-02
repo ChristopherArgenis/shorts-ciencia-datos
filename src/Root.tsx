@@ -91,6 +91,7 @@ import { Amigos, TOTAL_AMIGOS } from "./shorts/intuicion/Amigos";
 import { Buey, TOTAL_BUEY } from "./shorts/intuicion/Buey";
 import { Citas, TOTAL_CITAS } from "./shorts/intuicion/Citas";
 import { Autobus, TOTAL_AUTOBUS } from "./shorts/intuicion/Autobus";
+import { Benford, TOTAL_BENFORD } from "./shorts/intuicion/Benford";
 import { PruebaPersonas } from "./kit/three/PruebaPersonas";
 import { NanoPrueba, NanoPruebaCara } from "./encargos/nano/Prueba";
 import { Nano, CUADROS_NANO, FPS_NANO } from "./encargos/nano/Nano";
@@ -188,6 +189,7 @@ import {
   MiniIntuicion6,
   MiniIntuicion7,
   MiniIntuicion8,
+  MiniIntuicion9,
 } from "./miniaturas/Miniaturas";
 
 export const RemotionRoot: React.FC = () => {
@@ -930,6 +932,14 @@ export const RemotionRoot: React.FC = () => {
           width={1080}
           height={1920}
         />
+        <Composition
+          id="Intuicion9-Benford"
+          component={Benford}
+          durationInFrames={TOTAL_BENFORD}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
       </Folder>
       <Still
         id="PruebaPersonas"
@@ -1379,6 +1389,12 @@ export const RemotionRoot: React.FC = () => {
         <Still
           id="MiniIntuicion8-Autobus"
           component={MiniIntuicion8}
+          width={1080}
+          height={1920}
+        />
+        <Still
+          id="MiniIntuicion9-Benford"
+          component={MiniIntuicion9}
           width={1080}
           height={1920}
         />

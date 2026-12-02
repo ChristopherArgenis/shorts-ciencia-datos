@@ -767,5 +767,14 @@
   "u5": "Si los autobuses llegan al azar, esperas el intervalo completo.",
   "u6": "Y en la escuela: casi todos están en los grupos más llenos.",
   "u7": "Así que, aunque te digan que…"
+ },
+ "benford": {
+  "f1": "El número uno delata a los que inventan cifras.",
+  "f2": "Piensa en tus ahorros: de cien a doscientos tienes que duplicarlos.",
+  "f3": "De novecientos a mil, falta poquito.",
+  "f4": "Por eso el uno va primero en tres de cada diez números reales: es la ley de Benford.",
+  "f5": "Quien inventa cifras reparte los dígitos parejo.",
+  "f6": "En dos mil once, los datos de Grecia fueron los que más se alejaban de esta ley entre los países del euro.",
+  "f7": "Y así es como…"
  }
 }

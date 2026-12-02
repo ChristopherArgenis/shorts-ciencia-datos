@@ -418,6 +418,14 @@ Plan en `docs/plan-serie-intuicion-3d.md`; guiones en `docs/guiones-intuicion-1-
 > Es la paradoja de la inspección. Por lo mismo, casi todos los alumnos están en los grupos más llenos. Ejemplo simplificado con autobuses que llegan al azar. Animación 3D.
 **#:** #probabilidad #estadistica #transporte #cienciadedatos #shorts
 
+## Intuición 9: El número 1 delata a los que hacen fraude (3D)
+**Título:** El número 1 delata a los que hacen fraude
+**Miniatura:** `MiniIntuicion9-Benford` → "30 % EMPIEZA ASÍ"
+**Descripción:**
+> En los números reales, casi 1 de cada 3 empieza con 1 y menos del 5 % empieza con 9. Es la ley de Benford, y los auditores la usan para detectar cifras inventadas, porque quien inventa reparte los dígitos parejo.
+> En 2011, un estudio encontró que los datos que Grecia reportó a la Unión Europea eran los que más se alejaban de esta ley entre los países del euro (Rauch et al., German Economic Review). Animación 3D.
+**#:** #estadistica #matematicas #fraude #cienciadedatos #shorts
+
 ---
 
 # Serie: Matemáticas que sí usa un científico de datos (8 partes)
