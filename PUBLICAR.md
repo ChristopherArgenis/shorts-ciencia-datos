@@ -426,6 +426,14 @@ Plan en `docs/plan-serie-intuicion-3d.md`; guiones en `docs/guiones-intuicion-1-
 > En 2011, un estudio encontró que los datos que Grecia reportó a la Unión Europea eran los que más se alejaban de esta ley entre los países del euro (Rauch et al., German Economic Review). Animación 3D.
 **#:** #estadistica #matematicas #fraude #cienciadedatos #shorts
 
+## Intuición 10: Estás a 3.5 personas de cualquier desconocido (3D · cierre de la serie)
+**Título:** Estás a 3.5 personas de cualquier desconocido
+**Miniatura:** `MiniIntuicion10-Mundo` → "SOLO 4 SALTOS"
+**Descripción:**
+> Entre tú y casi cualquier desconocido de Facebook hay, en promedio, solo 3.57 personas de por medio (Facebook Research, 2016, con 1,600 millones de usuarios). En 1967, el experimento de Milgram con cartas de Nebraska a Boston encontró unas 5.
+> Es el efecto "mundo pequeño": unos pocos amigos lejanos acortan todos los caminos. Animación 3D.
+**#:** #redes #estadistica #seisgrados #cienciadedatos #shorts
+
 ---
 
 # Serie: Matemáticas que sí usa un científico de datos (8 partes)

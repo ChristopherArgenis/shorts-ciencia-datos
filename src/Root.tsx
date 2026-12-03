@@ -92,6 +92,7 @@ import { Buey, TOTAL_BUEY } from "./shorts/intuicion/Buey";
 import { Citas, TOTAL_CITAS } from "./shorts/intuicion/Citas";
 import { Autobus, TOTAL_AUTOBUS } from "./shorts/intuicion/Autobus";
 import { Benford, TOTAL_BENFORD } from "./shorts/intuicion/Benford";
+import { Mundo, TOTAL_MUNDO } from "./shorts/intuicion/Mundo";
 import { PruebaPersonas } from "./kit/three/PruebaPersonas";
 import { NanoPrueba, NanoPruebaCara } from "./encargos/nano/Prueba";
 import { Nano, CUADROS_NANO, FPS_NANO } from "./encargos/nano/Nano";
@@ -190,6 +191,7 @@ import {
   MiniIntuicion7,
   MiniIntuicion8,
   MiniIntuicion9,
+  MiniIntuicion10,
 } from "./miniaturas/Miniaturas";
 
 export const RemotionRoot: React.FC = () => {
@@ -940,6 +942,14 @@ export const RemotionRoot: React.FC = () => {
           width={1080}
           height={1920}
         />
+        <Composition
+          id="Intuicion10-Mundo"
+          component={Mundo}
+          durationInFrames={TOTAL_MUNDO}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
       </Folder>
       <Still
         id="PruebaPersonas"
@@ -1395,6 +1405,12 @@ export const RemotionRoot: React.FC = () => {
         <Still
           id="MiniIntuicion9-Benford"
           component={MiniIntuicion9}
+          width={1080}
+          height={1920}
+        />
+        <Still
+          id="MiniIntuicion10-Mundo"
+          component={MiniIntuicion10}
           width={1080}
           height={1920}
         />
