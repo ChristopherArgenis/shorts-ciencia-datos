@@ -336,15 +336,17 @@ const Portada: React.FC<{ cierre?: boolean }> = ({ cierre = false }) => {
         }
         s={t}
       >
-        <Humanoide
-          pose={{ ...LEE, pos: [1.2, 0.925, 1.6], rotY: -0.6 }}
-          aspecto={CHICO}
-          enManoD={
-            <group rotation={[0, 0, 1.2]}>
-              <Memoria color="#1971c2" luz={1} />
-            </group>
-          }
-        />
+        {cierre ? null : (
+          <Humanoide
+            pose={{ ...LEE, pos: [1.2, 0.925, 1.6], rotY: -0.6 }}
+            aspecto={CHICO}
+            enManoD={
+              <group rotation={[0, 0, 1.2]}>
+                <Memoria color="#1971c2" luz={1} />
+              </group>
+            }
+          />
+        )}
       </Campus>
       <Velo />
       <Centro top={240}>
