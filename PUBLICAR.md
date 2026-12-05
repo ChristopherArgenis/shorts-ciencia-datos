@@ -878,3 +878,15 @@ Ideas propias para próximos Shorts: temas explicados desde cero con ejemplos or
 
 **Antes de publicar:** revisa en YouTube Analytics el día y la hora en que tu audiencia está más
 activa. No asumas un día fijo.
+
+---
+
+# Serie: Ciberseguridad (3D)
+
+## Ciber 1: Tu contraseña de 8 letras cae en 2 segundos (3D)
+**Título:** Tu contraseña de 8 letras cae en 2 segundos
+**Miniatura:** `MiniCiber1-Contrasena` → "PRUEBA TODO"
+**Descripción:**
+> Una contraseña de 8 letras minúsculas tiene unos 200 mil millones de combinaciones, y una sola tarjeta gráfica de videojuegos puede probar unas 100 mil millones por segundo: cae en 2 segundos si se filtra. Cinco palabras al azar tardarían unos 9 años.
+> Es la "fuerza bruta": cada letra extra multiplica el trabajo. Usa frases de palabras al azar y verificación en dos pasos. Ejemplo simplificado. Animación 3D.
+**#:** #ciberseguridad #contraseñas #seguridadinformatica #cienciadedatos #shorts

@@ -33,6 +33,7 @@ import { CitasMini } from "../shorts/intuicion/Citas";
 import { AutobusMini } from "../shorts/intuicion/Autobus";
 import { BenfordMini } from "../shorts/intuicion/Benford";
 import { MundoMini } from "../shorts/intuicion/Mundo";
+import { ContrasenaMini } from "../shorts/ciber/Contrasena";
 
 // Miniaturas verticales 1080×1920 para los Shorts.
 // Regla: máximo 3 palabras, distintas al título, legibles al tamaño del feed.
@@ -2071,6 +2072,26 @@ export const MiniIntuicion10: React.FC = () => (
       </Grande>
       <Grande size={190} color={C.yellow}>
         4 SALTOS
+      </Grande>
+    </AbsoluteFill>
+  </AbsoluteFill>
+);
+
+export const MiniCiber1: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: "#0b132b" }}>
+    <ContrasenaMini />
+    <AbsoluteFill
+      style={{
+        background:
+          "linear-gradient(#0b132bee 0%, #0b132b99 26%, transparent 42%)",
+      }}
+    />
+    <AbsoluteFill style={{ alignItems: "center", paddingTop: 250 }}>
+      <Grande size={190} color={C.yellow}>
+        PRUEBA
+      </Grande>
+      <Grande size={190} color="#ff8787">
+        TODO
       </Grande>
     </AbsoluteFill>
   </AbsoluteFill>
