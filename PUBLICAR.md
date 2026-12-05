@@ -890,3 +890,11 @@ activa. No asumas un día fijo.
 > Una contraseña de 8 letras minúsculas tiene unos 200 mil millones de combinaciones, y una sola tarjeta gráfica de videojuegos puede probar unas 100 mil millones por segundo: cae en 2 segundos si se filtra. Cinco palabras al azar tardarían unos 9 años.
 > Es la "fuerza bruta": cada letra extra multiplica el trabajo. Usa frases de palabras al azar y verificación en dos pasos. Ejemplo simplificado. Animación 3D.
 **#:** #ciberseguridad #contraseñas #seguridadinformatica #cienciadedatos #shorts
+
+## Ciber 2: Tiraron 297 USB en un campus… y conectaron casi la mitad (3D)
+**Título:** Tiraron 297 USB en un campus… y conectaron casi la mitad
+**Miniatura:** `MiniCiber2-Usb` → "¿TÚ LO HARÍAS?"
+**Descripción:**
+> En 2016, unos investigadores dejaron 297 memorias USB en la Universidad de Illinois: al menos el 45 % fueron conectadas y abiertas, y la primera en menos de 6 minutos. La mayoría lo hizo para encontrar al dueño.
+> Es un "ataque de cebo": la curiosidad hace el trabajo. Si encuentras una USB, no la conectes: entrégala a sistemas. (Tischer et al., IEEE S&P 2016). Animación 3D.
+**#:** #ciberseguridad #usb #seguridadinformatica #cienciadedatos #shorts

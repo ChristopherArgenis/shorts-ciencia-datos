@@ -34,6 +34,7 @@ import { AutobusMini } from "../shorts/intuicion/Autobus";
 import { BenfordMini } from "../shorts/intuicion/Benford";
 import { MundoMini } from "../shorts/intuicion/Mundo";
 import { ContrasenaMini } from "../shorts/ciber/Contrasena";
+import { UsbMini } from "../shorts/ciber/Usb";
 
 // Miniaturas verticales 1080×1920 para los Shorts.
 // Regla: máximo 3 palabras, distintas al título, legibles al tamaño del feed.
@@ -2092,6 +2093,26 @@ export const MiniCiber1: React.FC = () => (
       </Grande>
       <Grande size={190} color="#ff8787">
         TODO
+      </Grande>
+    </AbsoluteFill>
+  </AbsoluteFill>
+);
+
+export const MiniCiber2: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: "#2c7be5" }}>
+    <UsbMini />
+    <AbsoluteFill
+      style={{
+        background:
+          "linear-gradient(#0b1630ee 0%, #0b163099 26%, transparent 42%)",
+      }}
+    />
+    <AbsoluteFill style={{ alignItems: "center", paddingTop: 260 }}>
+      <Grande size={180} color={C.yellow}>
+        ¿TÚ LO
+      </Grande>
+      <Grande size={180} color={C.ink}>
+        HARÍAS?
       </Grande>
     </AbsoluteFill>
   </AbsoluteFill>
