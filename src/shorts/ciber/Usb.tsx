@@ -20,6 +20,19 @@ import {
   type Aspecto,
 } from "../../kit/three/Humanoide";
 import { Puerta } from "../../kit/three/Escenario";
+import {
+  Arbol,
+  Banca,
+  Bote,
+  EdificioClasico,
+  EdificioModerno,
+  Farol,
+  Jardinera,
+  Seto,
+  TorreReloj,
+  useAdoquin,
+  usePasto,
+} from "../../kit/three/Ciudad";
 import { azar } from "../../kit/three/Espacio";
 import { camaraEn } from "../../kit/three/Camara";
 import { resorte } from "../../kit/three/Fisica";
@@ -104,102 +117,6 @@ const Memoria: React.FC<{ color?: string; luz?: number }> = ({
   </group>
 );
 
-/** Edificio del campus: ladrillo, ventanas, columnas y escalones. */
-const Edificio: React.FC = () => {
-  const ventanas = useMemo(
-    () =>
-      lienzo(512, 256, (g) => {
-        g.fillStyle = "#a63d2a";
-        g.fillRect(0, 0, 512, 256);
-        g.fillStyle = "#7a2a1c";
-        for (let y = 0; y < 256; y += 12)
-          for (let x = (y / 12) % 2 ? 0 : 12; x < 512; x += 24)
-            g.fillRect(x, y, 22, 1);
-        g.fillStyle = "#1b263b";
-        for (let r = 0; r < 3; r++)
-          for (let c = 0; c < 8; c++)
-            g.fillRect(20 + c * 62, 24 + r * 78, 34, 50);
-        g.fillStyle = "#ffd43b";
-        g.fillRect(20 + 2 * 62, 24 + 78, 34, 50);
-      }),
-    [],
-  );
-  return (
-    <group position={[0, 0, -4.2]}>
-      <mesh castShadow receiveShadow position={[0, 1.8, 0]}>
-        <boxGeometry args={[8, 3.6, 1.6]} />
-        <meshStandardMaterial map={ventanas} roughness={0.9} />
-      </mesh>
-      <mesh castShadow position={[0, 3.75, 0]}>
-        <boxGeometry args={[8.4, 0.3, 1.9]} />
-        <meshStandardMaterial color="#e9ecef" roughness={0.6} />
-      </mesh>
-      {[-1.5, -0.5, 0.5, 1.5].map((x) => (
-        <mesh key={x} castShadow position={[x, 1.4, 1.05]}>
-          <cylinderGeometry args={[0.12, 0.14, 2.8, 16]} />
-          <meshStandardMaterial color="#f1f3f5" roughness={0.5} />
-        </mesh>
-      ))}
-      {[0, 1, 2].map((k) => (
-        <mesh
-          key={k}
-          receiveShadow
-          castShadow
-          position={[0, 0.06 + k * 0.12, 1.4 - k * 0.2]}
-        >
-          <boxGeometry args={[4 - k * 0.3, 0.12, 0.5]} />
-          <meshStandardMaterial color="#ced4da" roughness={0.7} />
-        </mesh>
-      ))}
-    </group>
-  );
-};
-
-const Arbol: React.FC<{ pos: [number, number, number] }> = ({ pos }) => (
-  <group position={pos}>
-    <mesh castShadow position={[0, 0.7, 0]}>
-      <cylinderGeometry args={[0.1, 0.14, 1.4, 10]} />
-      <meshStandardMaterial color="#5c3a1e" />
-    </mesh>
-    {[
-      [0, 1.8, 0, 0.7],
-      [0.35, 1.5, 0.1, 0.5],
-      [-0.3, 1.55, -0.1, 0.5],
-    ].map(([x, y, z, r], i) => (
-      <mesh key={i} castShadow position={[x, y, z]}>
-        <icosahedronGeometry args={[r, 1]} />
-        <meshStandardMaterial color="#2b8a3e" roughness={0.8} flatShading />
-      </mesh>
-    ))}
-  </group>
-);
-
-const Banca: React.FC<{ pos: [number, number, number]; rot?: number }> = ({
-  pos,
-  rot = 0,
-}) => (
-  <group position={pos} rotation={[0, rot, 0]}>
-    {[0, 1, 2].map((k) => (
-      <mesh key={k} castShadow position={[0, 0.45, -0.12 + k * 0.12]}>
-        <boxGeometry args={[1.4, 0.04, 0.1]} />
-        <meshStandardMaterial color="#9c6644" roughness={0.6} />
-      </mesh>
-    ))}
-    {[0, 1].map((k) => (
-      <mesh key={`r${k}`} castShadow position={[0, 0.7 + k * 0.14, -0.2]}>
-        <boxGeometry args={[1.4, 0.08, 0.04]} />
-        <meshStandardMaterial color="#9c6644" roughness={0.6} />
-      </mesh>
-    ))}
-    {[-0.6, 0.6].map((x) => (
-      <mesh key={x} castShadow position={[x, 0.3, -0.05]}>
-        <boxGeometry args={[0.06, 0.6, 0.4]} />
-        <meshStandardMaterial color="#212529" metalness={0.6} />
-      </mesh>
-    ))}
-  </group>
-);
-
 const USBS = (() => {
   const r = azar(16);
   const colores = [
@@ -221,59 +138,114 @@ const USBS = (() => {
 })();
 
 /** Campus: pasto, caminos, edificio, árboles, bancas y USB tiradas. */
+const Pos: React.FC<{
+  p: [number, number, number];
+  r?: number;
+  children: React.ReactNode;
+}> = ({ p, r = 0, children }) => (
+  <group position={p} rotation={[0, r, 0]}>
+    {children}
+  </group>
+);
+
+/** Campus con detalle: edificio clásico, edificio moderno, torre de reloj, faroles, setos, jardineras y bancas. */
 const Campus: React.FC<{
   cam: Camara;
   s: number;
   usbs?: boolean;
   children?: React.ReactNode;
-}> = ({ cam, s, usbs = true, children }) => (
-  <Lienzo
-    cam={cam}
-    fondo={CIELO}
-    ambiente={0.3}
-    luz={{ pos: [4, 8, 5], intensidad: 4 }}
-  >
-    <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]}>
-      <planeGeometry args={[40, 40]} />
-      <meshStandardMaterial color="#2f9e44" roughness={0.95} />
-    </mesh>
-    <mesh
-      receiveShadow
-      rotation={[-Math.PI / 2, 0, 0]}
-      position={[0, 0.005, 0]}
+}> = ({ cam, s, usbs = true, children }) => {
+  const pasto = usePasto();
+  const adoquin = useAdoquin([2, 14]);
+  const adoquin2 = useAdoquin([14, 2]);
+  return (
+    <Lienzo
+      cam={cam}
+      fondo={CIELO}
+      ambiente={0.3}
+      luz={{ pos: [4, 8, 5], intensidad: 4 }}
+      contorno={0.004}
     >
-      <planeGeometry args={[1.4, 20]} />
-      <meshStandardMaterial color="#ced4da" roughness={0.8} />
-    </mesh>
-    <mesh
-      receiveShadow
-      rotation={[-Math.PI / 2, 0, Math.PI / 2]}
-      position={[0, 0.006, 1.2]}
-    >
-      <planeGeometry args={[1.2, 20]} />
-      <meshStandardMaterial color="#ced4da" roughness={0.8} />
-    </mesh>
-    <Edificio />
-    <Arbol pos={[-3.2, 0, -1.6]} />
-    <Arbol pos={[3.4, 0, -1.2]} />
-    <Arbol pos={[-4.4, 0, 1.8]} />
-    <Banca pos={[-1.9, 0, -0.4]} rot={0.2} />
-    <Banca pos={[2.1, 0, 0.3]} rot={-0.3} />
-    {usbs
-      ? USBS.map((u, i) => (
-          <group
-            key={i}
-            position={[u.x, 0.03, u.z]}
-            rotation={[0, u.rot, 0]}
-            scale={1.4}
-          >
-            <Memoria color={u.color} luz={u.conecta && s >= u.t ? 1 : 0} />
-          </group>
-        ))
-      : null}
-    {children}
-  </Lienzo>
-);
+      <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[40, 40]} />
+        <meshStandardMaterial map={pasto} roughness={0.95} />
+      </mesh>
+      <mesh
+        receiveShadow
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[0, 0.005, 1.2]}
+      >
+        <planeGeometry args={[1.4, 14]} />
+        <meshStandardMaterial map={adoquin} roughness={0.8} />
+      </mesh>
+      <mesh
+        receiveShadow
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[0, 0.006, 1.2]}
+      >
+        <planeGeometry args={[14, 1.2]} />
+        <meshStandardMaterial map={adoquin2} roughness={0.8} />
+      </mesh>
+      <Pos p={[0, 0, -5.2]}>
+        <EdificioClasico ancho={9} />
+      </Pos>
+      <Pos p={[-7.2, 0, -7.5]} r={0.3}>
+        <EdificioModerno ancho={3.2} alto={7} color="#3d5a80" />
+      </Pos>
+      <Pos p={[6.8, 0, -7.8]} r={-0.25}>
+        <TorreReloj alto={6.5} />
+      </Pos>
+      <Pos p={[-3.4, 0, -1.6]}>
+        <Arbol />
+      </Pos>
+      <Pos p={[3.6, 0, -1.3]}>
+        <Arbol />
+      </Pos>
+      <Pos p={[-4.6, 0, 2.0]}>
+        <Arbol />
+      </Pos>
+      <Pos p={[-1.9, 0, -0.4]} r={0.2}>
+        <Banca />
+      </Pos>
+      <Pos p={[2.1, 0, 0.3]} r={-0.3}>
+        <Banca />
+      </Pos>
+      {[-1.0, 1.0].map((x) => (
+        <Pos key={x} p={[x, 0, -0.9]}>
+          <Farol />
+        </Pos>
+      ))}
+      <Pos p={[-2.9, 0, 0.6]}>
+        <Bote />
+      </Pos>
+      <Pos p={[-2.6, 0, -3.0]}>
+        <Seto largo={3.2} />
+      </Pos>
+      <Pos p={[2.6, 0, -3.0]}>
+        <Seto largo={3.2} />
+      </Pos>
+      <Pos p={[-1.7, 0, 2.4]}>
+        <Jardinera />
+      </Pos>
+      <Pos p={[2.0, 0, 2.5]}>
+        <Jardinera />
+      </Pos>
+      {usbs
+        ? USBS.map((u, i) => (
+            <group
+              key={i}
+              position={[u.x, 0.03, u.z]}
+              rotation={[0, u.rot, 0]}
+              scale={1.4}
+            >
+              <Memoria color={u.color} luz={u.conecta && s >= u.t ? 1 : 0} />
+            </group>
+          ))
+        : null}
+      {children}
+    </Lienzo>
+  );
+};
 
 const Velo: React.FC<{ alto?: number }> = ({ alto = 700 }) => (
   <div
@@ -492,7 +464,9 @@ const Analogia2 = () => {
         s={0}
         usbs={false}
       >
-        <Banca pos={[0, 0, 0.2]} />
+        <Pos p={[0, 0, 0.2]}>
+          <Banca />
+        </Pos>
         <group position={[0.1, 0.48, 0.25]} scale={1.4}>
           <Laptop />
         </group>
@@ -539,6 +513,7 @@ const Concepto = () => {
   return (
     <>
       <Lienzo
+        contorno={0.004}
         cam={{ pos: [0, 1.6, 3.4], mira: [0, 1.5, 0], fov: 46 }}
         fondo="#1864ab"
         ambiente={0.3}
@@ -582,8 +557,8 @@ const Concepto = () => {
         <Humanoide
           pose={{
             ...SENALA_FRENTE,
-            pos: [0.75, 0.925, 0.2],
-            rotY: Math.PI - 0.7,
+            pos: [0.38, 0.925, 0.7],
+            rotY: Math.PI - 0.35,
           }}
           aspecto={CHICO}
         />

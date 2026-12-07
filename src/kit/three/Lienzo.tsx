@@ -1,5 +1,6 @@
 import React, { useLayoutEffect } from "react";
-import { useThree } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
+import { OutlineEffect } from "three/examples/jsm/effects/OutlineEffect.js";
 import { ThreeCanvas } from "@remotion/three";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -52,17 +53,38 @@ export const Ambiente: React.FC<{ intensidad: number }> = ({ intensidad }) => {
   return null;
 };
 
+/**
+ * Contorno de tinta (estilo animación): dibuja el borde de cada objeto con la técnica del "casco invertido"
+ * (OutlineEffect de Three.js). Toma el control del dibujo de la escena.
+ */
+const Contorno: React.FC<{ grosor: number; color: string }> = ({ grosor, color }) => {
+  const gl = useThree((s) => s.gl);
+  const efecto = React.useMemo(() => {
+    const c = new THREE.Color(color);
+    return new OutlineEffect(gl, { defaultThickness: grosor, defaultColor: [c.r, c.g, c.b], defaultAlpha: 1 });
+  }, [gl, grosor, color]);
+  useFrame((st) => {
+    efecto.render(st.scene, st.camera);
+  }, 1);
+  return null;
+};
+
 export const Lienzo: React.FC<{
   cam: Camara;
   fondo?: string;
   luz?: { pos: V3; color?: string; intensidad?: number };
   ambiente?: number;
+  /** Grosor del contorno de tinta (0 = sin contorno; 0.003–0.006 recomendado). */
+  contorno?: number;
+  colorContorno?: string;
   children: React.ReactNode;
 }> = ({
   cam,
   fondo = "#e9e3da",
   luz = { pos: [2.5, 4.5, 3] },
   ambiente = 0.55,
+  contorno = 0,
+  colorContorno = "#14110f",
   children,
 }) => (
   <ThreeCanvas
@@ -75,6 +97,7 @@ export const Lienzo: React.FC<{
     style={{ position: "absolute", inset: 0, background: fondo }}
   >
     <Rig cam={cam} />
+    {contorno > 0 ? <Contorno grosor={contorno} color={colorContorno} /> : null}
     <Ambiente intensidad={ambiente} />
     <color attach="background" args={[fondo]} />
     <hemisphereLight args={["#fff8ee", "#b9a58f", 0.45]} />
