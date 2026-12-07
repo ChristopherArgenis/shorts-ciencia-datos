@@ -89,6 +89,11 @@ StatsBomb duró 39 s y bajó a 42.4 % visto: **no pasar de 30 s** (ideal 24–28
   - **Utilería con detalle:** nada de cajas simples (ejemplo: el autobús de `Autobus.tsx`, con carrocería
     redondeada, ventanas, faros, defensas y ruedas con rin).
   - **Encuadre vertical:** si algo es largo, se acomoda a lo largo de la pantalla (eje vertical), no a lo ancho.
+  - **Contorno de tinta (desde el Ciber #2 rehecho):** todo `Lienzo` lleva `contorno={0.004}` (OutlineEffect de
+    Three.js: borde negro en cada objeto, estilo animación). En sprites de texto, desactivarlo si estorba.
+  - **Edificios y ciudad con detalle:** usar `src/kit/three/Ciudad.tsx` (`EdificioClasico` con ventanas 3D, frontón,
+    reloj, columnas y puerta; `EdificioModerno`, `TorreReloj`, `Farol`, `Bote`, `Seto`, `Jardinera`, `Arbol`,
+    `Banca`, texturas `usePasto`, `useAdoquin`, `useLadrillo`). Nada de cajas lisas como edificio.
 - **Personas:** `Humanoide` con forma (músculos, torso, cabeza ovoide) y 6 peinados que definen el cuerpo:
   hombre `corto`/`copete`; mujer `chongo`/`melena`/`coleta`/`largo`.
 
@@ -98,6 +103,8 @@ Al terminar cada video, entregar SIEMPRE en el chat, listo para copiar a YouTube
 - **Descripción** (las 2 primeras líneas dicen qué da el video, con las palabras que la gente busca)
 - **#** (3 a 5 hashtags relevantes + #shorts; YouTube muestra los 3 primeros sobre el título)
 - **Miniatura** PNG 1080×1920: máximo 3 palabras, distintas al título, legible al tamaño del feed.
+  **Estilo póster obligatorio:** componente `Poster` (`src/miniaturas/Poster.tsx`): escena 3D con contorno de fondo,
+  rayos de sol, trama de puntos, grano, marco crema y título con franja inclinada + borde grueso y sombra dura.
   Se hace como `<Still>` en `src/miniaturas/Miniaturas.tsx` y se exporta con
   `npx remotion still <id> out/miniaturas/<id>.png`.
 Y agregarlo también a `PUBLICAR.md`.

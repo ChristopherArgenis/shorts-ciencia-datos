@@ -35,6 +35,7 @@ import { BenfordMini } from "../shorts/intuicion/Benford";
 import { MundoMini } from "../shorts/intuicion/Mundo";
 import { ContrasenaMini } from "../shorts/ciber/Contrasena";
 import { UsbMini } from "../shorts/ciber/Usb";
+import { Poster } from "./Poster";
 
 // Miniaturas verticales 1080×1920 para los Shorts.
 // Regla: máximo 3 palabras, distintas al título, legibles al tamaño del feed.
@@ -2079,41 +2080,23 @@ export const MiniIntuicion10: React.FC = () => (
 );
 
 export const MiniCiber1: React.FC = () => (
-  <AbsoluteFill style={{ backgroundColor: "#0b132b" }}>
-    <ContrasenaMini />
-    <AbsoluteFill
-      style={{
-        background:
-          "linear-gradient(#0b132bee 0%, #0b132b99 26%, transparent 42%)",
-      }}
-    />
-    <AbsoluteFill style={{ alignItems: "center", paddingTop: 250 }}>
-      <Grande size={190} color={C.yellow}>
-        PRUEBA
-      </Grande>
-      <Grande size={190} color="#ff8787">
-        TODO
-      </Grande>
-    </AbsoluteFill>
-  </AbsoluteFill>
+  <Poster
+    acento="#ffd43b"
+    fondo={<ContrasenaMini />}
+    lineas={[
+      { t: "PRUEBA", color: "#14110f", size: 170, franja: "#ffd43b", giro: -5 },
+      { t: "TODO", color: "#ff6b6b", size: 230, giro: -3 },
+    ]}
+  />
 );
 
 export const MiniCiber2: React.FC = () => (
-  <AbsoluteFill style={{ backgroundColor: "#2c7be5" }}>
-    <UsbMini />
-    <AbsoluteFill
-      style={{
-        background:
-          "linear-gradient(#0b1630ee 0%, #0b163099 26%, transparent 42%)",
-      }}
-    />
-    <AbsoluteFill style={{ alignItems: "center", paddingTop: 260 }}>
-      <Grande size={180} color={C.yellow}>
-        ¿TÚ LO
-      </Grande>
-      <Grande size={180} color={C.ink}>
-        HARÍAS?
-      </Grande>
-    </AbsoluteFill>
-  </AbsoluteFill>
+  <Poster
+    acento="#51cf66"
+    fondo={<UsbMini />}
+    lineas={[
+      { t: "¿TÚ LO", color: "#14110f", size: 160, franja: "#51cf66", giro: -5 },
+      { t: "HARÍAS?", color: "#ffd43b", size: 200, giro: -3 },
+    ]}
+  />
 );

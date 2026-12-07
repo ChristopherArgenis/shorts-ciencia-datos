@@ -237,6 +237,7 @@ const Cuarto: React.FC<{
   fondo?: string;
 }> = ({ cam, children, fondo = FONDO }) => (
   <Lienzo
+    contorno={0.004}
     cam={cam}
     fondo={fondo}
     ambiente={0.3}
