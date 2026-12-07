@@ -108,3 +108,13 @@ Al terminar cada video, entregar SIEMPRE en el chat, listo para copiar a YouTube
   Se hace como `<Still>` en `src/miniaturas/Miniaturas.tsx` y se exporta con
   `npx remotion still <id> out/miniaturas/<id>.png`.
 Y agregarlo también a `PUBLICAR.md`.
+
+## Subir a YouTube (privado) — `tools/youtube-uploader/`
+- Flujo: renderizar video y miniatura → agregar a `PUBLICAR.md` → mostrar al usuario título, descripción, tags y
+  miniatura (`python tools/youtube-uploader/subir.py <ID>` solo revisa) → **tras su visto bueno**,
+  `python tools/youtube-uploader/subir.py <ID> --subir`. Siempre privado; no publicar ni usar `--publish-at` salvo
+  que lo pida.
+- La autorización de Google abre navegador y guarda `token_<perfil>.json`: se hace en la computadora del usuario
+  (la sesión en la nube no tiene su navegador y se reinicia). Guía: `tools/youtube-uploader/GUIA_ILUSTRADA.md`.
+- Nunca pedir, leer, imprimir ni subir a GitHub `client_secret.json` ni `token_*.json` (ya están en `.gitignore`).
+- Si la miniatura falla (canal sin verificar) decirlo claro; si sale `quotaExceeded`, avisar y no reintentar.
