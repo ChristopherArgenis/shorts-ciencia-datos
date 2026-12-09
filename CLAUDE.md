@@ -81,6 +81,16 @@ StatsBomb duró 39 s y bajó a 42.4 % visto: **no pasar de 30 s** (ideal 24–28
   instanciada de miles, Sala, Puerta con bisagra, Cabra, Reflector) y más poses en `poses.ts`
   (caminar, preocupado, celebra, señala, lee, cruzado) con aspectos nuevos. Prueba: composición `PruebaKit`.
 - Render con WebGL por software (`swangle`, ya en `remotion.config.ts`); es más lento: renderizar de uno en uno.
+- **Render (ya optimizado, no cambiar):** `bash scripts/render_corto.sh <Id>` (video sin audio + audio aparte +
+  mezcla con −14 LUFS; ~13 min por Short). Para corregir una escena, renderizar solo sus cuadros (`--frames=a-b`)
+  y pegarla con ffmpeg en el video, sin rehacer todo.
+- **Revisión de coherencia obligatoria en todos los Shorts** (hoja de cuadros antes del render y cuadros del video final):
+  - Lo que se lee (pantallas, letreros, cartas, tarjetas) mira a la cámara y no sale al revés.
+  - Las personas miran hacia lo que tocan, señalan o les habla; las pantallas miran a quien las usa.
+  - Nada flota ni se hunde: objetos apoyados exactamente sobre mesas, pisos y mostradores.
+  - Objetos coherentes con la acción: un teléfono con cable necesita su cable (si no, inalámbrico), una carta sale
+    de un sobre abierto, etc. Nada que a medio movimiento parezca otra cosa (ej.: solapa = "pastel").
+  - Nada importante tapado por los textos 2D ni cortado por el borde del cuadro.
 - **Estilo visual 3D obligatorio (desde el #8 rehecho):**
   - **Sombras para dar profundidad:** todo objeto con `castShadow`, pisos y superficies con `receiveShadow`,
     `Lienzo` con `ambiente` ≈ 0.3 y `luz.intensidad` ≈ 4 (luz direccional fuerte, poca luz ambiental).

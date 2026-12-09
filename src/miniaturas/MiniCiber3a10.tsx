@@ -7,6 +7,7 @@ import { Puerta } from "../kit/three/Escenario";
 import { useLadrillo, useAdoquin, usePasto, Arbol } from "../kit/three/Ciudad";
 import { azar } from "../kit/three/Espacio";
 import { Poster } from "./Poster";
+import { LlamadaMini } from "../shorts/ciber/Llamada";
 import { Candado3D as Candado, Navegador } from "../shorts/ciber/Candado";
 
 // Miniaturas póster de Ciberseguridad #3 a #10 (escena 3D con contorno + título de máximo 3 palabras).
@@ -111,163 +112,6 @@ export const Ciber3Escena: React.FC = () => (
     </Pos>
     <Pos p={[-0.35, 0.75, 0.6]} r={0.25} s={1.35}>
       <Candado />
-    </Pos>
-  </Escena>
-);
-
-/* ---------- #4 · La llamada ---------- */
-
-const Auricular: React.FC = () => (
-  <group rotation={[0, 0, Math.PI / 2]}>
-    <mesh castShadow>
-      <cylinderGeometry args={[0.025, 0.025, 0.2, 12]} />
-      <meshStandardMaterial color="#c92a2a" />
-    </mesh>
-    {[-0.1, 0.1].map((y) => (
-      <mesh key={y} castShadow position={[0.03, y, 0]}>
-        <sphereGeometry args={[0.045, 14, 10]} />
-        <meshStandardMaterial color="#c92a2a" />
-      </mesh>
-    ))}
-  </group>
-);
-
-const TelefonoRetro: React.FC = () => (
-  <group>
-    <Caja a={[0.62, 0.2, 0.5]} p={[0, 0.1, 0]} c="#c92a2a" />
-    <Caja
-      a={[0.5, 0.12, 0.38]}
-      p={[0, 0.24, -0.02]}
-      r={[-0.25, 0, 0]}
-      c="#e03131"
-    />
-    <mesh
-      castShadow
-      position={[0, 0.31, 0.1]}
-      rotation={[Math.PI / 2 - 0.25, 0, 0]}
-    >
-      <cylinderGeometry args={[0.15, 0.15, 0.03, 32]} />
-      <meshStandardMaterial color="#f8f9fa" />
-    </mesh>
-    {Array.from({ length: 10 }, (_, i) => {
-      const a = (i / 10) * Math.PI * 1.6 + 0.6;
-      return (
-        <mesh
-          key={i}
-          position={[
-            Math.cos(a) * 0.105,
-            0.33 + Math.sin(a) * 0.025,
-            0.1 + Math.sin(a) * 0.1,
-          ]}
-          rotation={[Math.PI / 2 - 0.25, 0, 0]}
-        >
-          <cylinderGeometry args={[0.022, 0.022, 0.02, 12]} />
-          <meshStandardMaterial color={TINTA} />
-        </mesh>
-      );
-    })}
-    {/* auricular sobre la horquilla */}
-    <group position={[0, 0.42, -0.05]}>
-      <mesh castShadow rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.05, 0.05, 0.6, 14]} />
-        <meshStandardMaterial color="#c92a2a" />
-      </mesh>
-      {[-0.3, 0.3].map((x) => (
-        <Caja key={x} a={[0.14, 0.1, 0.18]} p={[x, -0.02, 0]} c="#c92a2a" />
-      ))}
-    </group>
-  </group>
-);
-
-const Tarjeta: React.FC<{ nombre: string; color: string; letra: string }> = ({
-  nombre,
-  color,
-  letra,
-}) => {
-  const t = useTex(640, 300, (g) => {
-    g.fillStyle = "#ffffff";
-    g.fillRect(0, 0, 640, 300);
-    g.fillStyle = color;
-    g.beginPath();
-    g.arc(130, 150, 95, 0, Math.PI * 2);
-    g.fill();
-    g.fillStyle = "#fff";
-    g.font = "bold 110px sans-serif";
-    g.textAlign = "center";
-    g.fillText(letra, 130, 190);
-    g.textAlign = "left";
-    g.fillStyle = TINTA;
-    g.font = "bold 64px sans-serif";
-    g.fillText(nombre, 250, 135);
-    g.fillStyle = "#e03131";
-    g.beginPath();
-    g.arc(290, 205, 36, 0, Math.PI * 2);
-    g.fill();
-    g.strokeStyle = "#fff";
-    g.lineWidth = 12;
-    g.beginPath();
-    g.moveTo(270, 190);
-    g.lineTo(310, 222);
-    g.moveTo(310, 190);
-    g.lineTo(270, 222);
-    g.stroke();
-    g.fillStyle = "#868e96";
-    g.font = "bold 40px sans-serif";
-    g.fillText("hackeada", 340, 220);
-  });
-  return (
-    <group>
-      <Caja a={[1.32, 0.64, 0.05]} c="#e9ecef" />
-      <mesh position={[0, 0, 0.03]}>
-        <planeGeometry args={[1.26, 0.59]} />
-        <meshStandardMaterial map={t} />
-      </mesh>
-    </group>
-  );
-};
-
-const CHAVO: Aspecto = {
-  piel: "#d9a27a",
-  torso: "#1971c2",
-  brazos: "#1971c2",
-  pantalon: "#343a40",
-  zapatos: "#f1f3f5",
-  cabello: "#3b2414",
-  peinado: "copete",
-};
-
-export const Ciber4Escena: React.FC = () => (
-  <Escena
-    cam={{ pos: [0, 2.3, 5.6], mira: [0, 2.0, 0], fov: 40 }}
-    fondo="#5f3dc4"
-    piso="#8a5a2b"
-  >
-    {/* escritorio */}
-    <Caja a={[2.2, 0.07, 0.9]} p={[0, 0.78, 0.4]} c="#6b3e1f" />
-    {[-1, 1].map((x) =>
-      [-0.0, 0.8].map((z) => (
-        <Caja
-          key={`${x}${z}`}
-          a={[0.07, 0.78, 0.07]}
-          p={[x, 0.39, z]}
-          c="#4a2a14"
-        />
-      )),
-    )}
-    <Pos p={[0.7, 0.815, 0.55]} r={-0.35} s={1.2}>
-      <TelefonoRetro />
-    </Pos>
-    <Pos p={[-0.15, 0, -0.35]} r={0.15}>
-      <Humanoide pose={PIENSA} aspecto={CHAVO} enManoD={<Auricular />} />
-    </Pos>
-    <Pos p={[-0.85, 2.3, -0.7]} r={0.25} s={0.85}>
-      <Tarjeta nombre="Obama" color="#1c7ed6" letra="O" />
-    </Pos>
-    <Pos p={[0.8, 2.45, -0.9]} r={-0.25} s={0.85}>
-      <Tarjeta nombre="Elon Musk" color="#495057" letra="E" />
-    </Pos>
-    <Pos p={[-0.95, 1.5, -0.5]} r={0.3} s={0.85}>
-      <Tarjeta nombre="Apple" color="#2b8a3e" letra="A" />
     </Pos>
   </Escena>
 );
@@ -990,7 +834,7 @@ export const MiniCiber3: React.FC = () => (
 export const MiniCiber4: React.FC = () => (
   <Poster
     acento="#ff6b6b"
-    fondo={<Ciber4Escena />}
+    fondo={<LlamadaMini />}
     lineas={[
       { t: "SOLO", color: "#14110f", size: 170, franja: "#ff6b6b", giro: -5 },
       { t: "LLAMÓ", color: "#ffd43b", size: 230, giro: -3 },

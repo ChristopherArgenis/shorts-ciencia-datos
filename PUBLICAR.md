@@ -906,3 +906,11 @@ activa. No asumas un día fijo.
 > El candado de tu navegador (HTTPS) solo indica que la conexión va cifrada, no que la página sea honesta: ya en 2019, el 58 % de las páginas de phishing tenían candado, según el APWG.
 > Antes de escribir tu contraseña, revisa el nombre exacto de la dirección o entra desde tus favoritos. Animación 3D.
 **#:** #ciberseguridad #phishing #seguridadinformatica #cienciadedatos #shorts
+
+## Ciber 4: Un chico de 17 años hackeó a Obama… con una llamada (3D)
+**Título:** Un chico de 17 años hackeó a Obama… con una llamada
+**Miniatura:** `MiniCiber4-Llamada` → "SOLO LLAMÓ"
+**Descripción:**
+> En julio de 2020, un chico de 17 años y sus cómplices tomaron unas 130 cuentas de Twitter, entre ellas las de Obama y Elon Musk, llamando a empleados y fingiendo ser soporte técnico. Juntaron más de 100,000 dólares en bitcoin.
+> Es ingeniería social: engañan a la persona, no a la computadora. Si te llaman pidiendo una clave o un código, cuelga y llama tú al número oficial. Animación 3D.
+**#:** #ciberseguridad #ingenieriasocial #twitter #seguridadinformatica #shorts
