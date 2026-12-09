@@ -96,6 +96,7 @@ import { Benford, TOTAL_BENFORD } from "./shorts/intuicion/Benford";
 import { Mundo, TOTAL_MUNDO } from "./shorts/intuicion/Mundo";
 import { Contrasena, TOTAL_CIBER1 } from "./shorts/ciber/Contrasena";
 import { Usb, TOTAL_CIBER2 } from "./shorts/ciber/Usb";
+import { Candado, TOTAL_CIBER3 } from "./shorts/ciber/Candado";
 import { PruebaPersonas } from "./kit/three/PruebaPersonas";
 import { NanoPrueba, NanoPruebaCara } from "./encargos/nano/Prueba";
 import { Nano, CUADROS_NANO, FPS_NANO } from "./encargos/nano/Nano";
@@ -997,6 +998,14 @@ export const RemotionRoot: React.FC = () => {
           id="Ciber2-Usb"
           component={Usb}
           durationInFrames={TOTAL_CIBER2}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="Ciber3-Candado"
+          component={Candado}
+          durationInFrames={TOTAL_CIBER3}
           fps={30}
           width={1080}
           height={1920}

@@ -898,3 +898,11 @@ activa. No asumas un día fijo.
 > En 2016, unos investigadores dejaron 297 memorias USB en la Universidad de Illinois: al menos el 45 % fueron conectadas y abiertas, y la primera en menos de 6 minutos. La mayoría lo hizo para encontrar al dueño.
 > Es un "ataque de cebo": la curiosidad hace el trabajo. Si encuentras una USB, no la conectes: entrégala a sistemas. (Tischer et al., IEEE S&P 2016). Animación 3D.
 **#:** #ciberseguridad #usb #seguridadinformatica #cienciadedatos #shorts
+
+## Ciber 3: El candado del navegador no significa "seguro" (3D)
+**Título:** El candado del navegador no significa "seguro"
+**Miniatura:** `MiniCiber3-Candado` → "NO TE FÍES"
+**Descripción:**
+> El candado de tu navegador (HTTPS) solo indica que la conexión va cifrada, no que la página sea honesta: ya en 2019, el 58 % de las páginas de phishing tenían candado, según el APWG.
+> Antes de escribir tu contraseña, revisa el nombre exacto de la dirección o entra desde tus favoritos. Animación 3D.
+**#:** #ciberseguridad #phishing #seguridadinformatica #cienciadedatos #shorts

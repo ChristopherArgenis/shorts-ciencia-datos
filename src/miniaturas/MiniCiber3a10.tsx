@@ -7,12 +7,17 @@ import { Puerta } from "../kit/three/Escenario";
 import { useLadrillo, useAdoquin, usePasto, Arbol } from "../kit/three/Ciudad";
 import { azar } from "../kit/three/Espacio";
 import { Poster } from "./Poster";
+import { Candado3D as Candado, Navegador } from "../shorts/ciber/Candado";
 
 // Miniaturas póster de Ciberseguridad #3 a #10 (escena 3D con contorno + título de máximo 3 palabras).
 
 const TINTA = "#14110f";
 
-const useTex = (w: number, h: number, dibuja: (g: CanvasRenderingContext2D) => void) =>
+const useTex = (
+  w: number,
+  h: number,
+  dibuja: (g: CanvasRenderingContext2D) => void,
+) =>
   useMemo(() => {
     const c = document.createElement("canvas");
     c.width = w;
@@ -25,21 +30,51 @@ const useTex = (w: number, h: number, dibuja: (g: CanvasRenderingContext2D) => v
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-const Pos: React.FC<{ p: V3; r?: number; s?: number; children: React.ReactNode }> = ({ p, r = 0, s = 1, children }) => (
+const Pos: React.FC<{
+  p: V3;
+  r?: number;
+  s?: number;
+  children: React.ReactNode;
+}> = ({ p, r = 0, s = 1, children }) => (
   <group position={p} rotation={[0, r, 0]} scale={s}>
     {children}
   </group>
 );
 
-const Caja: React.FC<{ a: V3; p?: V3; c: string; r?: V3; e?: number; m?: number }> = ({ a, p = [0, 0, 0], c, r = [0, 0, 0], e = 0, m = 0.1 }) => (
+const Caja: React.FC<{
+  a: V3;
+  p?: V3;
+  c: string;
+  r?: V3;
+  e?: number;
+  m?: number;
+}> = ({ a, p = [0, 0, 0], c, r = [0, 0, 0], e = 0, m = 0.1 }) => (
   <mesh castShadow receiveShadow position={p} rotation={r}>
     <boxGeometry args={a} />
-    <meshStandardMaterial color={c} roughness={0.55} metalness={m} emissive={e ? c : "#000"} emissiveIntensity={e} />
+    <meshStandardMaterial
+      color={c}
+      roughness={0.55}
+      metalness={m}
+      emissive={e ? c : "#000"}
+      emissiveIntensity={e}
+    />
   </mesh>
 );
 
-const Escena: React.FC<{ cam: Camara; fondo: string; piso?: string; luz?: V3; children: React.ReactNode }> = ({ cam, fondo, piso, luz = [3, 6, 5], children }) => (
-  <Lienzo cam={cam} fondo={fondo} ambiente={0.3} luz={{ pos: luz, intensidad: 4 }} contorno={0.004}>
+const Escena: React.FC<{
+  cam: Camara;
+  fondo: string;
+  piso?: string;
+  luz?: V3;
+  children: React.ReactNode;
+}> = ({ cam, fondo, piso, luz = [3, 6, 5], children }) => (
+  <Lienzo
+    cam={cam}
+    fondo={fondo}
+    ambiente={0.3}
+    luz={{ pos: luz, intensidad: 4 }}
+    contorno={0.004}
+  >
     {piso ? (
       <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[40, 40]} />
@@ -50,94 +85,28 @@ const Escena: React.FC<{ cam: Camara; fondo: string; piso?: string; luz?: V3; ch
   </Lienzo>
 );
 
-const LADRON: Aspecto = { piel: "#c68b59", torso: "#212529", brazos: "#212529", pantalon: "#343a40", zapatos: "#111", cabello: "#111", peinado: "corto" };
-
-/* ---------- #3 · Candado del navegador ---------- */
-
-const Candado: React.FC = () => (
-  <group>
-    <Caja a={[1.1, 0.9, 0.42]} c="#f2b705" m={0.6} />
-    <mesh castShadow position={[0, 0.45, 0]}>
-      <torusGeometry args={[0.36, 0.09, 16, 40, Math.PI]} />
-      <meshStandardMaterial color="#adb5bd" metalness={0.85} roughness={0.25} />
-    </mesh>
-    {[-0.36, 0.36].map((x) => (
-      <mesh key={x} castShadow position={[x, 0.45, 0]}>
-        <cylinderGeometry args={[0.09, 0.09, 0.2, 16]} />
-        <meshStandardMaterial color="#adb5bd" metalness={0.85} roughness={0.25} />
-      </mesh>
-    ))}
-    <mesh position={[0, 0.06, 0.215]} rotation={[Math.PI / 2, 0, 0]}>
-      <cylinderGeometry args={[0.09, 0.09, 0.02, 20]} />
-      <meshStandardMaterial color={TINTA} />
-    </mesh>
-    <Caja a={[0.07, 0.2, 0.02]} p={[0, -0.08, 0.215]} c={TINTA} />
-  </group>
-);
-
-const Navegador: React.FC = () => {
-  const barra = useTex(1024, 128, (g) => {
-    g.fillStyle = "#f8f9fa";
-    g.fillRect(0, 0, 1024, 128);
-    g.font = "bold 64px sans-serif";
-    g.textBaseline = "middle";
-    g.fillStyle = "#212529";
-    g.fillText("banco-segur", 40, 66);
-    const w = g.measureText("banco-segur").width;
-    g.fillStyle = "#e03131";
-    g.fillText("0", 40 + w, 66);
-    g.fillStyle = "#212529";
-    g.fillText(".com", 40 + w + g.measureText("0").width, 66);
-  });
-  const pagina = useTex(800, 1000, (g) => {
-    g.fillStyle = "#1c7ed6";
-    g.fillRect(0, 0, 800, 1000);
-    g.fillStyle = "#0b3d91";
-    g.fillRect(0, 0, 800, 170);
-    g.fillStyle = "#fff";
-    g.font = "bold 92px sans-serif";
-    g.fillText("BANCO", 60, 118);
-    g.font = "bold 46px sans-serif";
-    ["Usuario", "Contraseña"].forEach((t, i) => {
-      g.fillStyle = "#fff";
-      g.fillText(t, 80, 300 + i * 220);
-      g.fillStyle = "#e9ecef";
-      g.fillRect(80, 330 + i * 220, 640, 100);
-    });
-    g.fillStyle = "#fab005";
-    g.fillRect(80, 790, 640, 120);
-    g.fillStyle = TINTA;
-    g.font = "bold 64px sans-serif";
-    g.fillText("ENTRAR", 285, 873);
-  });
-  return (
-    <group>
-      <Caja a={[2.7, 3.5, 0.12]} c="#212529" />
-      <Caja a={[2.6, 0.5, 0.05]} p={[0, 1.45, 0.07]} c="#495057" />
-      {["#fa5252", "#fab005", "#40c057"].map((c, i) => (
-        <mesh key={c} position={[-1.12 + i * 0.17, 1.45, 0.11]} rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[0.055, 0.055, 0.03, 16]} />
-          <meshStandardMaterial color={c} />
-        </mesh>
-      ))}
-      <mesh position={[0.28, 1.45, 0.1]}>
-        <planeGeometry args={[1.95, 0.3]} />
-        <meshStandardMaterial map={barra} />
-      </mesh>
-      <mesh position={[0, -0.27, 0.065]}>
-        <planeGeometry args={[2.5, 2.85]} />
-        <meshStandardMaterial map={pagina} roughness={0.7} />
-      </mesh>
-    </group>
-  );
+const LADRON: Aspecto = {
+  piel: "#c68b59",
+  torso: "#212529",
+  brazos: "#212529",
+  pantalon: "#343a40",
+  zapatos: "#111",
+  cabello: "#111",
+  peinado: "corto",
 };
 
+/* ---------- #3 · Candado del navegador (utilería del Short) ---------- */
+
 export const Ciber3Escena: React.FC = () => (
-  <Escena cam={{ pos: [0.3, 2.9, 7.4], mira: [0.1, 2.55, 0], fov: 40 }} fondo="#0b7285" piso="#c2410c">
+  <Escena
+    cam={{ pos: [0.3, 2.9, 7.4], mira: [0.1, 2.55, 0], fov: 40 }}
+    fondo="#0b7285"
+    piso="#c2410c"
+  >
     <Pos p={[0, 2.1, -0.3]}>
       <Navegador />
     </Pos>
-    <Pos p={[1.45, 0, -0.1]} r={-0.7}>
+    <Pos p={[1.55, 0, -0.8]} r={-0.7}>
       <Humanoide pose={PIENSA} aspecto={LADRON} />
     </Pos>
     <Pos p={[-0.35, 0.75, 0.6]} r={0.25} s={1.35}>
@@ -166,15 +135,32 @@ const Auricular: React.FC = () => (
 const TelefonoRetro: React.FC = () => (
   <group>
     <Caja a={[0.62, 0.2, 0.5]} p={[0, 0.1, 0]} c="#c92a2a" />
-    <Caja a={[0.5, 0.12, 0.38]} p={[0, 0.24, -0.02]} r={[-0.25, 0, 0]} c="#e03131" />
-    <mesh castShadow position={[0, 0.31, 0.1]} rotation={[Math.PI / 2 - 0.25, 0, 0]}>
+    <Caja
+      a={[0.5, 0.12, 0.38]}
+      p={[0, 0.24, -0.02]}
+      r={[-0.25, 0, 0]}
+      c="#e03131"
+    />
+    <mesh
+      castShadow
+      position={[0, 0.31, 0.1]}
+      rotation={[Math.PI / 2 - 0.25, 0, 0]}
+    >
       <cylinderGeometry args={[0.15, 0.15, 0.03, 32]} />
       <meshStandardMaterial color="#f8f9fa" />
     </mesh>
     {Array.from({ length: 10 }, (_, i) => {
       const a = (i / 10) * Math.PI * 1.6 + 0.6;
       return (
-        <mesh key={i} position={[Math.cos(a) * 0.105, 0.33 + Math.sin(a) * 0.025, 0.1 + Math.sin(a) * 0.1]} rotation={[Math.PI / 2 - 0.25, 0, 0]}>
+        <mesh
+          key={i}
+          position={[
+            Math.cos(a) * 0.105,
+            0.33 + Math.sin(a) * 0.025,
+            0.1 + Math.sin(a) * 0.1,
+          ]}
+          rotation={[Math.PI / 2 - 0.25, 0, 0]}
+        >
           <cylinderGeometry args={[0.022, 0.022, 0.02, 12]} />
           <meshStandardMaterial color={TINTA} />
         </mesh>
@@ -193,7 +179,11 @@ const TelefonoRetro: React.FC = () => (
   </group>
 );
 
-const Tarjeta: React.FC<{ nombre: string; color: string; letra: string }> = ({ nombre, color, letra }) => {
+const Tarjeta: React.FC<{ nombre: string; color: string; letra: string }> = ({
+  nombre,
+  color,
+  letra,
+}) => {
   const t = useTex(640, 300, (g) => {
     g.fillStyle = "#ffffff";
     g.fillRect(0, 0, 640, 300);
@@ -236,13 +226,34 @@ const Tarjeta: React.FC<{ nombre: string; color: string; letra: string }> = ({ n
   );
 };
 
-const CHAVO: Aspecto = { piel: "#d9a27a", torso: "#1971c2", brazos: "#1971c2", pantalon: "#343a40", zapatos: "#f1f3f5", cabello: "#3b2414", peinado: "copete" };
+const CHAVO: Aspecto = {
+  piel: "#d9a27a",
+  torso: "#1971c2",
+  brazos: "#1971c2",
+  pantalon: "#343a40",
+  zapatos: "#f1f3f5",
+  cabello: "#3b2414",
+  peinado: "copete",
+};
 
 export const Ciber4Escena: React.FC = () => (
-  <Escena cam={{ pos: [0, 2.3, 5.6], mira: [0, 2.0, 0], fov: 40 }} fondo="#5f3dc4" piso="#8a5a2b">
+  <Escena
+    cam={{ pos: [0, 2.3, 5.6], mira: [0, 2.0, 0], fov: 40 }}
+    fondo="#5f3dc4"
+    piso="#8a5a2b"
+  >
     {/* escritorio */}
     <Caja a={[2.2, 0.07, 0.9]} p={[0, 0.78, 0.4]} c="#6b3e1f" />
-    {[-1, 1].map((x) => [-0.0, 0.8].map((z) => <Caja key={`${x}${z}`} a={[0.07, 0.78, 0.07]} p={[x, 0.39, z]} c="#4a2a14" />))}
+    {[-1, 1].map((x) =>
+      [-0.0, 0.8].map((z) => (
+        <Caja
+          key={`${x}${z}`}
+          a={[0.07, 0.78, 0.07]}
+          p={[x, 0.39, z]}
+          c="#4a2a14"
+        />
+      )),
+    )}
     <Pos p={[0.7, 0.815, 0.55]} r={-0.35} s={1.2}>
       <TelefonoRetro />
     </Pos>
@@ -290,7 +301,11 @@ const Enigma: React.FC = () => {
               </mesh>
               <mesh position={[0, -0.03, 0]}>
                 <cylinderGeometry args={[0.062, 0.062, 0.02, 18]} />
-                <meshStandardMaterial color="#adb5bd" metalness={0.7} roughness={0.3} />
+                <meshStandardMaterial
+                  color="#adb5bd"
+                  metalness={0.7}
+                  roughness={0.3}
+                />
               </mesh>
             </group>
           );
@@ -305,7 +320,11 @@ const Enigma: React.FC = () => {
           return (
             <mesh key={`l${f}-${i}`} position={[x, 0.385, z]}>
               <cylinderGeometry args={[0.05, 0.05, 0.02, 18]} />
-              <meshStandardMaterial color={luz ? "#ffd43b" : "#495057"} emissive={luz ? "#ffd43b" : "#000"} emissiveIntensity={luz ? 1.6 : 0} />
+              <meshStandardMaterial
+                color={luz ? "#ffd43b" : "#495057"}
+                emissive={luz ? "#ffd43b" : "#000"}
+                emissiveIntensity={luz ? 1.6 : 0}
+              />
             </mesh>
           );
         }),
@@ -315,11 +334,18 @@ const Enigma: React.FC = () => {
         <group key={x} position={[x, 0.44, -0.52]}>
           <mesh castShadow rotation={[0, 0, Math.PI / 2]}>
             <cylinderGeometry args={[0.14, 0.14, 0.12, 24]} />
-            <meshStandardMaterial color={["#f1e3c3", "#e9c46a", "#f1e3c3"][i]} roughness={0.4} />
+            <meshStandardMaterial
+              color={["#f1e3c3", "#e9c46a", "#f1e3c3"][i]}
+              roughness={0.4}
+            />
           </mesh>
           <mesh rotation={[0, 0, Math.PI / 2]}>
             <cylinderGeometry args={[0.155, 0.155, 0.04, 12]} />
-            <meshStandardMaterial color="#adb5bd" metalness={0.8} roughness={0.3} />
+            <meshStandardMaterial
+              color="#adb5bd"
+              metalness={0.8}
+              roughness={0.3}
+            />
           </mesh>
         </group>
       ))}
@@ -328,15 +354,28 @@ const Enigma: React.FC = () => {
       {Array.from({ length: 13 }, (_, i) => (
         <group key={i}>
           {[0.22, 0.12].map((y) => (
-            <mesh key={y} position={[-0.66 + i * 0.11, y, 0.7]} rotation={[Math.PI / 2, 0, 0]}>
+            <mesh
+              key={y}
+              position={[-0.66 + i * 0.11, y, 0.7]}
+              rotation={[Math.PI / 2, 0, 0]}
+            >
               <cylinderGeometry args={[0.018, 0.018, 0.02, 10]} />
               <meshStandardMaterial color="#adb5bd" metalness={0.7} />
             </mesh>
           ))}
         </group>
       ))}
-      {[[-0.44, 0.11], [0.0, 0.33], [0.22, 0.55]].map(([a, b], i) => (
-        <mesh key={i} castShadow position={[(a + b) / 2, 0.17, 0.72]} rotation={[0, 0, Math.PI]}>
+      {[
+        [-0.44, 0.11],
+        [0.0, 0.33],
+        [0.22, 0.55],
+      ].map(([a, b], i) => (
+        <mesh
+          key={i}
+          castShadow
+          position={[(a + b) / 2, 0.17, 0.72]}
+          rotation={[0, 0, Math.PI]}
+        >
           <torusGeometry args={[(b - a) / 2, 0.016, 8, 24, Math.PI]} />
           <meshStandardMaterial color={["#e03131", "#1c7ed6", "#2b8a3e"][i]} />
         </mesh>
@@ -348,10 +387,25 @@ const Enigma: React.FC = () => {
 export const Ciber5Escena: React.FC = () => {
   const r = azar(9);
   return (
-    <Escena cam={{ pos: [0, 2.7, 2.9], mira: [0, 1.05, -0.4], fov: 42 }} fondo="#0b3d2e" piso="#1b4332" luz={[2, 6, 3]}>
+    <Escena
+      cam={{ pos: [0, 2.7, 2.9], mira: [0, 1.05, -0.4], fov: 42 }}
+      fondo="#0b3d2e"
+      piso="#1b4332"
+      luz={[2, 6, 3]}
+    >
       <Caja a={[3.4, 0.06, 2.6]} p={[0, 0.03, 0]} c="#7f1d1d" />
       {Array.from({ length: 6 }, (_, i) => (
-        <Caja key={i} a={[0.5, 0.006, 0.68]} p={[(i % 2 ? 1 : -1) * (1.25 + r() * 0.2), 0.065 + i * 0.004, -0.8 + i * 0.35]} r={[0, r() - 0.5, 0]} c="#f1e3c3" />
+        <Caja
+          key={i}
+          a={[0.5, 0.006, 0.68]}
+          p={[
+            (i % 2 ? 1 : -1) * (1.25 + r() * 0.2),
+            0.065 + i * 0.004,
+            -0.8 + i * 0.35,
+          ]}
+          r={[0, r() - 0.5, 0]}
+          c="#f1e3c3"
+        />
       ))}
       <Enigma />
     </Escena>
@@ -371,7 +425,13 @@ const Llave: React.FC<{ color?: string }> = ({ color = "#f2b705" }) => (
       <meshStandardMaterial color={color} metalness={0.75} roughness={0.25} />
     </mesh>
     {[0.58, 0.7].map((x) => (
-      <Caja key={x} a={[0.06, 0.12, 0.05]} p={[x, -0.08, 0]} c={color} m={0.75} />
+      <Caja
+        key={x}
+        a={[0.06, 0.12, 0.05]}
+        p={[x, -0.08, 0]}
+        c={color}
+        m={0.75}
+      />
     ))}
   </group>
 );
@@ -393,17 +453,32 @@ const Celular: React.FC<{ codigo?: string }> = ({ codigo = "482 913" }) => {
       <Caja a={[0.42, 0.82, 0.05]} c="#111" m={0.4} />
       <mesh position={[0, 0, 0.027]}>
         <planeGeometry args={[0.38, 0.76]} />
-        <meshStandardMaterial map={t} emissive="#ffffff" emissiveMap={t} emissiveIntensity={0.6} />
+        <meshStandardMaterial
+          map={t}
+          emissive="#ffffff"
+          emissiveMap={t}
+          emissiveIntensity={0.6}
+        />
       </mesh>
     </group>
   );
 };
 
-const Cerrojo: React.FC<{ y: number; teclado?: boolean }> = ({ y, teclado }) => (
+const Cerrojo: React.FC<{ y: number; teclado?: boolean }> = ({
+  y,
+  teclado,
+}) => (
   <group position={[0.36, y, 0.06]}>
     <Caja a={[0.22, 0.3, 0.04]} c="#e9c46a" m={0.8} />
     {teclado ? (
-      Array.from({ length: 9 }, (_, i) => <Caja key={i} a={[0.045, 0.045, 0.02]} p={[-0.06 + (i % 3) * 0.06, 0.07 - Math.floor(i / 3) * 0.06, 0.03]} c="#212529" />)
+      Array.from({ length: 9 }, (_, i) => (
+        <Caja
+          key={i}
+          a={[0.045, 0.045, 0.02]}
+          p={[-0.06 + (i % 3) * 0.06, 0.07 - Math.floor(i / 3) * 0.06, 0.03]}
+          c="#212529"
+        />
+      ))
     ) : (
       <>
         <mesh position={[0, 0.03, 0.025]} rotation={[Math.PI / 2, 0, 0]}>
@@ -429,7 +504,11 @@ const Pared: React.FC<{ z?: number }> = ({ z = -0.08 }) => {
 const PisoAdoquin: React.FC = () => {
   const ad = useAdoquin([6, 6]);
   return (
-    <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.002, 1.5]}>
+    <mesh
+      receiveShadow
+      rotation={[-Math.PI / 2, 0, 0]}
+      position={[0, 0.002, 1.5]}
+    >
       <planeGeometry args={[8, 4]} />
       <meshStandardMaterial map={ad} roughness={0.85} />
     </mesh>
@@ -437,7 +516,11 @@ const PisoAdoquin: React.FC = () => {
 };
 
 export const Ciber6Escena: React.FC = () => (
-  <Escena cam={{ pos: [0.2, 2.0, 5.3], mira: [0, 1.75, 0], fov: 40 }} fondo="#1864ab" piso="#495057">
+  <Escena
+    cam={{ pos: [0.2, 2.0, 5.3], mira: [0, 1.75, 0], fov: 40 }}
+    fondo="#1864ab"
+    piso="#495057"
+  >
     <Pared />
     <PisoAdoquin />
     <Pos p={[0, 0, 0]} s={1.25}>
@@ -514,7 +597,11 @@ const Maceta: React.FC = () => (
       <cylinderGeometry args={[0.24, 0.17, 0.44, 24]} />
       <meshStandardMaterial color="#c2410c" />
     </mesh>
-    {[[0, 0.62, 0, 0.3], [0.14, 0.78, 0.05, 0.2], [-0.13, 0.74, -0.04, 0.22]].map(([x, y, z, s], i) => (
+    {[
+      [0, 0.62, 0, 0.3],
+      [0.14, 0.78, 0.05, 0.2],
+      [-0.13, 0.74, -0.04, 0.22],
+    ].map(([x, y, z, s], i) => (
       <mesh key={i} castShadow position={[x, y, z]}>
         <sphereGeometry args={[s, 18, 14]} />
         <meshStandardMaterial color="#2b8a3e" roughness={0.8} />
@@ -524,7 +611,12 @@ const Maceta: React.FC = () => (
 );
 
 export const Ciber7Escena: React.FC = () => (
-  <Escena cam={{ pos: [0.1, 2.4, 3.3], mira: [0, 0.6, 0.3], fov: 42 }} fondo="#3d5a80" piso="#495057" luz={[2.5, 5, 4]}>
+  <Escena
+    cam={{ pos: [0.1, 2.4, 3.3], mira: [0, 0.6, 0.3], fov: 42 }}
+    fondo="#3d5a80"
+    piso="#495057"
+    luz={[2.5, 5, 4]}
+  >
     <Pared z={-0.1} />
     <PisoAdoquin />
     <Pos p={[0, 0, -0.05]} s={1.15}>
@@ -553,7 +645,14 @@ const Muro: React.FC<{ largo: number; alto: number }> = ({ largo, alto }) => (
   <group>
     <Caja a={[largo, alto, 0.6]} p={[0, alto / 2, 0]} c="#868e96" />
     {Array.from({ length: Math.floor(largo / 0.4) }, (_, i) =>
-      i % 2 ? null : <Caja key={i} a={[0.3, 0.28, 0.6]} p={[-largo / 2 + 0.2 + i * 0.4, alto + 0.14, 0]} c="#868e96" />,
+      i % 2 ? null : (
+        <Caja
+          key={i}
+          a={[0.3, 0.28, 0.6]}
+          p={[-largo / 2 + 0.2 + i * 0.4, alto + 0.14, 0]}
+          c="#868e96"
+        />
+      ),
     )}
   </group>
 );
@@ -577,19 +676,43 @@ const Torre: React.FC = () => (
   </group>
 );
 
-const GUARDIA: Aspecto = { piel: "#d9a27a", torso: "#1864ab", brazos: "#1864ab", pantalon: "#212529", zapatos: "#111", cabello: "#3b2414", peinado: "corto" };
-const VISITANTE: Aspecto = { piel: "#c68b59", torso: "#5f3dc4", brazos: "#5f3dc4", pantalon: "#212529", zapatos: "#111", cabello: "#111", peinado: "corto" };
+const GUARDIA: Aspecto = {
+  piel: "#d9a27a",
+  torso: "#1864ab",
+  brazos: "#1864ab",
+  pantalon: "#212529",
+  zapatos: "#111",
+  cabello: "#3b2414",
+  peinado: "corto",
+};
+const VISITANTE: Aspecto = {
+  piel: "#c68b59",
+  torso: "#5f3dc4",
+  brazos: "#5f3dc4",
+  pantalon: "#212529",
+  zapatos: "#111",
+  cabello: "#111",
+  peinado: "corto",
+};
 
 export const Ciber8Escena: React.FC = () => {
   const pasto = usePasto();
   return (
-    <Escena cam={{ pos: [1.2, 3.8, 11], mira: [0, 3.3, 0], fov: 42 }} fondo="#1971c2" luz={[4, 7, 5]}>
+    <Escena
+      cam={{ pos: [1.2, 3.8, 11], mira: [0, 3.3, 0], fov: 42 }}
+      fondo="#1971c2"
+      luz={[4, 7, 5]}
+    >
       <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[40, 40]} />
         <meshStandardMaterial map={pasto} roughness={0.95} />
       </mesh>
       {/* foso */}
-      <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0.9]}>
+      <mesh
+        receiveShadow
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[0, 0.01, 0.9]}
+      >
         <planeGeometry args={[9, 1.1]} />
         <meshStandardMaterial color="#1c7ed6" roughness={0.2} metalness={0.3} />
       </mesh>
@@ -610,7 +733,12 @@ export const Ciber8Escena: React.FC = () => {
       {/* puente levadizo bajado */}
       <Caja a={[0.8, 0.08, 1.6]} p={[0, 0.06, 1.05]} c="#8a5a2b" />
       {[-0.38, 0.38].map((x) => (
-        <mesh key={x} castShadow position={[x, 1.05, 0.62]} rotation={[0.82, 0, 0]}>
+        <mesh
+          key={x}
+          castShadow
+          position={[x, 1.05, 0.62]}
+          rotation={[0.82, 0, 0]}
+        >
           <cylinderGeometry args={[0.012, 0.012, 2.1, 6]} />
           <meshStandardMaterial color="#343a40" />
         </mesh>
@@ -637,25 +765,58 @@ const Monitor: React.FC<{ roto: boolean }> = ({ roto }) => (
   <group>
     <Caja a={[0.62, 0.12, 0.5]} p={[0, 0.06, 0]} c="#d6c7a1" />
     <Caja a={[0.56, 0.48, 0.5]} p={[0, 0.39, -0.02]} c="#d6c7a1" />
-    <Caja a={[0.42, 0.36, 0.02]} p={[0, 0.4, 0.235]} c={roto ? "#fa5252" : "#40c057"} e={1.2} />
+    <Caja
+      a={[0.42, 0.36, 0.02]}
+      p={[0, 0.4, 0.235]}
+      c={roto ? "#fa5252" : "#40c057"}
+      e={1.2}
+    />
     <Caja a={[0.6, 0.04, 0.2]} p={[0, 0.02, 0.42]} c="#ced4da" />
   </group>
 );
 
 const NODOS: [number, number][] = [
-  [-1.2, -2.6], [0.6, -2.4], [1.5, -1.2], [-0.5, -1.0], [-1.6, 0.2], [0.4, 0.3], [1.5, 1.2], [-0.8, 1.5],
+  [-1.2, -2.6],
+  [0.6, -2.4],
+  [1.5, -1.2],
+  [-0.5, -1.0],
+  [-1.6, 0.2],
+  [0.4, 0.3],
+  [1.5, 1.2],
+  [-0.8, 1.5],
 ];
 const ROTOS = [1, 3, 4];
-const ENLACES: [number, number][] = [[0, 1], [1, 2], [0, 3], [1, 3], [3, 4], [3, 5], [2, 5], [5, 6], [4, 7], [5, 7]];
+const ENLACES: [number, number][] = [
+  [0, 1],
+  [1, 2],
+  [0, 3],
+  [1, 3],
+  [3, 4],
+  [3, 5],
+  [2, 5],
+  [5, 6],
+  [4, 7],
+  [5, 7],
+];
 
-const Cable: React.FC<{ a: [number, number]; b: [number, number] }> = ({ a, b }) => {
+const Cable: React.FC<{ a: [number, number]; b: [number, number] }> = ({
+  a,
+  b,
+}) => {
   const dx = b[0] - a[0];
   const dz = b[1] - a[1];
   const l = Math.hypot(dx, dz);
   return (
-    <mesh position={[(a[0] + b[0]) / 2, 0.03, (a[1] + b[1]) / 2]} rotation={[Math.PI / 2, 0, -Math.atan2(dx, dz)]}>
+    <mesh
+      position={[(a[0] + b[0]) / 2, 0.03, (a[1] + b[1]) / 2]}
+      rotation={[Math.PI / 2, 0, -Math.atan2(dx, dz)]}
+    >
       <cylinderGeometry args={[0.025, 0.025, l, 8]} />
-      <meshStandardMaterial color="#22b8cf" emissive="#22b8cf" emissiveIntensity={0.9} />
+      <meshStandardMaterial
+        color="#22b8cf"
+        emissive="#22b8cf"
+        emissiveIntensity={0.9}
+      />
     </mesh>
   );
 };
@@ -690,7 +851,12 @@ const Gusano: React.FC = () => (
 );
 
 export const Ciber9Escena: React.FC = () => (
-  <Escena cam={{ pos: [0, 4.4, 4.3], mira: [0, 0.2, -0.9], fov: 44 }} fondo="#0b1d3a" piso="#1c2541" luz={[3, 7, 4]}>
+  <Escena
+    cam={{ pos: [0, 4.4, 4.3], mira: [0, 0.2, -0.9], fov: 44 }}
+    fondo="#0b1d3a"
+    piso="#1c2541"
+    luz={[3, 7, 4]}
+  >
     {ENLACES.map(([a, b], i) => (
       <Cable key={i} a={NODOS[a]} b={NODOS[b]} />
     ))}
@@ -726,7 +892,10 @@ const useSobreTex = (texto?: string) =>
     }
   });
 
-const Sobre: React.FC<{ map: THREE.Texture; color: string }> = ({ map, color }) => (
+const Sobre: React.FC<{ map: THREE.Texture; color: string }> = ({
+  map,
+  color,
+}) => (
   <group>
     <Caja a={[0.5, 0.33, 0.02]} c={color} />
     <mesh position={[0, 0, 0.011]}>
@@ -744,7 +913,12 @@ const Lupa: React.FC = () => (
     </mesh>
     <mesh>
       <circleGeometry args={[0.41, 40]} />
-      <meshStandardMaterial color="#a5d8ff" transparent opacity={0.25} roughness={0.05} />
+      <meshStandardMaterial
+        color="#a5d8ff"
+        transparent
+        opacity={0.25}
+        roughness={0.05}
+      />
     </mesh>
     <mesh castShadow position={[0.46, -0.46, 0]} rotation={[0, 0, Math.PI / 4]}>
       <cylinderGeometry args={[0.06, 0.07, 0.6, 16]} />
@@ -762,20 +936,37 @@ export const Ciber10Escena: React.FC = () => {
       const a = r() * Math.PI * 2;
       const d = Math.sqrt(r()) * 2.2;
       const y = Math.max(0.05, (2.2 - d) * 0.75) * (0.6 + r() * 0.5);
-      return { p: [Math.cos(a) * d, y, Math.sin(a) * d - 0.5] as V3, rot: [r() * 3, r() * 3, r() * 3] as V3 };
+      return {
+        p: [Math.cos(a) * d, y, Math.sin(a) * d - 0.5] as V3,
+        rot: [r() * 3, r() * 3, r() * 3] as V3,
+      };
     });
   }, []);
   return (
-    <Escena cam={{ pos: [0, 2.8, 4.3], mira: [0, 1.5, -0.3], fov: 42 }} fondo="#c92a2a" piso="#7f1d1d" luz={[3, 6, 4]}>
+    <Escena
+      cam={{ pos: [0, 2.8, 4.3], mira: [0, 1.5, -0.3], fov: 42 }}
+      fondo="#c92a2a"
+      piso="#7f1d1d"
+      luz={[3, 6, 4]}
+    >
       {sobres.map((s, i) => (
         <group key={i} position={s.p} rotation={s.rot}>
           <Sobre map={normal} color="#f8f9fa" />
         </group>
       ))}
-      <group position={[0.1, 1.75, 0.45]} rotation={[-0.25, 0.1, 0.08]} scale={1.9}>
+      <group
+        position={[0.1, 1.75, 0.45]}
+        rotation={[-0.25, 0.1, 0.08]}
+        scale={1.9}
+      >
         <Sobre map={tuyo} color="#ffd43b" />
       </group>
-      <pointLight position={[0.1, 2.1, 1.3]} color="#ffd43b" intensity={2.5} distance={3} />
+      <pointLight
+        position={[0.1, 2.1, 1.3]}
+        color="#ffd43b"
+        intensity={2.5}
+        distance={3}
+      />
       <group position={[0.3, 1.6, 0.8]} rotation={[-0.25, 0, 0]} scale={0.75}>
         <Lupa />
       </group>
@@ -812,7 +1003,13 @@ export const MiniCiber5: React.FC = () => (
     acento="#ffd43b"
     fondo={<Ciber5Escena />}
     lineas={[
-      { t: "ROTA POR", color: "#14110f", size: 150, franja: "#ffd43b", giro: -5 },
+      {
+        t: "ROTA POR",
+        color: "#14110f",
+        size: 150,
+        franja: "#ffd43b",
+        giro: -5,
+      },
       { t: "REPETIR", color: "#ff6b6b", size: 200, giro: -3 },
     ]}
   />
@@ -845,7 +1042,13 @@ export const MiniCiber8: React.FC = () => (
     acento="#ffd43b"
     fondo={<Ciber8Escena />}
     lineas={[
-      { t: "UN SOLO", color: "#14110f", size: 160, franja: "#ffd43b", giro: -5 },
+      {
+        t: "UN SOLO",
+        color: "#14110f",
+        size: 160,
+        franja: "#ffd43b",
+        giro: -5,
+      },
       { t: "CLIC", color: "#ff6b6b", size: 250, giro: -3 },
     ]}
   />
@@ -867,7 +1070,13 @@ export const MiniCiber10: React.FC = () => (
     acento="#ffd43b"
     fondo={<Ciber10Escena />}
     lineas={[
-      { t: "BÚSCATE", color: "#14110f", size: 150, franja: "#ffd43b", giro: -5 },
+      {
+        t: "BÚSCATE",
+        color: "#14110f",
+        size: 150,
+        franja: "#ffd43b",
+        giro: -5,
+      },
       { t: "AQUÍ", color: "#ffd43b", size: 250, giro: -3 },
     ]}
   />
