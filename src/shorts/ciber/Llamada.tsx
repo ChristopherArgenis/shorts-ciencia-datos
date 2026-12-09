@@ -1097,7 +1097,7 @@ const Ejemplo = () => {
                     color: C.ink,
                   }}
                 >
-                  cuentas
+                  {n === 1 ? "cuenta" : "cuentas"}
                 </span>
               </div>
               <Pop en={DUR.q5 - 2.6}>
