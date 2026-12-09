@@ -28,7 +28,6 @@ import {
 } from "../../kit/three/poses";
 import { EdificioModerno, Farol, useAdoquin } from "../../kit/three/Ciudad";
 import { camaraEn } from "../../kit/three/Camara";
-import { resorte } from "../../kit/three/Fisica";
 import duraciones from "../../voz-duraciones.json";
 
 // "El candado del navegador no significa 'seguro'" — HTTPS cifra el viaje, no garantiza al sitio.
@@ -269,11 +268,28 @@ const triangulo = (() => {
   return s;
 })();
 
-const Sobre3D: React.FC<{ abre?: number; carta?: number; sello?: boolean }> = ({
-  abre = 0,
-  carta = 0,
-  sello = true,
-}) => {
+/** `frente`: se ve el lado de la dirección y la solapa queda detrás (para la escena de la carta). */
+const Sobre3D: React.FC<{
+  abre?: number;
+  carta?: number;
+  sello?: boolean;
+  frente?: boolean;
+}> = ({ abre = 0, carta = 0, sello = true, frente = false }) => {
+  const texFrente = useTex(640, 420, (g) => {
+    g.fillStyle = "#e9c46a";
+    g.fillRect(0, 0, 640, 420);
+    g.fillStyle = "#c92a2a";
+    g.fillRect(500, 30, 110, 130);
+    g.strokeStyle = "#fff";
+    g.lineWidth = 6;
+    g.setLineDash([10, 8]);
+    g.strokeRect(508, 38, 94, 114);
+    g.setLineDash([]);
+    g.fillStyle = "#14110f";
+    g.font = "italic bold 54px serif";
+    g.fillText("Para: tú", 170, 270);
+    g.fillRect(170, 300, 330, 5);
+  });
   const texCarta = useTex(800, 540, (g) => {
     g.fillStyle = "#fffaf0";
     g.fillRect(0, 0, 800, 540);
@@ -301,15 +317,21 @@ const Sobre3D: React.FC<{ abre?: number; carta?: number; sello?: boolean }> = ({
       </mesh>
       <Caja a={[0.92, 0.6, 0.03]} p={[0, -0.25, 0]} c="#e9c46a" />
       {/* solapa con bisagra en el borde superior: se abre hacia atrás, para no tapar la carta */}
+      {frente ? (
+        <mesh position={[0, -0.25, 0.016]}>
+          <planeGeometry args={[0.92, 0.6]} />
+          <meshStandardMaterial map={texFrente} roughness={0.8} />
+        </mesh>
+      ) : null}
       <group
-        position={[0, 0.05, 0.017]}
+        position={[0, 0.05, frente ? -0.017 : 0.017]}
         rotation={[abre * Math.PI * 0.95, 0, 0]}
       >
         <mesh castShadow>
           <shapeGeometry args={[triangulo]} />
           <meshStandardMaterial color="#d4a84f" side={THREE.DoubleSide} />
         </mesh>
-        {sello ? (
+        {sello && !frente ? (
           <mesh
             position={[0, -0.3, 0.015]}
             rotation={[Math.PI / 2, 0, 0]}
@@ -598,7 +620,8 @@ const Pluma: React.FC = () => (
 
 const Analogia2 = () => {
   const s = useCurrentFrame() / 30;
-  const abre = Math.min(1, resorte(s - 0.15, 1.6, 4));
+  // la solapa ya llega abierta (doblada hacia atrás): a medio abrir parecía una rebanada de pastel
+  const abre = 1;
   const carta = interpolate(s, [0.5, 1.3], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -634,8 +657,8 @@ const Analogia2 = () => {
           )),
         )}
         {/* el sobre, de pie sobre la mesa, mirando a la cámara */}
-        <group position={[0, 1.15, 0.45]} scale={1.05}>
-          <Sobre3D abre={abre} carta={carta} />
+        <group position={[0, 1.38, 0.45]} scale={1.05}>
+          <Sobre3D abre={abre} carta={carta} frente />
         </group>
         {/* el ladrón llega por detrás, de frente a la cámara, con la pluma */}
         <Humanoide
