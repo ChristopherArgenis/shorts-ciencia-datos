@@ -1,4 +1,5 @@
 import { Composition, Folder, Still } from "remotion";
+import { MiniCiber3, MiniCiber4, MiniCiber5, MiniCiber6, MiniCiber7, MiniCiber8, MiniCiber9, MiniCiber10 } from "./miniaturas/MiniCiber3a10";
 import { Cumpleanos } from "./shorts/Cumpleanos";
 import { Simpson } from "./shorts/Simpson";
 import { Recomendador } from "./shorts/Recomendador";
@@ -1445,6 +1446,54 @@ export const RemotionRoot: React.FC = () => {
         <Still
           id="MiniCiber2-Usb"
           component={MiniCiber2}
+          width={1080}
+          height={1920}
+        />
+        <Still
+          id="MiniCiber3-Candado"
+          component={MiniCiber3}
+          width={1080}
+          height={1920}
+        />
+        <Still
+          id="MiniCiber4-Llamada"
+          component={MiniCiber4}
+          width={1080}
+          height={1920}
+        />
+        <Still
+          id="MiniCiber5-Enigma"
+          component={MiniCiber5}
+          width={1080}
+          height={1920}
+        />
+        <Still
+          id="MiniCiber6-DosPasos"
+          component={MiniCiber6}
+          width={1080}
+          height={1920}
+        />
+        <Still
+          id="MiniCiber7-Tapete"
+          component={MiniCiber7}
+          width={1080}
+          height={1920}
+        />
+        <Still
+          id="MiniCiber8-Humano"
+          component={MiniCiber8}
+          width={1080}
+          height={1920}
+        />
+        <Still
+          id="MiniCiber9-Gusano"
+          component={MiniCiber9}
+          width={1080}
+          height={1920}
+        />
+        <Still
+          id="MiniCiber10-Filtrado"
+          component={MiniCiber10}
           width={1080}
           height={1920}
         />
