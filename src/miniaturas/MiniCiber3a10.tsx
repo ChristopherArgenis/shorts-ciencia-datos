@@ -149,7 +149,7 @@ export const Ciber5Escena: React.FC = () => {
 
 /* ---------- #6 · Doble llave ---------- */
 
-const Llave: React.FC<{ color?: string }> = ({ color = "#f2b705" }) => (
+export const Llave: React.FC<{ color?: string }> = ({ color = "#f2b705" }) => (
   <group>
     <mesh castShadow>
       <torusGeometry args={[0.16, 0.05, 14, 32]} />
@@ -278,7 +278,7 @@ export const Ciber6Escena: React.FC = () => (
 
 /* ---------- #7 · La llave bajo el tapete ---------- */
 
-const Tapete: React.FC = () => {
+export const Tapete: React.FC = () => {
   const t = useTex(800, 480, (g) => {
     g.fillStyle = "#b07d3a";
     g.fillRect(0, 0, 800, 480);
@@ -306,7 +306,7 @@ const Tapete: React.FC = () => {
   );
 };
 
-const Etiqueta: React.FC = () => {
+export const EtiquetaLlave: React.FC = () => {
   const t = useTex(500, 260, (g) => {
     g.fillStyle = "#fff4d6";
     g.fillRect(0, 0, 500, 260);
@@ -326,7 +326,7 @@ const Etiqueta: React.FC = () => {
   );
 };
 
-const Maceta: React.FC = () => (
+export const Maceta: React.FC = () => (
   <group>
     <mesh castShadow position={[0, 0.22, 0]}>
       <cylinderGeometry args={[0.24, 0.17, 0.44, 24]} />
@@ -369,7 +369,7 @@ export const Ciber7Escena: React.FC = () => (
       </group>
     </Pos>
     <Pos p={[0.3, 0.05, 1.02]} r={-0.15}>
-      <Etiqueta />
+      <EtiquetaLlave />
     </Pos>
   </Escena>
 );

@@ -329,13 +329,25 @@ const ALTO_CEREBRO = 1.32;
 const ALTO_CELULAR = 0.74;
 
 /** Puerta con marco, tableros, bisagras, manija y las dos cerraduras. Mira a +Z. `tiembla` en radianes. */
-const PuertaDoble: React.FC<{
+export const PuertaDoble: React.FC<{
+  color?: string;
+  tablero?: string;
+  cerraduras?: boolean;
   tiembla?: number;
   brilloA?: number;
   brilloB?: number;
   estadoA?: number;
   estadoB?: number;
-}> = ({ tiembla = 0, brilloA = 0, brilloB = 0, estadoA = 0, estadoB = 0 }) => (
+}> = ({
+  color = "#a23b1e",
+  tablero = "#bf4b28",
+  cerraduras = true,
+  tiembla = 0,
+  brilloA = 0,
+  brilloB = 0,
+  estadoA = 0,
+  estadoB = 0,
+}) => (
   <group>
     {/* marco */}
     {[-0.56, 0.56].map((x) => (
@@ -345,14 +357,14 @@ const PuertaDoble: React.FC<{
     <Caja a={[1.5, 0.1, 0.5]} p={[0, 0.05, 0.2]} c="#868e96" />
     {/* hoja (bisagra a la izquierda) */}
     <group position={[-0.5, 0.1, 0]} rotation={[0, -tiembla, 0]}>
-      <Caja a={[1.0, 2.1, 0.07]} p={[0.5, 1.05, 0]} c="#a23b1e" />
+      <Caja a={[1.0, 2.1, 0.07]} p={[0.5, 1.05, 0]} c={color} />
       {[
         [0.27, 1.55],
         [0.73, 1.55],
         [0.27, 0.55],
         [0.73, 0.55],
       ].map(([x, y], i) => (
-        <Caja key={i} a={[0.34, 0.78, 0.02]} p={[x, y, 0.04]} c="#bf4b28" />
+        <Caja key={i} a={[0.34, 0.78, 0.02]} p={[x, y, 0.04]} c={tablero} />
       ))}
       {[0.35, 1.05, 1.75].map((y) => (
         <Caja key={y} a={[0.04, 0.14, 0.08]} p={[0.01, y, 0.0]} c="#212529" m={0.6} />
@@ -360,12 +372,16 @@ const PuertaDoble: React.FC<{
       {/* manija */}
       <Caja a={[0.06, 0.12, 0.03]} p={[0.88, 0.95, 0.05]} c="#c9a227" m={0.8} />
       <Caja a={[0.14, 0.025, 0.025]} p={[0.83, 0.95, 0.08]} c="#c9a227" m={0.8} />
-      <group position={[0.86, ALTO_CEREBRO - 0.1, 0.05]}>
-        <Cerradura tipo="cerebro" brillo={brilloA} estado={estadoA} />
-      </group>
-      <group position={[0.86, ALTO_CELULAR - 0.1, 0.05]}>
-        <Cerradura tipo="celular" brillo={brilloB} estado={estadoB} />
-      </group>
+      {cerraduras ? (
+        <>
+          <group position={[0.86, ALTO_CEREBRO - 0.1, 0.05]}>
+            <Cerradura tipo="cerebro" brillo={brilloA} estado={estadoA} />
+          </group>
+          <group position={[0.86, ALTO_CELULAR - 0.1, 0.05]}>
+            <Cerradura tipo="celular" brillo={brilloB} estado={estadoB} />
+          </group>
+        </>
+      ) : null}
     </group>
   </group>
 );
@@ -404,7 +420,7 @@ const LlaveChica: React.FC = () => (
   </group>
 );
 
-const Entrada: React.FC<{ cam: Camara; children: React.ReactNode }> = ({ cam, children }) => {
+export const Entrada: React.FC<{ cam: Camara; children: React.ReactNode }> = ({ cam, children }) => {
   const ladrillo = useLadrillo([6, 4]);
   const ad = useAdoquin([6, 6]);
   return (

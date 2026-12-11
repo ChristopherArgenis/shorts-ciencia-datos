@@ -15,5 +15,21 @@
       18.8,
       26.88
     ]
+  },
+  "ciber7": {
+    "voz": "Emiliano - Deep, Clear & Educational (es-MX)",
+    "voice_id": "qIViwRC6Yj0rDEwrCiEN",
+    "modelo": "eleven_v4",
+    "flow": "385SelvFq7tN0W648ugP",
+    "toma": "g3y1n7qZKGhcQmSOOTJ9",
+    "creditos": 846,
+    "cortes_s": [
+      0,
+      4.84,
+      9.1,
+      12.38,
+      17.42,
+      26.38
+    ]
   }
 }

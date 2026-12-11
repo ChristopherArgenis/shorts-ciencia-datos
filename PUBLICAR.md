@@ -931,3 +931,12 @@ activa. No asumas un día fijo.
 > La verificación en dos pasos bloquea el 99.9 % de los ataques automáticos de robo de cuentas, según Microsoft (2019): aunque roben tu contraseña, les falta el código de tu celular.
 > Actívala en la sección de seguridad de tus cuentas y nunca compartas ese código, ni aunque digan ser tu banco. Animación 3D.
 **#:** #ciberseguridad #verificacionendospasos #2fa #seguridadinformatica #shorts
+
+## Ciber 7: La contraseña más usada del mundo cae en 1 segundo (3D, voz ElevenLabs)
+**Título:** La contraseña más usada del mundo cae en 1 segundo
+**Miniatura:** `MiniCiber7-Tapete` → "¿LA TUYA?"
+**Voz:** ElevenLabs "Emiliano" (es-MX), eleven_v4, 846 créditos gratuitos (ver `scripts/voz-elevenlabs.json`).
+**Descripción:**
+> "123456" es otra vez la contraseña más usada del mundo en la lista de NordPass de 2025, y se adivina en menos de un segundo: los atacantes prueban primero las claves más repetidas (ataque de diccionario).
+> Si la tuya se parece, cámbiala por una frase de palabras al azar o usa un gestor de contraseñas. Animación 3D.
+**#:** #ciberseguridad #contraseñas #123456 #seguridadinformatica #shorts
