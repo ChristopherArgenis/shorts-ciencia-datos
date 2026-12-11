@@ -1,0 +1,19 @@
+{
+  "_nota": "Voz de ElevenLabs (créditos gratuitos). No la regenera make_voice.py.",
+  "ciber6": {
+    "voz": "Emiliano - Deep, Clear & Educational (es-MX)",
+    "voice_id": "qIViwRC6Yj0rDEwrCiEN",
+    "modelo": "eleven_v4",
+    "flow": "385SelvFq7tN0W648ugP",
+    "toma": "pApTq9rDsR1WJzAZoIrK",
+    "creditos": 844,
+    "cortes_s": [
+      0,
+      4.94,
+      10.46,
+      12.96,
+      18.8,
+      26.88
+    ]
+  }
+}

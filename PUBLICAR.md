@@ -922,3 +922,12 @@ activa. No asumas un día fijo.
 > La máquina Enigma parecía irrompible, pero sus mensajes repetían frases predecibles: el parte del clima ("WETTER"), saludos y "sin novedades". En Bletchley Park usaron esas frases (texto conocido o cribs), y el hecho de que Enigma nunca cifraba una letra como sí misma, para descartar miles de opciones.
 > La lección para tus contraseñas: lo predecible se adivina. No uses patrones como "Nombre2025!". Animación 3D.
 **#:** #ciberseguridad #enigma #historia #criptografia #shorts
+
+## Ciber 6: Un código de 6 números frena casi todo robo de cuenta (3D, voz ElevenLabs)
+**Título:** Un código de 6 números frena casi todo robo de cuenta
+**Miniatura:** `MiniCiber6-DobleLlave` → "DOBLE LLAVE"
+**Voz:** ElevenLabs "Emiliano" (es-MX), eleven_v4, 844 créditos gratuitos (ver `scripts/voz-elevenlabs.json`).
+**Descripción:**
+> La verificación en dos pasos bloquea el 99.9 % de los ataques automáticos de robo de cuentas, según Microsoft (2019): aunque roben tu contraseña, les falta el código de tu celular.
+> Actívala en la sección de seguridad de tus cuentas y nunca compartas ese código, ni aunque digan ser tu banco. Animación 3D.
+**#:** #ciberseguridad #verificacionendospasos #2fa #seguridadinformatica #shorts

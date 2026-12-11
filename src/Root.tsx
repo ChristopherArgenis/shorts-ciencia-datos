@@ -99,6 +99,7 @@ import { Usb, TOTAL_CIBER2 } from "./shorts/ciber/Usb";
 import { Candado, TOTAL_CIBER3 } from "./shorts/ciber/Candado";
 import { Llamada, TOTAL_CIBER4 } from "./shorts/ciber/Llamada";
 import { EnigmaCorto, TOTAL_CIBER5 } from "./shorts/ciber/Enigma";
+import { DobleLlave, TOTAL_CIBER6 } from "./shorts/ciber/DobleLlave";
 import { PruebaPersonas } from "./kit/three/PruebaPersonas";
 import { NanoPrueba, NanoPruebaCara } from "./encargos/nano/Prueba";
 import { Nano, CUADROS_NANO, FPS_NANO } from "./encargos/nano/Nano";
@@ -1024,6 +1025,14 @@ export const RemotionRoot: React.FC = () => {
           id="Ciber5-Enigma"
           component={EnigmaCorto}
           durationInFrames={TOTAL_CIBER5}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="Ciber6-DobleLlave"
+          component={DobleLlave}
+          durationInFrames={TOTAL_CIBER6}
           fps={30}
           width={1080}
           height={1920}
