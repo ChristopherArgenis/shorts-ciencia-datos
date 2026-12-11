@@ -925,7 +925,7 @@ activa. No asumas un día fijo.
 
 ## Ciber 6: Un código de 6 números frena casi todo robo de cuenta (3D, voz ElevenLabs)
 **Título:** Un código de 6 números frena casi todo robo de cuenta
-**Miniatura:** `MiniCiber6-DobleLlave` → "DOBLE LLAVE"
+**Miniatura:** `MiniCiber6-DosPasos` → "DOBLE LLAVE"
 **Voz:** ElevenLabs "Emiliano" (es-MX), eleven_v4, 844 créditos gratuitos (ver `scripts/voz-elevenlabs.json`).
 **Descripción:**
 > La verificación en dos pasos bloquea el 99.9 % de los ataques automáticos de robo de cuentas, según Microsoft (2019): aunque roben tu contraseña, les falta el código de tu celular.
