@@ -9,7 +9,10 @@
   (local), ffmpeg, Python (numpy/scipy, scikit-learn).
 - Skills de motion graphics (iart-ai, MIT): `tiktok-video-skills`, `explainer-video-skills`,
   `data-animation-skills`. Sin sus alternativas de pago (transcripción en la nube, After Effects).
-- No usar: ElevenLabs, HeyGen, `hyperframes cloud`/`lambda`, Remotion Lambda, ni servicios de pago.
+- No usar: HeyGen, `hyperframes cloud`/`lambda`, Remotion Lambda, ni servicios de pago.
+- **Excepción ElevenLabs (aprobada por el dueño, dic 2026):** se permite solo con los 10,000 créditos gratuitos
+  de su cuenta. Nunca plan de pago, recarga ni uso que genere cobro; si los créditos se acaban o no alcanzan
+  para una tarea, parar y avisar. La voz por defecto sigue siendo Kokoro (`em_alex`).
 
 ## Formato de los Shorts
 - Vertical 1080×1920, ~30 s, sin cara. Voz: Alex (Kokoro), solo frases clave.
