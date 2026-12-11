@@ -396,7 +396,7 @@ const PERFILES = [
 
 /* ---------------- 2D ---------------- */
 
-const Velo: React.FC<{ alto?: number; abajo?: boolean }> = ({
+export const Velo: React.FC<{ alto?: number; abajo?: boolean }> = ({
   alto = 700,
   abajo = false,
 }) => (
@@ -412,7 +412,7 @@ const Velo: React.FC<{ alto?: number; abajo?: boolean }> = ({
   />
 );
 
-const Etiqueta: React.FC<{
+export const Etiqueta: React.FC<{
   children: React.ReactNode;
   fondo?: string;
   size?: number;
@@ -435,7 +435,7 @@ const Etiqueta: React.FC<{
   </div>
 );
 
-const Pop: React.FC<{ en: number; children: React.ReactNode }> = ({
+export const Pop: React.FC<{ en: number; children: React.ReactNode }> = ({
   en,
   children,
 }) => {

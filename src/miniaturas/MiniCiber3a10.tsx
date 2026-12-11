@@ -8,6 +8,7 @@ import { useLadrillo, useAdoquin, usePasto, Arbol } from "../kit/three/Ciudad";
 import { azar } from "../kit/three/Espacio";
 import { Poster } from "./Poster";
 import { LlamadaMini } from "../shorts/ciber/Llamada";
+import { MaquinaEnigma } from "../shorts/ciber/Enigma";
 import { Candado3D as Candado, Navegador } from "../shorts/ciber/Candado";
 
 // Miniaturas póster de Ciberseguridad #3 a #10 (escena 3D con contorno + título de máximo 3 palabras).
@@ -118,116 +119,6 @@ export const Ciber3Escena: React.FC = () => (
 
 /* ---------- #5 · Enigma ---------- */
 
-const FILAS = [9, 8, 9];
-
-const Enigma: React.FC = () => {
-  const r = azar(5);
-  return (
-    <group>
-      {/* caja de madera */}
-      <Caja a={[1.7, 0.36, 1.35]} p={[0, 0.18, 0]} c="#7c4a21" />
-      <Caja a={[1.56, 0.02, 1.2]} p={[0, 0.365, 0]} c="#1f1f1f" />
-      {/* tapa abierta hacia atrás */}
-      <group position={[0, 0.36, -0.675]} rotation={[-1.95, 0, 0]}>
-        <Caja a={[1.7, 0.06, 1.0]} p={[0, 0, 0.5]} c="#7c4a21" />
-        <Caja a={[1.4, 0.01, 0.8]} p={[0, -0.035, 0.5]} c="#a47148" />
-      </group>
-      {/* teclado */}
-      {FILAS.map((n, f) =>
-        Array.from({ length: n }, (_, i) => {
-          const x = (i - (n - 1) / 2) * 0.16;
-          const z = 0.4 - f * 0.15;
-          return (
-            <group key={`${f}-${i}`} position={[x, 0.4, z]}>
-              <mesh castShadow>
-                <cylinderGeometry args={[0.055, 0.055, 0.06, 18]} />
-                <meshStandardMaterial color="#f8f9fa" />
-              </mesh>
-              <mesh position={[0, -0.03, 0]}>
-                <cylinderGeometry args={[0.062, 0.062, 0.02, 18]} />
-                <meshStandardMaterial
-                  color="#adb5bd"
-                  metalness={0.7}
-                  roughness={0.3}
-                />
-              </mesh>
-            </group>
-          );
-        }),
-      )}
-      {/* tablero de lámparas */}
-      {FILAS.map((n, f) =>
-        Array.from({ length: n }, (_, i) => {
-          const x = (i - (n - 1) / 2) * 0.16;
-          const z = -0.08 - f * 0.13;
-          const luz = r() < 0.18;
-          return (
-            <mesh key={`l${f}-${i}`} position={[x, 0.385, z]}>
-              <cylinderGeometry args={[0.05, 0.05, 0.02, 18]} />
-              <meshStandardMaterial
-                color={luz ? "#ffd43b" : "#495057"}
-                emissive={luz ? "#ffd43b" : "#000"}
-                emissiveIntensity={luz ? 1.6 : 0}
-              />
-            </mesh>
-          );
-        }),
-      )}
-      {/* rotores */}
-      {[-0.22, 0, 0.22].map((x, i) => (
-        <group key={x} position={[x, 0.44, -0.52]}>
-          <mesh castShadow rotation={[0, 0, Math.PI / 2]}>
-            <cylinderGeometry args={[0.14, 0.14, 0.12, 24]} />
-            <meshStandardMaterial
-              color={["#f1e3c3", "#e9c46a", "#f1e3c3"][i]}
-              roughness={0.4}
-            />
-          </mesh>
-          <mesh rotation={[0, 0, Math.PI / 2]}>
-            <cylinderGeometry args={[0.155, 0.155, 0.04, 12]} />
-            <meshStandardMaterial
-              color="#adb5bd"
-              metalness={0.8}
-              roughness={0.3}
-            />
-          </mesh>
-        </group>
-      ))}
-      {/* tablero de clavijas al frente */}
-      <Caja a={[1.5, 0.26, 0.02]} p={[0, 0.17, 0.685]} c="#212529" />
-      {Array.from({ length: 13 }, (_, i) => (
-        <group key={i}>
-          {[0.22, 0.12].map((y) => (
-            <mesh
-              key={y}
-              position={[-0.66 + i * 0.11, y, 0.7]}
-              rotation={[Math.PI / 2, 0, 0]}
-            >
-              <cylinderGeometry args={[0.018, 0.018, 0.02, 10]} />
-              <meshStandardMaterial color="#adb5bd" metalness={0.7} />
-            </mesh>
-          ))}
-        </group>
-      ))}
-      {[
-        [-0.44, 0.11],
-        [0.0, 0.33],
-        [0.22, 0.55],
-      ].map(([a, b], i) => (
-        <mesh
-          key={i}
-          castShadow
-          position={[(a + b) / 2, 0.17, 0.72]}
-          rotation={[0, 0, Math.PI]}
-        >
-          <torusGeometry args={[(b - a) / 2, 0.016, 8, 24, Math.PI]} />
-          <meshStandardMaterial color={["#e03131", "#1c7ed6", "#2b8a3e"][i]} />
-        </mesh>
-      ))}
-    </group>
-  );
-};
-
 export const Ciber5Escena: React.FC = () => {
   const r = azar(9);
   return (
@@ -251,7 +142,7 @@ export const Ciber5Escena: React.FC = () => {
           c="#f1e3c3"
         />
       ))}
-      <Enigma />
+      <MaquinaEnigma giro={0.4} tecla="E" luz="Q" />
     </Escena>
   );
 };
