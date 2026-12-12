@@ -943,7 +943,7 @@ activa. No asumas un día fijo.
 
 ## Ciber 8: 6 de cada 10 hackeos pasan por una persona (3D, voz ElevenLabs)
 **Título:** 6 de cada 10 hackeos pasan por una persona
-**Miniatura:** `MiniCiber8-Castillo` → "UN SOLO CLIC"
+**Miniatura:** `MiniCiber8-Humano` → "UN SOLO CLIC"
 **Voz:** ElevenLabs "Emiliano" (es-MX), eleven_v4 a 1.1×, 902 créditos gratuitos (ver `scripts/voz-elevenlabs.json`).
 **Descripción:**
 > El informe DBIR 2025 de Verizon revisó más de 12,000 filtraciones reales: en cerca del 60 % hubo una persona en medio (un clic, una clave robada o prestada, o un error).
