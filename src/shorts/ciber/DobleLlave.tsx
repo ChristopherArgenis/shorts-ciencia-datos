@@ -95,7 +95,7 @@ const Celular: React.FC<{ alto: number; aviso?: boolean }> = ({ alto, aviso = fa
 };
 
 /** Robot ladrón (mira a +Z): ruedas, cuerpo, cabeza con visor rojo y antifaz, antena y costal. */
-const Robot: React.FC<{ color: string }> = ({ color }) => (
+export const Robot: React.FC<{ color: string }> = ({ color }) => (
   <group>
     {[-0.1, 0.1].map((x) => (
       <mesh key={x} castShadow position={[x, 0.06, 0]} rotation={[0, 0, Math.PI / 2]}>

@@ -940,3 +940,12 @@ activa. No asumas un día fijo.
 > "123456" es otra vez la contraseña más usada del mundo en la lista de NordPass de 2025, y se adivina en menos de un segundo: los atacantes prueban primero las claves más repetidas (ataque de diccionario).
 > Si la tuya se parece, cámbiala por una frase de palabras al azar o usa un gestor de contraseñas. Animación 3D.
 **#:** #ciberseguridad #contraseñas #123456 #seguridadinformatica #shorts
+
+## Ciber 8: 6 de cada 10 hackeos pasan por una persona (3D, voz ElevenLabs)
+**Título:** 6 de cada 10 hackeos pasan por una persona
+**Miniatura:** `MiniCiber8-Castillo` → "UN SOLO CLIC"
+**Voz:** ElevenLabs "Emiliano" (es-MX), eleven_v4 a 1.1×, 902 créditos gratuitos (ver `scripts/voz-elevenlabs.json`).
+**Descripción:**
+> El informe DBIR 2025 de Verizon revisó más de 12,000 filtraciones reales: en cerca del 60 % hubo una persona en medio (un clic, una clave robada o prestada, o un error).
+> Desconfía de los mensajes urgentes, no prestes tus claves y reporta lo raro. Animación 3D.
+**#:** #ciberseguridad #phishing #verizon #seguridadinformatica #shorts

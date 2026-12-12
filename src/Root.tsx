@@ -101,6 +101,7 @@ import { Llamada, TOTAL_CIBER4 } from "./shorts/ciber/Llamada";
 import { EnigmaCorto, TOTAL_CIBER5 } from "./shorts/ciber/Enigma";
 import { DobleLlave, TOTAL_CIBER6 } from "./shorts/ciber/DobleLlave";
 import { TapeteCorto, TOTAL_CIBER7 } from "./shorts/ciber/Tapete";
+import { FactorCorto, TOTAL_CIBER8 } from "./shorts/ciber/Factor";
 import { PruebaPersonas } from "./kit/three/PruebaPersonas";
 import { NanoPrueba, NanoPruebaCara } from "./encargos/nano/Prueba";
 import { Nano, CUADROS_NANO, FPS_NANO } from "./encargos/nano/Nano";
@@ -1042,6 +1043,14 @@ export const RemotionRoot: React.FC = () => {
           id="Ciber7-Tapete"
           component={TapeteCorto}
           durationInFrames={TOTAL_CIBER7}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="Ciber8-Factor"
+          component={FactorCorto}
+          durationInFrames={TOTAL_CIBER8}
           fps={30}
           width={1080}
           height={1920}

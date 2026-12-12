@@ -1,35 +1,52 @@
 {
-  "_nota": "Voz de ElevenLabs (créditos gratuitos). No la regenera make_voice.py.",
-  "ciber6": {
-    "voz": "Emiliano - Deep, Clear & Educational (es-MX)",
-    "voice_id": "qIViwRC6Yj0rDEwrCiEN",
-    "modelo": "eleven_v4",
-    "flow": "385SelvFq7tN0W648ugP",
-    "toma": "pApTq9rDsR1WJzAZoIrK",
-    "creditos": 844,
-    "cortes_s": [
-      0,
-      4.94,
-      10.46,
-      12.96,
-      18.8,
-      26.88
-    ]
-  },
-  "ciber7": {
-    "voz": "Emiliano - Deep, Clear & Educational (es-MX)",
-    "voice_id": "qIViwRC6Yj0rDEwrCiEN",
-    "modelo": "eleven_v4",
-    "flow": "385SelvFq7tN0W648ugP",
-    "toma": "g3y1n7qZKGhcQmSOOTJ9",
-    "creditos": 846,
-    "cortes_s": [
-      0,
-      4.84,
-      9.1,
-      12.38,
-      17.42,
-      26.38
-    ]
-  }
+ "_nota": "Voz de ElevenLabs (créditos gratuitos). No la regenera make_voice.py.",
+ "ciber6": {
+  "voz": "Emiliano - Deep, Clear & Educational (es-MX)",
+  "voice_id": "qIViwRC6Yj0rDEwrCiEN",
+  "modelo": "eleven_v4",
+  "flow": "385SelvFq7tN0W648ugP",
+  "toma": "pApTq9rDsR1WJzAZoIrK",
+  "creditos": 844,
+  "cortes_s": [
+   0,
+   4.94,
+   10.46,
+   12.96,
+   18.8,
+   26.88
+  ]
+ },
+ "ciber7": {
+  "voz": "Emiliano - Deep, Clear & Educational (es-MX)",
+  "voice_id": "qIViwRC6Yj0rDEwrCiEN",
+  "modelo": "eleven_v4",
+  "flow": "385SelvFq7tN0W648ugP",
+  "toma": "g3y1n7qZKGhcQmSOOTJ9",
+  "creditos": 846,
+  "cortes_s": [
+   0,
+   4.84,
+   9.1,
+   12.38,
+   17.42,
+   26.38
+  ]
+ },
+ "ciber8": {
+  "voz": "Emiliano - Deep, Clear & Educational (es-MX)",
+  "voice_id": "qIViwRC6Yj0rDEwrCiEN",
+  "modelo": "eleven_v4",
+  "flow": "385SelvFq7tN0W648ugP",
+  "toma": "95G6YqLNCVnce8EMz46h",
+  "creditos": 902,
+  "tempo": 1.1,
+  "cortes_s": [
+   0,
+   4.8,
+   9.1,
+   13.32,
+   19.06,
+   28.84
+  ]
+ }
 }
