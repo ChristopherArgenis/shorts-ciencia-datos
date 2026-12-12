@@ -7,6 +7,10 @@
 - Ya aprobadas: Remotion (gratis para 1 persona), Kokoro TTS local (voz `em_alex`),
   Whisper local (faster-whisper / `hyperframes transcribe`), `hyperframes remove-background`
   (local), ffmpeg, Python (numpy/scipy, scikit-learn).
+- **Sculta** (`wrong-nebula/sculta`, GPL-3, aprobada dic 2026): modelador 3D local (WASM, sin GPU ni internet) para
+  utilería con biselados, booleanos, engranes y texto 3D (`text3d`); exporta `.glb`. Uso:
+  `node <clon>/bin/sculta.mjs eval --strict --scene --out pieza.glb --render pieza.png < pieza.sculta`
+  (o `npx -y sculta-3d`). Solo como herramienta: no se copia su código al proyecto.
 - Skills de motion graphics (iart-ai, MIT): `tiktok-video-skills`, `explainer-video-skills`,
   `data-animation-skills`. Sin sus alternativas de pago (transcripción en la nube, After Effects).
 - No usar: HeyGen, `hyperframes cloud`/`lambda`, Remotion Lambda, ni servicios de pago.
