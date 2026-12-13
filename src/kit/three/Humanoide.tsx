@@ -1,3 +1,5 @@
+import zapatoJson from "./piezas/zapato.json";
+import manoJson from "./piezas/mano.json";
 import React, { useMemo } from "react";
 import * as THREE from "three";
 
@@ -228,6 +230,41 @@ const geoCabeza = () => {
   return g;
 };
 
+/* Piezas modeladas en Sculta (scripts/sculta/*.sculta → .glb → scripts/glb_a_json.py → piezas/*.json). */
+type DatosPieza = { p: number[]; n: number[]; i: number[] };
+const cache = new Map<DatosPieza, THREE.BufferGeometry>();
+const geoPieza = (d: DatosPieza) => {
+  let g = cache.get(d);
+  if (!g) {
+    g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(d.p, 3));
+    g.setAttribute("normal", new THREE.Float32BufferAttribute(d.n, 3));
+    g.setIndex(d.i);
+    cache.set(d, g);
+  }
+  return g;
+};
+const ZAP = zapatoJson as Record<string, DatosPieza>;
+const MAN = manoJson as Record<string, DatosPieza>;
+
+/** Tenis: suela con ranuras, empeine con boca para el tobillo, puntera y agujetas. Origen = tobillo. */
+const Tenis: React.FC<{ color: string }> = ({ color }) => (
+  <group position={[0, -0.064, 0.05]}>
+    <mesh castShadow receiveShadow geometry={geoPieza(ZAP.suela)}>
+      <Mat color="#f1f3f5" rough={0.7} />
+    </mesh>
+    <mesh castShadow geometry={geoPieza(ZAP.empeine)}>
+      <Mat color={color} rough={0.45} />
+    </mesh>
+    <mesh castShadow geometry={geoPieza(ZAP.puntera)}>
+      <Mat color="#f1f3f5" rough={0.6} />
+    </mesh>
+    <mesh castShadow geometry={geoPieza(ZAP.agujetas)}>
+      <Mat color="#f8f9fa" rough={0.8} />
+    </mesh>
+  </group>
+);
+
 const Mat: React.FC<{
   color: string;
   rough?: number;
@@ -249,13 +286,23 @@ const Mano: React.FC<{
   piel: string;
   agarre: number;
   lado: 1 | -1;
+  clasica?: boolean;
   children?: React.ReactNode;
-}> = ({ piel, agarre, lado, children }) => (
+}> = ({ piel, agarre, lado, clasica = false, children }) => (
   <group>
-    <mesh castShadow position={[0, -0.045, 0]} scale={[0.042, 0.05, 0.018]}>
-      <sphereGeometry args={[1, 20, 14]} />
-      <Mat color={piel} rough={0.5} />
-    </mesh>
+    {clasica ? (
+      <mesh castShadow position={[0, -0.045, 0]} scale={[0.042, 0.05, 0.018]}>
+        <sphereGeometry args={[1, 20, 14]} />
+        <Mat color={piel} rough={0.5} />
+      </mesh>
+    ) : (
+      <mesh
+        castShadow
+        geometry={geoPieza(lado === 1 ? MAN.palmaI : MAN.palmaD)}
+      >
+        <Mat color={piel} rough={0.5} />
+      </mesh>
+    )}
     {/* dedos */}
     <group position={[0, -0.085, 0.004]} rotation={[deg(-75 * agarre), 0, 0]}>
       {[-0.024, -0.008, 0.008, 0.024].map((x, i) => (
@@ -527,7 +574,16 @@ export const Humanoide: React.FC<{
   enManoD?: React.ReactNode;
   /** Algo en la muñeca izquierda (el reloj). */
   enMunecaI?: React.ReactNode;
-}> = ({ pose: p, aspecto: a, enManoI, enManoD, enMunecaI }) => {
+  /** Sin las piezas de Sculta (para comparar con la versión anterior). */
+  clasico?: boolean;
+}> = ({
+  pose: p,
+  aspecto: a,
+  enManoI,
+  enManoD,
+  enMunecaI,
+  clasico = false,
+}) => {
   const mujer = a.mujer ?? PEINADOS_MUJER.includes(a.peinado);
   const k = (r: number) => (mujer ? r * 0.9 : r);
   const geo = useMemo(
@@ -603,25 +659,30 @@ export const Humanoide: React.FC<{
           <Mat color={a.pantalon} rough={0.9} />
         </mesh>
         <group position={[0, -0.42, 0]} rotation={[tobillo, 0, 0]}>
-          {/* zapato: empeine redondeado, punta y suela */}
-          <mesh
-            castShadow
-            position={[0, -0.028, 0.05]}
-            scale={[0.046, 0.038, 0.115]}
-          >
-            <sphereGeometry
-              args={[1, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.62]}
-            />
-            <Mat color={a.zapatos} rough={0.45} />
-          </mesh>
-          <mesh
-            castShadow
-            position={[0, -0.052, 0.05]}
-            scale={[0.05, 0.012, 0.122]}
-          >
-            <sphereGeometry args={[1, 24, 10]} />
-            <Mat color="#f1f3f5" rough={0.7} />
-          </mesh>
+          {clasico ? (
+            <>
+              <mesh
+                castShadow
+                position={[0, -0.028, 0.05]}
+                scale={[0.046, 0.038, 0.115]}
+              >
+                <sphereGeometry
+                  args={[1, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.62]}
+                />
+                <Mat color={a.zapatos} rough={0.45} />
+              </mesh>
+              <mesh
+                castShadow
+                position={[0, -0.052, 0.05]}
+                scale={[0.05, 0.012, 0.122]}
+              >
+                <sphereGeometry args={[1, 24, 10]} />
+                <Mat color="#f1f3f5" rough={0.7} />
+              </mesh>
+            </>
+          ) : (
+            <Tenis color={a.zapatos} />
+          )}
         </group>
       </group>
     </group>
@@ -659,7 +720,7 @@ export const Humanoide: React.FC<{
           </mesh>
           {enMuneca}
           <group position={[0, -0.01, 0]}>
-            <Mano piel={a.piel} agarre={agarre} lado={lado}>
+            <Mano piel={a.piel} agarre={agarre} lado={lado} clasica={clasico}>
               {enMano}
             </Mano>
           </group>
@@ -687,6 +748,15 @@ export const Humanoide: React.FC<{
         <torusGeometry args={[mujer ? 0.122 : 0.142, 0.012, 8, 40]} />
         <Mat color="#3b2f2f" rough={0.5} />
       </mesh>
+      {clasico ? null : (
+        <mesh
+          castShadow
+          position={[0, 0.07, (mujer ? 0.122 : 0.142) * 0.68 + 0.008]}
+          geometry={geoPieza(MAN.hebilla)}
+        >
+          <Mat color="#d4a72c" rough={0.3} metal={0.8} />
+        </mesh>
+      )}
       {pierna(1, p.caderaI, p.rodillaI, p.tobilloI)}
       {pierna(-1, p.caderaD, p.rodillaD, p.tobilloD)}
       {/* columna: torso, brazos, cuello y cabeza */}

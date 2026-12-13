@@ -1,0 +1,5 @@
+_p = box(0.078, 0.032, 0.088) | bevel(all, 0.012, segs=3) | move(0, 0, -0.046)
+_nud = sphere(0.0105, segs=16) | move(-0.024, 0.004, -0.086) | array(4, (0.016, 0, 0))
+palmaI = _p | add(_nud) | add(sphere(0.02, segs=16) | scale(1, 0.8, 1.4) | move(0.026, -0.006, -0.045)) | smooth(40) | mat("piel", color=(0.85,0.65,0.5))
+palmaD = _p | add(_nud) | add(sphere(0.02, segs=16) | scale(1, 0.8, 1.4) | move(-0.026, -0.006, -0.045)) | smooth(40) | mat("piel", color=(0.85,0.65,0.5))
+hebilla = box(0.05, 0.008, 0.036) | bevel(all, 0.003, segs=2) | cut(box(0.034, 0.02, 0.022)) | add(box(0.004, 0.01, 0.03) | move(-0.006, 0.0, 0)) | mat("metal", color=(0.85,0.7,0.3), metallic=0.9, roughness=0.3)
