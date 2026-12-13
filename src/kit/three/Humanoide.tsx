@@ -231,9 +231,9 @@ const geoCabeza = () => {
 };
 
 /* Piezas modeladas en Sculta (scripts/sculta/*.sculta → .glb → scripts/glb_a_json.py → piezas/*.json). */
-type DatosPieza = { p: number[]; n: number[]; i: number[] };
+export type DatosPieza = { p: number[]; n: number[]; i: number[] };
 const cache = new Map<DatosPieza, THREE.BufferGeometry>();
-const geoPieza = (d: DatosPieza) => {
+export const geoPieza = (d: DatosPieza) => {
   let g = cache.get(d);
   if (!g) {
     g = new THREE.BufferGeometry();

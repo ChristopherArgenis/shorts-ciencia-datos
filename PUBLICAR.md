@@ -949,3 +949,14 @@ activa. No asumas un día fijo.
 > El informe DBIR 2025 de Verizon revisó más de 12,000 filtraciones reales: en cerca del 60 % hubo una persona en medio (un clic, una clave robada o prestada, o un error).
 > Desconfía de los mensajes urgentes, no prestes tus claves y reporta lo raro. Animación 3D.
 **#:** #ciberseguridad #phishing #verizon #seguridadinformatica #shorts
+
+## Ciber 9: Un estudiante tumbó el 10 % de internet sin querer (3D, voz ElevenLabs)
+**Título:** Un estudiante tumbó el 10 % de internet sin querer
+**Miniatura:** `MiniCiber9-Gusano` → "SE LE ESCAPÓ"
+**Voz:** ElevenLabs "Emiliano" (es-MX), eleven_v4 a 1.06×, una toma, 401 créditos gratuitos (ver `scripts/voz-elevenlabs.json`).
+**Utilería Sculta:** computadora de los 80 y buzón (`scripts/sculta/compu80.sculta`, `buzon.sculta`).
+**Descripción:**
+> En 1988, el estudiante Robert Morris soltó un programa para medir el tamaño de internet, pero un error lo hizo copiarse sin control: se estima que dejó fuera de servicio unas 6,000 de las 60,000 computadoras conectadas.
+> Fue el gusano Morris, y aprovechaba fallas sin parchar. Mantén tus equipos actualizados. Animación 3D.
+> Fuentes: FBI ("The Morris Worm"), Universidad Cornell.
+**#:** #ciberseguridad #historiadeinternet #gusanomorris #seguridadinformatica #shorts

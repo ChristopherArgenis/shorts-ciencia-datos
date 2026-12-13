@@ -1,0 +1,7 @@
+_cuerpo = box(0.2, 0.42, 0.16) | move(0, 0, 0.08)
+_techo = cyl(0.1, 0.42, segs=32, axis=y) | move(0, 0, 0.16)
+_boca = box(0.17, 0.03, 0.2) | move(0, -0.21, 0.14)
+caja = _cuerpo | union(_techo) | cut(_boca) | move(0, 0, 1.0) | smooth(40)
+puerta = box(0.19, 0.012, 0.22) | bevel(all, 0.004) | move(0, -0.214, 1.13)
+poste = box(0.07, 0.07, 1.0) | bevel(vertical, 0.01) | move(0, 0.05, 0.5)
+bandera = box(0.012, 0.14, 0.03) | move(0.106, 0.04, 1.2) | add(box(0.012, 0.06, 0.06) | move(0.106, -0.03, 1.24))
