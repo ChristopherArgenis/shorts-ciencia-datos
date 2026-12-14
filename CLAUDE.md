@@ -98,6 +98,11 @@ StatsBomb duró 39 s y bajó a 42.4 % visto: **no pasar de 30 s** (ideal 24–28
   - Objetos coherentes con la acción: un teléfono con cable necesita su cable (si no, inalámbrico), una carta sale
     de un sobre abierto, etc. Nada que a medio movimiento parezca otra cosa (ej.: solapa = "pastel").
   - Nada importante tapado por los textos 2D ni cortado por el borde del cuadro.
+  - **Zona segura de YouTube Shorts (desde el Ciber #10):** la interfaz tapa 288 px arriba, 192 px a la derecha
+    (Me gusta, comentarios, compartir), 672 px abajo (canal, título, Suscribirme) y 48 px a la izquierda. Todo lo
+    importante (textos, cifras y el objeto que explica la idea) va dentro de x 48–888 · y 288–1248. Usar
+    `CentroSeguro`/`ZONA` de `src/kit/zona.tsx` y revisar la hoja con `python3 scripts/zona_segura.py hoja.png f*.png`
+    (pinta en rojo lo que queda tapado).
 - **Estilo visual 3D obligatorio (desde el #8 rehecho):**
   - **Sombras para dar profundidad:** todo objeto con `castShadow`, pisos y superficies con `receiveShadow`,
     `Lienzo` con `ambiente` ≈ 0.3 y `luz.intensidad` ≈ 4 (luz direccional fuerte, poca luz ambiental).

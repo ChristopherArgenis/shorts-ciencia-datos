@@ -1,0 +1,11 @@
+# Llave plana y cerradura de cilindro (Z arriba; en Three la llave queda acostada y la cerradura mira a +Z).
+_aro = cyl(0.12, 0.03, segs=48) | cut(cyl(0.045, 0.1, segs=32)) | move(-0.2, 0, 0)
+_cuello = box(0.07, 0.1, 0.034) | bevel(vertical, 0.01) | move(-0.06, 0, 0)
+_vastago = box(0.36, 0.055, 0.03) | move(0.15, 0.005, 0)
+_dientes = extrude2d([(-0.02, -0.02), (0.33, -0.02), (0.33, -0.05), (0.29, -0.075), (0.25, -0.05), (0.2, -0.08), (0.15, -0.055), (0.1, -0.085), (0.05, -0.06), (0.0, -0.08), (-0.02, -0.06)], z0=-0.015, z1=0.015)
+_ranura = box(0.3, 0.008, 0.012) | move(0.16, 0.0, 0.015)
+llave = _aro | add(_cuello) | add(_vastago) | add(_dientes) | cut(_ranura) | bevel(sharp, 0.004) | smooth(35)
+_hueco = cyl(0.03, 0.1, segs=32, axis=y) | move(0, -0.01, 0)
+rosa = cyl(0.11, 0.025, segs=48, axis=y) | bevel(all, 0.008, segs=2) | cut(_hueco) | move(0, -0.0125, 0) | smooth(40)
+_ojo = box(0.012, 0.03, 0.07) | move(0, -0.04, -0.005) | add(cyl(0.012, 0.03, segs=16, axis=y) | move(0, -0.04, 0.03))
+bombin = cyl(0.045, 0.06, segs=40, axis=y) | move(0, -0.03, 0) | bevel(all, 0.004) | cut(_ojo) | smooth(40)

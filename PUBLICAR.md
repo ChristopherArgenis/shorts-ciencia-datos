@@ -960,3 +960,14 @@ activa. No asumas un día fijo.
 > Fue el gusano Morris, y aprovechaba fallas sin parchar. Mantén tus equipos actualizados. Animación 3D.
 > Fuentes: FBI ("The Morris Worm"), Universidad Cornell.
 **#:** #ciberseguridad #historiadeinternet #gusanomorris #seguridadinformatica #shorts
+
+## Ciber 10: Tu correo ya se filtró (y puedes comprobarlo) (3D, voz ElevenLabs) — cierra la serie
+**Título:** Tu correo ya se filtró (y puedes comprobarlo)
+**Miniatura:** `MiniCiber10-Filtrado` → "BÚSCATE AQUÍ"
+**Voz:** ElevenLabs "Emiliano" (es-MX), eleven_v4 a 1.06×, una toma, 421 créditos gratuitos (ver `scripts/voz-elevenlabs.json`).
+**Utilería Sculta:** llave, rosa y bombín de la cerradura (`scripts/sculta/llave.sculta`). Primer Short revisado con la zona segura de Shorts.
+**Descripción:**
+> Comprueba gratis si tu correo apareció en una filtración de datos: Have I Been Pwned reúne más de 15,000 millones de cuentas filtradas y te dice en cuáles apareció el tuyo, sin pedir tu contraseña.
+> Si aparece, cambia esa clave (y las que sean iguales) y activa la verificación en dos pasos. Animación 3D.
+> Fuente: Have I Been Pwned (haveibeenpwned.com), 2025.
+**#:** #ciberseguridad #filtraciondedatos #haveibeenpwned #seguridadinformatica #shorts
