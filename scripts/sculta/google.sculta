@@ -1,0 +1,8 @@
+# Fundadores #1 (Google): letrero "SE VENDE", urna de votos y sello. Z arriba; el frente mira a -Y (= +Z en Three).
+tabla = box(1.4, 0.05, 0.5) | bevel(all, 0.015, segs=2) | move(0, 0, 1.05)
+postes = box(0.07, 0.07, 1.35) | bevel(vertical, 0.01) | move(-0.52, 0.05, 0.675) | add(box(0.07, 0.07, 1.35) | bevel(vertical, 0.01) | move(0.52, 0.05, 0.675))
+texto = text3d("SE VENDE", height=0.175, depth=0.03) | rot(90, 0, 0) | align(x, center, 0) | align(z, center, 1.05) | align(y, max, -0.025)
+_ranura = box(0.3, 0.04, 0.2) | move(0, 0, 0.62)
+urna = box(0.6, 0.6, 0.6) | bevel(all, 0.02, segs=2) | move(0, 0, 0.3) | cut(_ranura) | smooth(40)
+_mango = cyl(0.04, 0.2, segs=24) | move(0, 0, 0.16) | add(sphere(0.07, segs=24) | move(0, 0, 0.3))
+sello = cyl(0.13, 0.06, segs=40) | bevel(top_rim, 0.01) | move(0, 0, 0.03) | add(_mango) | smooth(40)

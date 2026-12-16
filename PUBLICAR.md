@@ -971,3 +971,15 @@ activa. No asumas un día fijo.
 > Si aparece, cambia esa clave (y las que sean iguales) y activa la verificación en dos pasos. Animación 3D.
 > Fuente: Have I Been Pwned (haveibeenpwned.com), 2025.
 **#:** #ciberseguridad #filtraciondedatos #haveibeenpwned #seguridadinformatica #shorts
+
+## Fundadores 1: Google estuvo en venta por menos de 1 millón (3D + fotos, voz ElevenLabs)
+**Título:** Google estuvo en venta por menos de 1 millón
+**Miniatura:** `MiniFund1-Google` → "¿SOLO $750 MIL?"
+**Voz:** ElevenLabs "Emiliano" (es-MX), eleven_v4 a 1.06×, una toma, 418 créditos gratuitos (ver `scripts/voz-elevenlabs.json`).
+**Imágenes:** garaje (fuera y dentro), prototipo de Lego y primeros servidores: recreaciones con IA aportadas por el dueño del canal,
+marcadas en pantalla como "recreación con IA" (ver `public/fotos/google/CREDITOS.md`). Utilería Sculta: letrero, urna y sello (`scripts/sculta/google.sculta`).
+**Descripción:**
+> En 1999 los fundadores de Google intentaron venderlo a Excite por menos de un millón de dólares, y Excite dijo que no. Su ventaja era PageRank: contar cada enlace como un voto.
+> La historia de la venta que no fue y la idea de datos que hoy vale más de un millón de millones. Animación 3D; las fotos del garaje y los servidores son recreaciones hechas con IA.
+> Fuentes: Fortune y TechCrunch (2010), CNBC (2015).
+**#:** #google #pagerank #emprendimiento #cienciadedatos #shorts

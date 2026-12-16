@@ -71,7 +71,7 @@ const COLOR_PC: Record<string, string> = {
 const ALZA = -0.02; // la carcasa baja 2 cm para asentarse sobre la base
 
 /** Computadora de los 80 (monitor de tubo sobre su base, con teclado). Pantalla mira a +Z. */
-const Compu: React.FC<{ pant: string; children?: React.ReactNode }> = ({
+export const Compu: React.FC<{ pant: string; children?: React.ReactNode }> = ({
   pant,
   children,
 }) => (
