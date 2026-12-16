@@ -73,7 +73,7 @@ const Polaroid: React.FC<{
   </div>
 );
 
-const Fuente: React.FC<{ texto: string; top: number }> = ({ texto, top }) => (
+export const Fuente: React.FC<{ texto: string; top: number }> = ({ texto, top }) => (
   <div style={{ position: "absolute", left: ZONA.izq, width: ZONA_ANCHO, top, textAlign: "center" }}>
     <span
       style={{

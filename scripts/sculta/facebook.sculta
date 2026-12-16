@@ -1,0 +1,11 @@
+# Fundadores #2 (Facebook): teléfono de disco y caballete para el cheque gigante. Z arriba; el frente mira a -Y (= +Z en Three).
+base = loft([(0, [(-0.17, -0.15), (0.17, -0.15), (0.17, 0.13), (-0.17, 0.13)]), (0.12, [(-0.13, -0.1), (0.13, -0.1), (0.13, 0.08), (-0.13, 0.08)])], segs=24) | add(box(0.36, 0.3, 0.02) | move(0, -0.01, 0.01)) | smooth(40)
+_hoyos = cyl(0.013, 0.06, segs=16) | radial(10, r=0.058, axis=z)
+disco = cyl(0.085, 0.02, segs=48) | bevel(top_rim, 0.006) | cut(_hoyos | move(0, 0, -0.02)) | add(cyl(0.025, 0.025, segs=24)) | rot(-18, 0, 0) | move(0, -0.035, 0.115)
+horquilla = box(0.045, 0.08, 0.07) | bevel(all, 0.012, segs=2) | move(-0.12, 0.04, 0.14) | add(box(0.045, 0.08, 0.07) | bevel(all, 0.012, segs=2) | move(0.12, 0.04, 0.14))
+_mango = cyl(0.024, 0.28, segs=24, axis=x) | move(0, 0, 0.215)
+_oreja = cyl(0.048, 0.05, segs=32) | bevel(bottom_rim, 0.012, segs=2) | move(-0.145, 0, 0.19)
+_boca = cyl(0.048, 0.05, segs=32) | bevel(bottom_rim, 0.012, segs=2) | move(0.145, 0, 0.19)
+auricular = _mango | add(_oreja) | add(_boca) | add(sphere(0.05, segs=24) | scale(1, 1, 0.5) | move(-0.145, 0, 0.215)) | add(sphere(0.05, segs=24) | scale(1, 1, 0.5) | move(0.145, 0, 0.215)) | smooth(40) | move(0, 0.04, 0)
+caballete = tube([(-0.5, -0.1, 0), (-0.08, 0.15, 1.75)], r=0.028) | add(tube([(0.5, -0.1, 0), (0.08, 0.15, 1.75)], r=0.028)) | add(tube([(0, 0.75, 0), (0, 0.17, 1.7)], r=0.025)) | add(box(0.3, 0.08, 0.08) | bevel(all, 0.015) | move(0, 0.16, 1.72))
+bandeja = box(1.3, 0.12, 0.035) | bevel(all, 0.01) | move(0, -0.06, 0.62) | add(box(1.3, 0.02, 0.06) | move(0, -0.11, 0.655))

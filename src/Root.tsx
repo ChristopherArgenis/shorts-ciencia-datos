@@ -1,5 +1,5 @@
 import { Composition, Folder, Still } from "remotion";
-import { MiniFund1 } from "./miniaturas/MiniFundadores";
+import { MiniFund1, MiniFund2 } from "./miniaturas/MiniFundadores";
 import { MiniCiber3, MiniCiber4, MiniCiber5, MiniCiber6, MiniCiber7, MiniCiber8, MiniCiber9, MiniCiber10 } from "./miniaturas/MiniCiber3a10";
 import { Cumpleanos } from "./shorts/Cumpleanos";
 import { Simpson } from "./shorts/Simpson";
@@ -107,6 +107,7 @@ import { FactorCorto, TOTAL_CIBER8 } from "./shorts/ciber/Factor";
 import { GusanoCorto, TOTAL_CIBER9 } from "./shorts/ciber/Gusano";
 import { FiltradaCorto, TOTAL_CIBER10 } from "./shorts/ciber/Filtrada";
 import { GoogleCorto, TOTAL_FUND1 } from "./shorts/fundadores/Google";
+import { FacebookCorto, TOTAL_FUND2 } from "./shorts/fundadores/Facebook";
 import { PruebaPersonas } from "./kit/three/PruebaPersonas";
 import { NanoPrueba, NanoPruebaCara } from "./encargos/nano/Prueba";
 import { Nano, CUADROS_NANO, FPS_NANO } from "./encargos/nano/Nano";
@@ -1092,6 +1093,14 @@ export const RemotionRoot: React.FC = () => {
           width={1080}
           height={1920}
         />
+        <Composition
+          id="Fund2-Facebook"
+          component={FacebookCorto}
+          durationInFrames={TOTAL_FUND2}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
       </Folder>
       <Folder name="Miniaturas">
         <Still
@@ -1591,6 +1600,12 @@ export const RemotionRoot: React.FC = () => {
         <Still
           id="MiniFund1-Google"
           component={MiniFund1}
+          width={1080}
+          height={1920}
+        />
+        <Still
+          id="MiniFund2-Facebook"
+          component={MiniFund2}
           width={1080}
           height={1920}
         />

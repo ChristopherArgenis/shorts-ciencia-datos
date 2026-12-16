@@ -983,3 +983,14 @@ marcadas en pantalla como "recreación con IA" (ver `public/fotos/google/CREDITO
 > La historia de la venta que no fue y la idea de datos que hoy vale más de un millón de millones. Animación 3D; las fotos del garaje y los servidores son recreaciones hechas con IA.
 > Fuentes: Fortune y TechCrunch (2010), CNBC (2015).
 **#:** #google #pagerank #emprendimiento #cienciadedatos #shorts
+
+## Fundadores 2: Le ofrecieron $1,000 millones y dijo que no (3D, voz ElevenLabs)
+**Título:** Le ofrecieron $1,000 millones y dijo que no
+**Miniatura:** `MiniFund2-Facebook` → "DIJO QUE NO"
+**Voz:** ElevenLabs "Emiliano" (es-MX), eleven_v4 a 1.03×, una toma, 379 créditos gratuitos (ver `scripts/voz-elevenlabs.json`).
+**Utilería Sculta:** teléfono de disco y caballete del cheque gigante (`scripts/sculta/facebook.sculta`).
+**Descripción:**
+> A los 22 años, Mark Zuckerberg rechazó cerca de 1,000 millones de dólares de Yahoo por Facebook. La razón tiene nombre en ciencia de datos: el efecto de red.
+> Por qué cada usuario nuevo vuelve más valiosa una red, explicado con teléfonos. Animación 3D.
+> Fuentes: TechCrunch (2013), CNBC (2017), Meta (2024).
+**#:** #facebook #efectodered #emprendimiento #cienciadedatos #shorts
