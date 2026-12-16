@@ -509,10 +509,10 @@ const Grafica: React.FC<{ k: number }> = ({ k }) => {
       <polyline points={serie(conex)} fill="none" stroke="#e8590c" strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
       <circle cx={x(hasta)} cy={y(conex(hasta))} r={13} fill="#e8590c" stroke="#14110f" strokeWidth={4} />
       <circle cx={x(hasta)} cy={y(usuarios(hasta))} r={11} fill="#1971c2" stroke="#14110f" strokeWidth={4} />
-      <text opacity={clamp01((k - 0.3) / 0.1)} x={x(hasta) - 18} y={y(conex(hasta)) + 8} textAnchor="end" fontFamily={FONT} fontWeight={900} fontSize={32} fill="#e8590c">
+      <text opacity={clamp01((k - 0.6) / 0.1)} x={x(hasta) - 18} y={y(conex(hasta)) + 8} textAnchor="end" fontFamily={FONT} fontWeight={900} fontSize={32} fill="#e8590c">
         {Math.round(conex(hasta))} conexiones
       </text>
-      <text opacity={clamp01((k - 0.3) / 0.1)} x={x(hasta) - 18} y={y(usuarios(hasta)) - 18} textAnchor="end" fontFamily={FONT} fontWeight={900} fontSize={30} fill="#1971c2">
+      <text opacity={clamp01((k - 0.6) / 0.1)} x={x(hasta) - 18} y={y(usuarios(hasta)) - 18} textAnchor="end" fontFamily={FONT} fontWeight={900} fontSize={30} fill="#1971c2">
         {Math.round(hasta)} usuarios
       </text>
     </svg>
