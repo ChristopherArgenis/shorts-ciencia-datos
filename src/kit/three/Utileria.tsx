@@ -1,5 +1,7 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
+import { continueRender, delayRender } from "remotion";
+import { FUENTES_LISTAS } from "../theme";
 import type { V3 } from "./Humanoide";
 
 // Piezas chicas reutilizables: textura dibujada en canvas, caja con sombras y un ayudante de orientación.
@@ -21,6 +23,50 @@ export const useTex = (
     return t;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+let fuentesYa = false;
+const fuentes = FUENTES_LISTAS.then(
+  () => document.fonts.ready,
+).then(() => {
+  fuentesYa = true;
+});
+
+/**
+ * Como `useTex`, pero espera a que las fuentes del proyecto (Poppins, JetBrains Mono, Lilita One) estén cargadas
+ * antes de dibujar: así el texto del canvas nunca sale con la letra genérica del navegador.
+ */
+export const useFuentesListas = () => {
+  const [listo, setListo] = useState(fuentesYa);
+  useEffect(() => {
+    if (listo) return;
+    const espera = delayRender("fuentes para texturas");
+    fuentes.then(() => {
+      setListo(true);
+      continueRender(espera);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return listo;
+};
+
+export const useTexLetras = (
+  w: number,
+  h: number,
+  dibuja: (g: CanvasRenderingContext2D) => void,
+) => {
+  const listo = useFuentesListas();
+  return useMemo(() => {
+    const c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    if (listo) dibuja(c.getContext("2d")!);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 8;
+    return t;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [listo]);
+};
 
 /** Caja con sombras. `e` = brillo propio (pantallas, focos). */
 export const Caja: React.FC<{

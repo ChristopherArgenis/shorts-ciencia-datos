@@ -995,15 +995,16 @@ marcadas en pantalla como "recreación con IA" (ver `public/fotos/google/CREDITO
 > Fuentes: TechCrunch (2013), CNBC (2017), Meta (2024).
 **#:** #facebook #efectodered #emprendimiento #cienciadedatos #shorts
 
-## Fundadores 3: Airbnb se salvó vendiendo cereal (3D + fotos, voz ElevenLabs)
-**Título:** Airbnb se salvó vendiendo cereal
-**Miniatura:** `MiniFund3-Airbnb` → "CEREAL SALVAVIDAS"
-**Voz:** ElevenLabs "Emiliano" (es-MX), eleven_v4 a 1.1×, una toma, 445 créditos gratuitos (ver `scripts/voz-elevenlabs.json`).
-**Imágenes:** departamento con colchones, cajas de cereal, mesa de armado y frasco con dinero: recreaciones con IA aportadas por el
-dueño del canal, marcadas en pantalla como "recreación con IA" (ver `public/fotos/airbnb/CREDITOS.md`).
-**Utilería Sculta:** colchón inflable y reloj de arena (`scripts/sculta/airbnb.sculta`).
+## Fundadores 3: Airbnb casi quiebra y lo salvó el cereal (3D, voz ElevenLabs; rehecho)
+**Título:** Airbnb casi quiebra… y lo salvó el cereal
+**Miniatura:** `MiniFund3-Airbnb` → "¿$40 LA CAJA?"
+**Voz:** ElevenLabs "Emiliano" (es-MX), eleven_v4 a 1.1×, una toma, 446 créditos gratuitos (ver `scripts/voz-elevenlabs.json`).
+**Imágenes:** departamento con colchones, mesa de armado y frasco con dinero: recreaciones con IA aportadas por el
+dueño del canal, solo como polaroids marcadas "recreación con IA" (ver `public/fotos/airbnb/CREDITOS.md`).
+**3D:** cuarto con piso de duela, ventana y colchones inflables (Sculta, `scripts/sculta/airbnb.sculta`); cajas de cereal
+rediseñadas con letra Lilita One (OFL, `public/fonts/LilitaOne-400.woff2`).
 **Descripción:**
-> En 2008 los fundadores de Airbnb vendieron cajas de cereal de Obama y McCain para no quebrar: unas 800 cajas a 40 dólares.
-> Y una lección de datos: el sesgo de supervivencia, o por qué solo escuchamos las historias que salieron bien. Animación 3D; las fotos son recreaciones hechas con IA.
-> Fuentes: Fortune (2023), TechCrunch (2015).
+> En 2008 Airbnb estaba por quebrar: casi nadie rentaba sus colchones inflables y debían miles en tarjetas. Los salvó el cereal.
+> Armaron cajas de Obama O's y Cap'n McCain's a 40 dólares, juntaron unos 30,000 y Y Combinator los aceptó. Pero ojo: es sesgo de supervivencia, solo oímos a quien ganó.
+> Animación 3D; las fotos son recreaciones hechas con IA. Fuentes: Fortune (2023), TechCrunch (2015).
 **#:** #airbnb #emprendimiento #sesgodesupervivencia #cienciadedatos #shorts

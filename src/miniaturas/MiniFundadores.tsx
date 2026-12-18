@@ -34,10 +34,10 @@ export const MiniFund3: React.FC = () => (
   <Poster
     acento="#ffd43b"
     arriba={200}
-    fondo={<SetDepa cam={{ pos: [0.06, 1.25, 3.5], mira: [0.06, 0.92, 0], fov: 46 }} />}
+    fondo={<SetDepa cam={{ pos: [0.12, 0.92, 3.4], mira: [0.12, 0.52, 0.9], fov: 46 }} />}
     lineas={[
-      { t: "CEREAL", color: "#14110f", size: 150, franja: "#ffd43b", giro: -5 },
-      { t: "SALVAVIDAS", color: "#ff6b6b", size: 132, giro: -3 },
+      { t: "¿$40", color: "#14110f", size: 190, franja: "#ffd43b", giro: -5 },
+      { t: "LA CAJA?", color: "#ff6b6b", size: 150, giro: -3 },
     ]}
   />
 );
