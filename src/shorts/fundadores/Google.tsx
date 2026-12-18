@@ -37,7 +37,7 @@ const ROJO = "#e03131";
 
 /* ---------------- 2D: foto impresa (polaroid) ---------------- */
 
-const Polaroid: React.FC<{
+export const Polaroid: React.FC<{
   src: string;
   pie: string;
   ancho: number;

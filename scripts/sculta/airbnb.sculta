@@ -1,0 +1,8 @@
+# Fundadores #3 (Airbnb): colchón inflable con almohada, reloj de arena (vidrio y marco) y caja de cereal biselada.
+# Z arriba; el frente mira a -Y (= +Z en Three).
+_tubo = cyl(0.1, 1.9, segs=24, axis=x) | move(0, -0.375, 0.1)
+colchon = _tubo | array(6, step=(0, 0.15, 0)) | add(box(1.9, 0.86, 0.1) | bevel(all, 0.04, segs=3) | move(0, 0, 0.06)) | smooth(40)
+almohada = box(0.36, 0.62, 0.1) | bevel(all, 0.045, segs=4) | subsurf(1) | move(-0.72, 0, 0.24)
+vidrio = revolve([(0.001, 0.06), (0.2, 0.08), (0.24, 0.16), (0.21, 0.3), (0.12, 0.42), (0.03, 0.5), (0.025, 0.52), (0.03, 0.54), (0.12, 0.62), (0.21, 0.74), (0.24, 0.88), (0.2, 0.96), (0.001, 0.98)], segs=48)
+marco = cyl(0.3, 0.06, segs=48) | bevel(top_rim, 0.012) | bevel(bottom_rim, 0.012) | move(0, 0, 0.03) | add(cyl(0.3, 0.06, segs=48) | bevel(top_rim, 0.012) | bevel(bottom_rim, 0.012) | move(0, 0, 1.01)) | add(cyl(0.025, 0.92, segs=16) | radial(3, r=0.26, axis=z) | move(0, 0, 0.52))
+caja = box(0.3, 0.1, 0.42) | bevel(all, 0.006, segs=2) | move(0, 0, 0.21)

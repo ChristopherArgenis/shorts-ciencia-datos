@@ -994,3 +994,16 @@ marcadas en pantalla como "recreación con IA" (ver `public/fotos/google/CREDITO
 > Por qué cada usuario nuevo vuelve más valiosa una red, explicado con teléfonos. Animación 3D.
 > Fuentes: TechCrunch (2013), CNBC (2017), Meta (2024).
 **#:** #facebook #efectodered #emprendimiento #cienciadedatos #shorts
+
+## Fundadores 3: Airbnb se salvó vendiendo cereal (3D + fotos, voz ElevenLabs)
+**Título:** Airbnb se salvó vendiendo cereal
+**Miniatura:** `MiniFund3-Airbnb` → "CEREAL SALVAVIDAS"
+**Voz:** ElevenLabs "Emiliano" (es-MX), eleven_v4 a 1.1×, una toma, 445 créditos gratuitos (ver `scripts/voz-elevenlabs.json`).
+**Imágenes:** departamento con colchones, cajas de cereal, mesa de armado y frasco con dinero: recreaciones con IA aportadas por el
+dueño del canal, marcadas en pantalla como "recreación con IA" (ver `public/fotos/airbnb/CREDITOS.md`).
+**Utilería Sculta:** colchón inflable y reloj de arena (`scripts/sculta/airbnb.sculta`).
+**Descripción:**
+> En 2008 los fundadores de Airbnb vendieron cajas de cereal de Obama y McCain para no quebrar: unas 800 cajas a 40 dólares.
+> Y una lección de datos: el sesgo de supervivencia, o por qué solo escuchamos las historias que salieron bien. Animación 3D; las fotos son recreaciones hechas con IA.
+> Fuentes: Fortune (2023), TechCrunch (2015).
+**#:** #airbnb #emprendimiento #sesgodesupervivencia #cienciadedatos #shorts
