@@ -1008,3 +1008,14 @@ rediseñadas con letra Lilita One (OFL, `public/fonts/LilitaOne-400.woff2`).
 > Armaron cajas de Obama O's y Cap'n McCain's a 40 dólares, juntaron unos 30,000 y Y Combinator los aceptó. Pero ojo: es sesgo de supervivencia, solo oímos a quien ganó.
 > Animación 3D; las fotos son recreaciones hechas con IA. Fuentes: Fortune (2023), TechCrunch (2015).
 **#:** #airbnb #emprendimiento #sesgodesupervivencia #cienciadedatos #shorts
+
+## Errores 1: Una nave de $125 millones se perdió por usar libras (3D, voz ElevenLabs) — abre la serie "Errores con datos que costaron carísimo"
+**Título:** Una nave de $125 millones se perdió por usar libras
+**Miniatura:** `MiniErr1-Marte` → "¿LIBRAS O NEWTONS?"
+**Voz:** ElevenLabs "Emiliano" (es-MX), eleven_v4 a 1.1×, una toma, 417 créditos gratuitos (ver `scripts/voz-elevenlabs.json`).
+**Nota:** el título de la lista decía "pulgadas"; se corrigió a "libras" porque el error real fue libras-fuerza contra newtons.
+**Descripción:**
+> En 1999 la NASA perdió la nave Mars Climate Orbiter, de 125 millones de dólares, por un error de unidades: un equipo mandó la fuerza en libras y el otro la leyó en newtons.
+> La nave bajó a unos 57 km de Marte, cuando el mínimo para sobrevivir era unos 80 km. Por qué un número sin su unidad no dice nada. Animación 3D.
+> Fuentes: NASA, informe de la junta investigadora de la Mars Climate Orbiter (1999); CNN y Reuters (1999).
+**#:** #nasa #marte #errores #cienciadedatos #shorts
