@@ -1039,3 +1039,14 @@ rediseñadas con letra Lilita One (OFL, `public/fonts/LilitaOne-400.woff2`).
 > Usaron el factor de libras por litro (1.77) en lugar de kilos por litro (0.8). El avión planeó hasta Gimli, en Canadá, y aterrizó sin muertos. Animación 3D.
 > Fuentes: FAA Lessons Learned (Air Canada 143, 23 jul 1983); archivo de la CBC.
 **#:** #aviacion #errores #unidades #cienciadedatos #shorts
+
+## Errores 4: Una empresa perdió $460 millones en 45 minutos (3D, voz ElevenLabs)
+**Título:** Una empresa perdió $460 millones en 45 minutos
+**Miniatura:** `MiniErr4-Knight` → "1 SERVIDOR OLVIDADO"
+**Voz:** ElevenLabs "Emiliano" (es-MX), eleven_v4 a 1.15×, una toma, 469 créditos gratuitos (ver `scripts/voz-elevenlabs.json`).
+**Nota:** la lista decía "440 millones" (estimación inicial de la prensa en 2012); se usa la cifra de la SEC: más de 460 millones.
+**Descripción:**
+> El 1 de agosto de 2012, Knight Capital perdió más de 460 millones de dólares en 45 minutos por un error de despliegue: el código nuevo se copió en siete de sus ocho servidores y uno se quedó con el viejo.
+> Ese servidor activó "Power Peg", una función sin usarse desde 2003, y lanzó más de 4 millones de operaciones en la bolsa de Nueva York. Animación 3D.
+> Fuente: SEC, orden contra Knight Capital Americas y comunicado 2013-222 (16 oct 2013).
+**#:** #bolsa #errores #programacion #cienciadedatos #shorts

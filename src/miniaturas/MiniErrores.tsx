@@ -3,6 +3,7 @@ import { Poster } from "./Poster";
 import { Espacio } from "../shorts/errores/Marte";
 import { Tablero } from "../shorts/errores/Excel";
 import { Cielo3D } from "../shorts/errores/Avion";
+import { SalaServidores } from "../shorts/errores/Knight";
 
 // Miniaturas póster de la serie "Errores con datos que costaron carísimo".
 
@@ -66,6 +67,23 @@ export const MiniErr3: React.FC = () => (
         giro: -5,
       },
       { t: "¿QUÉ?", color: "#ffd43b", size: 200, giro: -3 },
+    ]}
+  />
+);
+
+/** #4 · Knight Capital: el servidor olvidado que perdió más de 460 millones de dólares en 45 minutos (2012). */
+export const MiniErr4: React.FC = () => (
+  <Poster
+    acento="#fa5252"
+    fondo={
+      <SalaServidores
+        cam={{ pos: [1.0, 1.15, 4.8], mira: [0.15, 0.62, 0], fov: 46 }}
+        e={{ nuevos: 7, alerta: true, parpadeo: 1, ordenes: 0.75 }}
+      />
+    }
+    lineas={[
+      { t: "1 SERVIDOR", color: "#14110f", size: 150, franja: "#fa5252", giro: -5 },
+      { t: "OLVIDADO", color: "#ffd43b", size: 170, giro: -3 },
     ]}
   />
 );
