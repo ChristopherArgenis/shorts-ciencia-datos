@@ -1,6 +1,6 @@
 import { Composition, Folder, Still } from "remotion";
 import { MiniFund1, MiniFund2, MiniFund3 } from "./miniaturas/MiniFundadores";
-import { MiniErr1, MiniErr2, MiniErr3, MiniErr4 } from "./miniaturas/MiniErrores";
+import { MiniErr1, MiniErr2, MiniErr3, MiniErr4, MiniErr4v1, MiniErr4v2, MiniErr4v3 } from "./miniaturas/MiniErrores";
 import { MiniCiber3, MiniCiber4, MiniCiber5, MiniCiber6, MiniCiber7, MiniCiber8, MiniCiber9, MiniCiber10 } from "./miniaturas/MiniCiber3a10";
 import { MarteCorto, TOTAL_ERR1 } from "./shorts/errores/Marte";
 import { ExcelCorto, TOTAL_ERR2 } from "./shorts/errores/Excel";
@@ -1682,6 +1682,24 @@ export const RemotionRoot: React.FC = () => {
         <Still
           id="MiniErr4-Knight"
           component={MiniErr4}
+          width={1080}
+          height={1920}
+        />
+        <Still
+          id="MiniErr4-Knight-v1"
+          component={MiniErr4v1}
+          width={1080}
+          height={1920}
+        />
+        <Still
+          id="MiniErr4-Knight-v2"
+          component={MiniErr4v2}
+          width={1080}
+          height={1920}
+        />
+        <Still
+          id="MiniErr4-Knight-v3"
+          component={MiniErr4v3}
           width={1080}
           height={1920}
         />

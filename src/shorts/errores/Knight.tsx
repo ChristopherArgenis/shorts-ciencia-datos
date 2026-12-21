@@ -648,7 +648,8 @@ const Paquete: React.FC = () => {
 
 // Órdenes que escupe el servidor 8: tarjetitas verdes (compra) y rojas (venta) en fuente.
 const N_ORD = 260;
-const Ordenes: React.FC<{ t: number }> = ({ t }) => {
+/** `fuera` (miniaturas): las órdenes salen hacia los lados y solo se ven lejos del frente del rack, sin tapar los servidores. */
+const Ordenes: React.FC<{ t: number; fuera?: boolean }> = ({ t, fuera = false }) => {
   const ref = useRef<THREE.InstancedMesh>(null);
   const datos = useMemo(() => {
     const r = azar(8);
@@ -670,11 +671,13 @@ const Ordenes: React.FC<{ t: number }> = ({ t }) => {
     const cR = new THREE.Color(ROJO);
     datos.forEach((d, i) => {
       const k = t - d.t0;
-      if (k < 0 || k > 1.6) {
+      const vx = fuera ? Math.sign(d.vx || 1) * (1.9 + Math.abs(d.vx)) : d.vx;
+      const x = 0.2 + vx * k;
+      if (k < 0 || k > 1.6 || (fuera && Math.abs(x) < 0.8)) {
         o.position.set(0, -50, 0);
         o.scale.setScalar(0.001);
       } else {
-        o.position.set(0.2 + d.vx * k, yServidor(8) + d.vy * k - 3.2 * k * k, 0.4 + d.vz * k);
+        o.position.set(x, yServidor(8) + d.vy * k - 3.2 * k * k, 0.4 + d.vz * k);
         o.rotation.set(d.gx * k * 3, d.gy * k * 3, 0);
         o.scale.setScalar(1);
       }
@@ -693,7 +696,7 @@ const Ordenes: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
-type EstadoRack = { nuevos: number; alerta: boolean; parpadeo: number; paquete?: { n: number; k: number }; ordenes?: number };
+type EstadoRack = { nuevos: number; alerta: boolean; parpadeo: number; paquete?: { n: number; k: number }; ordenes?: number; ordenesFuera?: boolean };
 
 export const SalaServidores: React.FC<{ cam: Camara; e: EstadoRack }> = ({ cam, e }) => {
   const piso = useTex(256, 256, (g) => {
@@ -757,7 +760,7 @@ export const SalaServidores: React.FC<{ cam: Camara; e: EstadoRack }> = ({ cam, 
       {e.alerta ? (
         <pointLight position={[0, yServidor(8), 0.8]} color={ROJO} intensity={e.parpadeo > 0.5 ? 3 : 0.5} distance={2.5} />
       ) : null}
-      {e.ordenes !== undefined ? <Ordenes t={e.ordenes} /> : null}
+      {e.ordenes !== undefined ? <Ordenes t={e.ordenes} fuera={e.ordenesFuera} /> : null}
     </Lienzo>
   );
 };

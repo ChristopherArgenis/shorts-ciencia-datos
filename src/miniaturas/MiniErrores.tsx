@@ -71,14 +71,14 @@ export const MiniErr3: React.FC = () => (
   />
 );
 
-/** #4 · Knight Capital: el servidor olvidado que perdió más de 460 millones de dólares en 45 minutos (2012). */
-export const MiniErr4: React.FC = () => (
+/** #4 · Knight Capital (2012): tres versiones para elegir; `MiniErr4` es la elegida (la que usa subir.py). */
+export const MiniErr4v1: React.FC = () => (
   <Poster
     acento="#fa5252"
     fondo={
       <SalaServidores
-        cam={{ pos: [1.0, 1.15, 4.8], mira: [0.15, 0.62, 0], fov: 46 }}
-        e={{ nuevos: 7, alerta: true, parpadeo: 1, ordenes: 0.75 }}
+        cam={{ pos: [0.4, 0.7, 3.5], mira: [-0.02, 0.58, 0], fov: 44 }}
+        e={{ nuevos: 7, alerta: true, parpadeo: 1 }}
       />
     }
     lineas={[
@@ -87,3 +87,34 @@ export const MiniErr4: React.FC = () => (
     ]}
   />
 );
+
+export const MiniErr4v2: React.FC = () => (
+  <Poster
+    acento="#ffd43b"
+    fondo={
+      <SalaServidores
+        cam={{ pos: [1.0, 1.6, 6.2], mira: [0.15, 1.0, 0], fov: 42 }}
+        e={{ nuevos: 7, alerta: true, parpadeo: 1, ordenes: 1.0, ordenesFuera: true }}
+      />
+    }
+    lineas={[{ t: "¿Y EL 8?", color: "#14110f", size: 220, franja: "#ffd43b", giro: -5 }]}
+  />
+);
+
+export const MiniErr4v3: React.FC = () => (
+  <Poster
+    acento="#ff922b"
+    fondo={
+      <SalaServidores
+        cam={{ pos: [1.1, 0.15, 3.0], mira: [0.1, 1.1, 0], fov: 50 }}
+        e={{ nuevos: 7, alerta: true, parpadeo: 1, ordenes: 0.9, ordenesFuera: true }}
+      />
+    }
+    lineas={[
+      { t: "CÓDIGO", color: "#14110f", size: 200, franja: "#ff922b", giro: -5 },
+      { t: "VIEJO", color: "#ff6b6b", size: 220, giro: -3 },
+    ]}
+  />
+);
+
+export const MiniErr4 = MiniErr4v1;
