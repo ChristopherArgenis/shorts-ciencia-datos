@@ -1029,3 +1029,13 @@ rediseñadas con letra Lilita One (OFL, `public/fonts/LilitaOne-400.woff2`).
 > Lo que no cabía se cortaba sin ningún mensaje de error: pérdida silenciosa de datos. Y durante días no se avisó a sus contactos. Animación 3D.
 > Fuentes: Public Health England y tablero oficial de COVID del gobierno del Reino Unido (oct 2020); Press Association y Digital Health (oct 2020).
 **#:** #excel #covid #errores #cienciadedatos #shorts
+
+## Errores 3: Un avión se quedó sin combustible por kilos y libras (3D, voz ElevenLabs)
+**Título:** Un avión se quedó sin combustible por kilos y libras
+**Miniatura:** `MiniErr3-Avion` → "22,300 ¿QUÉ?"
+**Voz:** ElevenLabs "Emiliano" (es-MX), eleven_v4 a 1.14×, una toma, 457 créditos gratuitos (ver `scripts/voz-elevenlabs.json`).
+**Descripción:**
+> En 1983 un Boeing 767 de Air Canada se quedó sin combustible a 12,000 metros de altura por un error de conversión: necesitaba 22,300 kilos y le cargaron 22,300 libras, menos de la mitad.
+> Usaron el factor de libras por litro (1.77) en lugar de kilos por litro (0.8). El avión planeó hasta Gimli, en Canadá, y aterrizó sin muertos. Animación 3D.
+> Fuentes: FAA Lessons Learned (Air Canada 143, 23 jul 1983); archivo de la CBC.
+**#:** #aviacion #errores #unidades #cienciadedatos #shorts

@@ -2,6 +2,7 @@ import React from "react";
 import { Poster } from "./Poster";
 import { Espacio } from "../shorts/errores/Marte";
 import { Tablero } from "../shorts/errores/Excel";
+import { Cielo3D } from "../shorts/errores/Avion";
 
 // Miniaturas póster de la serie "Errores con datos que costaron carísimo".
 
@@ -47,6 +48,24 @@ export const MiniErr2: React.FC = () => (
         giro: -5,
       },
       { t: "65,536", color: "#ff6b6b", size: 210, giro: -3 },
+    ]}
+  />
+);
+
+/** #3 · El avión que se quedó sin combustible por kilos y libras (Air Canada 143, 1983). */
+export const MiniErr3: React.FC = () => (
+  <Poster
+    acento="#ff922b"
+    fondo={<Cielo3D cam={{ pos: [6.2, 4.6, 3.1], mira: [0.1, -0.35, -0.2], fov: 46 }} t={1.5} />}
+    lineas={[
+      {
+        t: "22,300",
+        color: "#14110f",
+        size: 210,
+        franja: "#ff922b",
+        giro: -5,
+      },
+      { t: "¿QUÉ?", color: "#ffd43b", size: 200, giro: -3 },
     ]}
   />
 );

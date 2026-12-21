@@ -179,5 +179,24 @@
    21.0,
    23.95
   ]
+ },
+ "err3": {
+  "voz": "Emiliano - Deep, Clear & Educational (es-MX)",
+  "voice_id": "qIViwRC6Yj0rDEwrCiEN",
+  "modelo": "eleven_v4",
+  "flow": "385SelvFq7tN0W648ugP",
+  "toma": "9RxD6YyZBfxEz4IJcyCX",
+  "tomas": 1,
+  "creditos": 457,
+  "tempo": 1.14,
+  "cortes_s": [
+   0,
+   4.7,
+   8.3,
+   10.4,
+   14.6,
+   19.55,
+   24.65
+  ]
  }
 }
