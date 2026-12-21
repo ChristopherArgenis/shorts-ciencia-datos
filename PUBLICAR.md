@@ -1042,7 +1042,7 @@ rediseñadas con letra Lilita One (OFL, `public/fonts/LilitaOne-400.woff2`).
 
 ## Errores 4: Una empresa perdió $460 millones en 45 minutos (3D, voz ElevenLabs)
 **Título:** Una empresa perdió $460 millones en 45 minutos
-**Miniatura:** `MiniErr4-Knight` → "1 SERVIDOR OLVIDADO"
+**Miniatura:** `MiniErr4-Knight` → "CÓDIGO VIEJO" (versión 3 de 3, elegida por el dueño)
 **Voz:** ElevenLabs "Emiliano" (es-MX), eleven_v4 a 1.15×, una toma, 469 créditos gratuitos (ver `scripts/voz-elevenlabs.json`).
 **Nota:** la lista decía "440 millones" (estimación inicial de la prensa en 2012); se usa la cifra de la SEC: más de 460 millones.
 **Descripción:**

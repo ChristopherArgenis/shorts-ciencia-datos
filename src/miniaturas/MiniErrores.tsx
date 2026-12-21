@@ -117,4 +117,4 @@ export const MiniErr4v3: React.FC = () => (
   />
 );
 
-export const MiniErr4 = MiniErr4v1;
+export const MiniErr4 = MiniErr4v3;
