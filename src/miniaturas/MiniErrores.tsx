@@ -1,6 +1,7 @@
 import React from "react";
 import { Poster } from "./Poster";
 import { Espacio } from "../shorts/errores/Marte";
+import { Tablero } from "../shorts/errores/Excel";
 
 // Miniaturas póster de la serie "Errores con datos que costaron carísimo".
 
@@ -23,6 +24,29 @@ export const MiniErr1: React.FC = () => (
         giro: -5,
       },
       { t: "O NEWTONS?", color: "#4dabf7", size: 128, giro: -3 },
+    ]}
+  />
+);
+
+/** #2 · El Excel viejo que dejó fuera 15,841 casos de COVID. */
+export const MiniErr2: React.FC = () => (
+  <Poster
+    acento="#40c057"
+    fondo={
+      <Tablero
+        cam={{ pos: [0.95, 2.0, 3.9], mira: [0.15, 1.05, 0.2], fov: 50 }}
+        t={6.2}
+      />
+    }
+    lineas={[
+      {
+        t: "FILA",
+        color: "#14110f",
+        size: 190,
+        franja: "#40c057",
+        giro: -5,
+      },
+      { t: "65,536", color: "#ff6b6b", size: 210, giro: -3 },
     ]}
   />
 );

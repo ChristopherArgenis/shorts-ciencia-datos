@@ -1019,3 +1019,13 @@ rediseñadas con letra Lilita One (OFL, `public/fonts/LilitaOne-400.woff2`).
 > La nave bajó a unos 57 km de Marte, cuando el mínimo para sobrevivir era unos 80 km. Por qué un número sin su unidad no dice nada. Animación 3D.
 > Fuentes: NASA, informe de la junta investigadora de la Mars Climate Orbiter (1999); CNN y Reuters (1999).
 **#:** #nasa #marte #errores #cienciadedatos #shorts
+
+## Errores 2: Un Excel viejo perdió casi 16,000 casos de COVID (3D, voz ElevenLabs)
+**Título:** Un Excel viejo perdió casi 16,000 casos de COVID
+**Miniatura:** `MiniErr2-Excel` → "FILA 65,536"
+**Voz:** ElevenLabs "Emiliano" (es-MX), eleven_v4 a 1.12×, una toma, 437 créditos gratuitos (ver `scripts/voz-elevenlabs.json`).
+**Descripción:**
+> En octubre de 2020, Inglaterra dejó fuera de su conteo 15,841 casos de COVID porque los resultados pasaban por archivos .xls, el formato viejo de Excel que solo aguanta 65,536 filas.
+> Lo que no cabía se cortaba sin ningún mensaje de error: pérdida silenciosa de datos. Y durante días no se avisó a sus contactos. Animación 3D.
+> Fuentes: Public Health England y tablero oficial de COVID del gobierno del Reino Unido (oct 2020); Press Association y Digital Health (oct 2020).
+**#:** #excel #covid #errores #cienciadedatos #shorts

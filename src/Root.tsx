@@ -1,8 +1,9 @@
 import { Composition, Folder, Still } from "remotion";
 import { MiniFund1, MiniFund2, MiniFund3 } from "./miniaturas/MiniFundadores";
-import { MiniErr1 } from "./miniaturas/MiniErrores";
+import { MiniErr1, MiniErr2 } from "./miniaturas/MiniErrores";
 import { MiniCiber3, MiniCiber4, MiniCiber5, MiniCiber6, MiniCiber7, MiniCiber8, MiniCiber9, MiniCiber10 } from "./miniaturas/MiniCiber3a10";
 import { MarteCorto, TOTAL_ERR1 } from "./shorts/errores/Marte";
+import { ExcelCorto, TOTAL_ERR2 } from "./shorts/errores/Excel";
 import { Cumpleanos } from "./shorts/Cumpleanos";
 import { Simpson } from "./shorts/Simpson";
 import { Recomendador } from "./shorts/Recomendador";
@@ -1097,6 +1098,14 @@ export const RemotionRoot: React.FC = () => {
           height={1920}
         />
         <Composition
+          id="Err2-Excel"
+          component={ExcelCorto}
+          durationInFrames={TOTAL_ERR2}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
           id="Fund1-Google"
           component={GoogleCorto}
           durationInFrames={TOTAL_FUND1}
@@ -1637,6 +1646,12 @@ export const RemotionRoot: React.FC = () => {
         <Still
           id="MiniErr1-Marte"
           component={MiniErr1}
+          width={1080}
+          height={1920}
+        />
+        <Still
+          id="MiniErr2-Excel"
+          component={MiniErr2}
           width={1080}
           height={1920}
         />
