@@ -1,11 +1,12 @@
 import { Composition, Folder, Still } from "remotion";
 import { MiniFund1, MiniFund2, MiniFund3 } from "./miniaturas/MiniFundadores";
-import { MiniErr1, MiniErr2, MiniErr3, MiniErr4, MiniErr4v1, MiniErr4v2, MiniErr4v3 } from "./miniaturas/MiniErrores";
+import { MiniErr1, MiniErr2, MiniErr3, MiniErr4, MiniErr4v1, MiniErr4v2, MiniErr4v3, MiniErr5 } from "./miniaturas/MiniErrores";
 import { MiniCiber3, MiniCiber4, MiniCiber5, MiniCiber6, MiniCiber7, MiniCiber8, MiniCiber9, MiniCiber10 } from "./miniaturas/MiniCiber3a10";
 import { MarteCorto, TOTAL_ERR1 } from "./shorts/errores/Marte";
 import { ExcelCorto, TOTAL_ERR2 } from "./shorts/errores/Excel";
 import { AvionCorto, TOTAL_ERR3 } from "./shorts/errores/Avion";
 import { KnightCorto, TOTAL_ERR4 } from "./shorts/errores/Knight";
+import { EncuestaCorto, TOTAL_ERR5 } from "./shorts/errores/Encuesta";
 import { Cumpleanos } from "./shorts/Cumpleanos";
 import { Simpson } from "./shorts/Simpson";
 import { Recomendador } from "./shorts/Recomendador";
@@ -1124,6 +1125,14 @@ export const RemotionRoot: React.FC = () => {
           height={1920}
         />
         <Composition
+          id="Err5-Encuesta"
+          component={EncuestaCorto}
+          durationInFrames={TOTAL_ERR5}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
           id="Fund1-Google"
           component={GoogleCorto}
           durationInFrames={TOTAL_FUND1}
@@ -1682,6 +1691,12 @@ export const RemotionRoot: React.FC = () => {
         <Still
           id="MiniErr4-Knight"
           component={MiniErr4}
+          width={1080}
+          height={1920}
+        />
+        <Still
+          id="MiniErr5-Encuesta"
+          component={MiniErr5}
           width={1080}
           height={1920}
         />

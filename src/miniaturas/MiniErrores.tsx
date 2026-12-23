@@ -4,6 +4,7 @@ import { Espacio } from "../shorts/errores/Marte";
 import { Tablero } from "../shorts/errores/Excel";
 import { Cielo3D } from "../shorts/errores/Avion";
 import { SalaServidores } from "../shorts/errores/Knight";
+import { Pais, selRico } from "../shorts/errores/Encuesta";
 
 // Miniaturas póster de la serie "Errores con datos que costaron carísimo".
 
@@ -118,3 +119,15 @@ export const MiniErr4v3: React.FC = () => (
 );
 
 export const MiniErr4 = MiniErr4v3;
+
+/** #5 · La encuesta de 2.4 millones que solo preguntó al barrio con dinero (Literary Digest, 1936). */
+export const MiniErr5: React.FC = () => (
+  <Poster
+    acento="#f59f00"
+    fondo={<Pais cam={{ pos: [1.6, 9.5, 7.2], mira: [0.1, 0.6, -0.4], fov: 46 }} sel={(p) => selRico(p)} />}
+    lineas={[
+      { t: "PREGUNTARON", color: "#14110f", size: 118, franja: "#f59f00", giro: -5 },
+      { t: "MAL", color: "#ff6b6b", size: 260, giro: -3 },
+    ]}
+  />
+);

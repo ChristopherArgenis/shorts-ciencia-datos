@@ -1050,3 +1050,13 @@ rediseñadas con letra Lilita One (OFL, `public/fonts/LilitaOne-400.woff2`).
 > Ese servidor activó "Power Peg", una función sin usarse desde 2003, y lanzó más de 4 millones de operaciones en la bolsa de Nueva York. Animación 3D.
 > Fuente: SEC, orden contra Knight Capital Americas y comunicado 2013-222 (16 oct 2013).
 **#:** #bolsa #errores #programacion #cienciadedatos #shorts
+
+## Errores 5: Una encuesta de 2.4 millones de personas falló la elección (3D, voz VoxCPM2)
+**Título:** Una encuesta de 2.4 millones de personas falló la elección
+**Miniatura:** `MiniErr5-Encuesta` → "PREGUNTARON MAL"
+**Voz:** VoxCPM2 local y gratuito (voz diseñada "C", semilla 7), una toma de 26.4 s, 0 créditos (ver `scripts/voz-elevenlabs.json`).
+**Descripción:**
+> En 1936, la revista Literary Digest encuestó a 2.4 millones de personas y predijo que Roosevelt perdería. Roosevelt ganó 46 de los 48 estados: la encuesta falló por casi 20 puntos.
+> El error se llama sesgo de muestreo: las listas salieron de guías telefónicas y registros de autos, gente con dinero en plena crisis. Gallup, con 50,000 personas bien elegidas, acertó. Animación 3D.
+> Fuente: Freedman, Pisani y Purves, "Statistics" (cap. 19); Squire, Public Opinion Quarterly (1988).
+**#:** #estadistica #encuestas #cienciadedatos #historia #shorts

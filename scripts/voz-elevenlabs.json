@@ -217,5 +217,23 @@
    20.14,
    24.28
   ]
+ },
+ "err5": {
+  "motor": "VoxCPM2 local (openbmb/VoxCPM2, Apache-2.0), CPU",
+  "voz": "C · diseñada: Young Mexican man, bright and energetic YouTube science narrator, fast lively pace, clear diction",
+  "semilla": 7,
+  "cfg": 2.0,
+  "pasos": 10,
+  "tomas": 1,
+  "creditos": 0,
+  "tempo": 1.0,
+  "cortes_s": [
+   0,
+   6.39,
+   10.05,
+   14.64,
+   19.58,
+   22.42
+  ]
  }
 }

@@ -17,6 +17,14 @@
 - **Excepción ElevenLabs (aprobada por el dueño, dic 2026):** se permite solo con los 10,000 créditos gratuitos
   de su cuenta. Nunca plan de pago, recarga ni uso que genere cobro; si los créditos se acaban o no alcanzan
   para una tarea, parar y avisar. La voz por defecto sigue siendo Kokoro (`em_alex`).
+- **VoxCPM2** (`openbmb/VoxCPM2`, pesos Apache-2.0; paquete `pip install "voxcpm>=2.0.3"` con `torch==2.8.*` CPU,
+  aprobado dic 2026 tras revisar VoiceStudio): voz local y gratis en CPU, ~9× la duración del audio. **Voz de la
+  serie Errores desde el #5: "C"**, diseñada con el prefijo `(Young Mexican man, bright and energetic YouTube science
+  narrator, fast lively pace, clear diction)` + texto, semilla 7, cfg 2.0, 10 pasos; todo el guion en una sola toma y
+  cortes en los silencios (ver `scripts/voz-elevenlabs.json` → `err5`). Nombres extranjeros escritos como se dicen
+  ("Rúsvelt", "Gálup"). Descarga del modelo con `HF_HUB_DISABLE_XET=1`. De VoiceStudio (debpalash, AGPL-3) solo se
+  toma la idea: no se copia su código, y su motor por defecto OmniVoice **no se usa** (pesos CC-BY-NC, no comercial).
+  Nunca clonar voces de otras personas ni de la biblioteca de ElevenLabs.
 
 ## Formato de los Shorts
 - Vertical 1080×1920, ~30 s, sin cara. Voz: Alex (Kokoro), solo frases clave.
