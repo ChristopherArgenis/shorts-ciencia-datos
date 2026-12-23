@@ -82,7 +82,7 @@ const selAzar = (p: Persona, k = 1) => (p.azar < 0.15 ? clamp01((k - p.azar / 0.
 
 const OSCURO = new THREE.Color("#1b2140");
 
-const Pueblo: React.FC<{ sel: (p: Persona) => number; todos?: number }> = ({ sel, todos = 0 }) => {
+const Pueblo: React.FC<{ sel: (p: Persona) => number; todos?: number; brilloBoleta?: number; minLuz?: number }> = ({ sel, todos = 0, brilloBoleta = 0.55, minLuz = 0.16 }) => {
   const cuerpos = useRef<THREE.InstancedMesh>(null);
   const cabezas = useRef<THREE.InstancedMesh>(null);
   const boletas = useRef<THREE.InstancedMesh>(null);
@@ -100,10 +100,10 @@ const Pueblo: React.FC<{ sel: (p: Persona) => number; todos?: number }> = ({ sel
       const sube = s * 0.12;
       m.compose(new THREE.Vector3(p.x, h * 0.36 + sube, p.z), q0, new THREE.Vector3(1, p.alto, 1));
       cuerpos.current!.setMatrixAt(i, m);
-      cuerpos.current!.setColorAt(i, c.copy(OSCURO).lerp(p.rojo ? rojo : azul, 0.16 + 0.84 * luz));
+      cuerpos.current!.setColorAt(i, c.copy(OSCURO).lerp(p.rojo ? rojo : azul, minLuz + (1 - minLuz) * luz));
       m.compose(new THREE.Vector3(p.x, h * 0.83 + sube, p.z), q0, new THREE.Vector3(1, 1, 1));
       cabezas.current!.setMatrixAt(i, m);
-      cabezas.current!.setColorAt(i, c.copy(OSCURO).lerp(new THREE.Color(p.piel), 0.2 + 0.8 * luz));
+      cabezas.current!.setColorAt(i, c.copy(OSCURO).lerp(new THREE.Color(p.piel), minLuz + 0.04 + (0.96 - minLuz) * luz));
       const e = s > 0.02 ? s : 0.0001;
       m.compose(new THREE.Vector3(p.x, h + 0.2 + sube, p.z), q, new THREE.Vector3(e, e, e));
       boletas.current!.setMatrixAt(i, m);
@@ -128,7 +128,7 @@ const Pueblo: React.FC<{ sel: (p: Persona) => number; todos?: number }> = ({ sel
         <meshStandardMaterial
           color="#ffffff"
           emissive="#ffffff"
-          emissiveIntensity={0.55}
+          emissiveIntensity={brilloBoleta}
           side={THREE.DoubleSide}
           userData={{ outlineParameters: { visible: false } }}
         />
@@ -740,4 +740,34 @@ export const EncuestaCorto: React.FC = () => (
   <Corto short={S} escenas={ESCENAS} acento={C.yellow} musica="music-curious.wav" />
 );
 
-export { Pais, selRico, selAzar, CAM_PAIS, Cocina, Escritorio };
+export {
+  Pais,
+  Pueblo,
+  selRico,
+  selAzar,
+  CAM_PAIS,
+  CAM_BARRIO,
+  CAM_LEJOS,
+  CAM_OLLA,
+  CAM_MESA,
+  Cocina,
+  Escritorio,
+  Olla,
+  TelefonoCandelero,
+  Libro,
+  portada,
+  Barra,
+  TituloGancho,
+  RICO,
+  COLS,
+  SEP,
+  MESA_Y,
+  DUR,
+  AZUL,
+  ROJO,
+  ORO,
+  VERDE,
+  clamp01,
+  suave,
+};
+export type { Persona };

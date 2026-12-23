@@ -25,6 +25,12 @@
   ("Rúsvelt", "Gálup"). Descarga del modelo con `HF_HUB_DISABLE_XET=1`. De VoiceStudio (debpalash, AGPL-3) solo se
   toma la idea: no se copia su código, y su motor por defecto OmniVoice **no se usa** (pesos CC-BY-NC, no comercial).
   Nunca clonar voces de otras personas ni de la biblioteca de ElevenLabs.
+- **Skill «Three.js Cinematic»** (`threejs-cinematic-scenes`, Michael Heina, MIT, aprobada por el dueño dic 2026):
+  copia en `.claude/skills/threejs-cinematic-scenes/` (ver `ORIGEN.md`). Adaptada a Remotion en `src/kit/three/Cine.tsx`:
+  `LienzoCine` (HDR + MSAA, desenfoque por profundidad con bokeh ovalado, bloom, halación, distorsión y aberración de
+  lente, curva Hable, etalonaje cálido/frío, viñeta y grano), `mano` (cámara en mano), `colorSol`/`solEn` (sol de hora
+  dorada). En los Shorts hechos con ella **no va contorno de tinta** (el look es de película); lo demás sigue igual:
+  paleta saturada, sombras, zona segura, coherencia. Cambio de foco siempre en dioptrías. Primer uso: Errores #5 v2.
 
 ## Formato de los Shorts
 - Vertical 1080×1920, ~30 s, sin cara. Voz: Alex (Kokoro), solo frases clave.

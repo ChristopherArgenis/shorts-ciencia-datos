@@ -5,6 +5,7 @@ import { Tablero } from "../shorts/errores/Excel";
 import { Cielo3D } from "../shorts/errores/Avion";
 import { SalaServidores } from "../shorts/errores/Knight";
 import { Pais, selRico } from "../shorts/errores/Encuesta";
+import { PlazaCine } from "../shorts/errores/EncuestaCine";
 
 // Miniaturas póster de la serie "Errores con datos que costaron carísimo".
 
@@ -121,10 +122,28 @@ export const MiniErr4v3: React.FC = () => (
 export const MiniErr4 = MiniErr4v3;
 
 /** #5 · La encuesta de 2.4 millones que solo preguntó al barrio con dinero (Literary Digest, 1936). */
-export const MiniErr5: React.FC = () => (
+export const MiniErr5v1: React.FC = () => (
   <Poster
     acento="#f59f00"
     fondo={<Pais cam={{ pos: [1.6, 9.5, 7.2], mira: [0.1, 0.6, -0.4], fov: 46 }} sel={(p) => selRico(p)} />}
+    lineas={[
+      { t: "PREGUNTARON", color: "#14110f", size: 118, franja: "#f59f00", giro: -5 },
+      { t: "MAL", color: "#ff6b6b", size: 260, giro: -3 },
+    ]}
+  />
+);
+
+/** #5 versión de cine (skill «threejs-cinematic-scenes»): la plaza al atardecer, el barrio rico tras el cordón. */
+export const MiniErr5: React.FC = () => (
+  <Poster
+    acento="#f59f00"
+    fondo={
+      <PlazaCine
+        cam={{ pos: [1.6, 9.5, 7.2], mira: [0.1, 0.6, -0.4], fov: 46 }}
+        sel={(p) => selRico(p)}
+        lente={{ dof: { k: 420, max: 12, bordes: 6 }, exposicion: 1.1, bloom: 0.14, umbral: 1.0, grano: 0.03 }}
+      />
+    }
     lineas={[
       { t: "PREGUNTARON", color: "#14110f", size: 118, franja: "#f59f00", giro: -5 },
       { t: "MAL", color: "#ff6b6b", size: 260, giro: -3 },

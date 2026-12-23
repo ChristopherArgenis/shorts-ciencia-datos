@@ -1051,9 +1051,11 @@ rediseñadas con letra Lilita One (OFL, `public/fonts/LilitaOne-400.woff2`).
 > Fuente: SEC, orden contra Knight Capital Americas y comunicado 2013-222 (16 oct 2013).
 **#:** #bolsa #errores #programacion #cienciadedatos #shorts
 
-## Errores 5: Una encuesta de 2.4 millones de personas falló la elección (3D, voz VoxCPM2)
+## Errores 5: Una encuesta de 2.4 millones de personas falló la elección (3D de cine, voz VoxCPM2)
 **Título:** Una encuesta de 2.4 millones de personas falló la elección
-**Miniatura:** `MiniErr5-Encuesta` → "PREGUNTARON MAL"
+**Miniatura:** `MiniErr5-Encuesta` → "PREGUNTARON MAL" (versión de cine)
+**Versión:** v2 "de cine" con la skill «Three.js Cinematic» (`EncuestaCine.tsx`), pedida por el dueño. La v1 se guarda como
+`Err5-Encuesta-v1` / `MiniErr5-Encuesta-v1` (no se sube).
 **Voz:** VoxCPM2 local y gratuito (voz diseñada "C", semilla 7), una toma de 26.4 s, 0 créditos (ver `scripts/voz-elevenlabs.json`).
 **Descripción:**
 > En 1936, la revista Literary Digest encuestó a 2.4 millones de personas y predijo que Roosevelt perdería. Roosevelt ganó 46 de los 48 estados: la encuesta falló por casi 20 puntos.
