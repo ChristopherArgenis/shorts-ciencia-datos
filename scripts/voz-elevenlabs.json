@@ -235,5 +235,25 @@
    19.58,
    22.42
   ]
+ },
+ "err6": {
+  "motor": "VoxCPM2 local (openbmb/VoxCPM2, Apache-2.0), CPU",
+  "voz": "C · diseñada: Young Mexican man, bright and energetic YouTube science narrator, fast lively pace, clear diction",
+  "semilla": 7,
+  "cfg": 2.0,
+  "pasos": 10,
+  "tomas": 1,
+  "creditos": 0,
+  "tempo": 1.0,
+  "cortes_s": [
+   0,
+   3.37,
+   7.49,
+   12.01,
+   18.81,
+   21.89,
+   23.61
+  ],
+  "texto": "Un tercio de segundo bastó para que un Pátriot no viera un misil. Como un reloj que se atrasa poquito cada hora: no lo notas hasta que llegas tarde. Es error de redondeo: la computadora no guarda cero punto uno exacto, lo recorta. En mil novecientos noventa y uno, tras cien horas encendido, el reloj de un Pátriot iba cero punto treinta y cuatro segundos atrasado. Buscó al Escud a casi setecientos metros de donde estaba. Murieron veintiocho soldados. El arreglo llegó un día tarde. Todo por"
  }
 }

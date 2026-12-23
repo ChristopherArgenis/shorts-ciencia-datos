@@ -1,0 +1,111 @@
+{
+ "fps": 24,
+ "frames": 5,
+ "aspect": 0.5625,
+ "solve": null,
+ "clip_range": [
+  0,
+  0.20833333333333334
+ ],
+ "float": 1.0,
+ "camera_keys": [
+  {
+   "at": 0,
+   "loc": [
+    -2.5,
+    -7.5,
+    1.3
+   ],
+   "look": [
+    5,
+    30,
+    10.5
+   ]
+  },
+  {
+   "at": 0.25,
+   "loc": [
+    8.4,
+    45.6,
+    3.5
+   ],
+   "look": [
+    10.6,
+    48.6,
+    4.2
+   ]
+  },
+  {
+   "at": 0.5,
+   "loc": [
+    -8.5,
+    0.5,
+    1.2
+   ],
+   "look": [
+    -13,
+    -6.6,
+    3.2
+   ]
+  },
+  {
+   "at": 0.75,
+   "loc": [
+    14,
+    -22,
+    5
+   ],
+   "look": [
+    -6,
+    4,
+    2.5
+   ]
+  },
+  {
+   "at": 1,
+   "loc": [
+    0,
+    -40,
+    60
+   ],
+   "look": [
+    20,
+    600,
+    250
+   ]
+  }
+ ],
+ "lens": 24,
+ "ease": false,
+ "sun": {
+  "elevation": 5.0,
+  "shadow_direction": -100.0,
+  "strength": 5.0,
+  "color": [
+   1.0,
+   0.62,
+   0.36
+  ]
+ },
+ "sky": {
+  "strength": 0.115,
+  "saturation": 0.6
+ },
+ "sunmap": {
+  "center": [
+   0,
+   200,
+   40
+  ],
+  "size": 600
+ },
+ "modules": [
+  "dhahran",
+  "patriot"
+ ],
+ "moving_collections": [],
+ "steam": {
+  "bounces": 12,
+  "glow": 0
+ }
+}

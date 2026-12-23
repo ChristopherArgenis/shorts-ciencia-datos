@@ -1,4 +1,5 @@
 import React from "react";
+import { Img, staticFile } from "remotion";
 import { Poster } from "./Poster";
 import { Espacio } from "../shorts/errores/Marte";
 import { Tablero } from "../shorts/errores/Excel";
@@ -147,6 +148,23 @@ export const MiniErr5: React.FC = () => (
     lineas={[
       { t: "PREGUNTARON", color: "#14110f", size: 118, franja: "#f59f00", giro: -5 },
       { t: "MAL", color: "#ff6b6b", size: 260, giro: -3 },
+    ]}
+  />
+);
+
+/** #6 · El Patriot cuyo reloj se atrasó 0.34 s (fondo: fotograma de Blender hecho con la skill de Cinematic City). */
+export const MiniErr6: React.FC = () => (
+  <Poster
+    acento="#f59f00"
+    fondo={
+      <Img
+        src={staticFile("cine/err6/plano1.jpg")}
+        style={{ width: 1080, height: 1920, objectFit: "cover", transform: "scale(1.12)", transformOrigin: "560px 1000px" }}
+      />
+    }
+    lineas={[
+      { t: "RELOJ", color: "#14110f", size: 190, franja: "#f59f00", giro: -5 },
+      { t: "ATRASADO", color: "#ff6b6b", size: 150, giro: -3 },
     ]}
   />
 );
