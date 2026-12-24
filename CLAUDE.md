@@ -41,6 +41,10 @@
   esqueletos (`SkinnedMesh`) y morph targets, adaptada a Remotion en `src/kit/three/Animacion.tsx` (`useMezclador` pone el mezclador
   en el instante exacto de cada cuadro; `ADN` con esqueleto; `geoPagina` + `clipPasaPagina`). Se combina con `LienzoCine`.
   Primer uso: Errores #7.
+- **Combinación de las tres (Errores #8):** tomas fijas de Blender para lo realista + piezas animadas con «threejs-animation» +
+  `LienzoCine`. El dueño pidió que **no se vea difuminado**: usar la lente nítida (`NITIDA` en `src/shorts/errores/Cohete.tsx`:
+  `dof.max` ≈ 2.5, grano ≈ 0.02, `distorsion`/`aberracion` casi en 0) y bruma baja en Blender. `LienzoCine` acepta `lejos`
+  (plano lejano de la cámara) para escenas grandes. Los `useMezclador` van en componentes **dentro** del lienzo.
 
 ## Formato de los Shorts
 - Vertical 1080×1920, ~30 s, sin cara. Voz: Alex (Kokoro), solo frases clave.

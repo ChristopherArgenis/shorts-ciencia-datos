@@ -1086,3 +1086,16 @@ fichas, celular y artículos animados con clips por claves; look de cine con `Li
 > Un estudio encontró el error en cerca de 1 de cada 5 artículos científicos con listas de genes en Excel. Así funciona la conversión automática de datos y por qué es peligrosa. Animación 3D.
 > Fuentes: Ziemann, Eren y El-Osta, "Gene name errors are widespread in the scientific literature", Genome Biology (2016); Bruford et al., HGNC, Nature Genetics (2020).
 **#:** #excel #cienciadedatos #genetica #datos #shorts
+
+## Errores 8: Un cohete de $370 millones explotó por un número (Blender + Three.js Animation + Cinematic, voz VoxCPM2)
+**Título:** Un cohete de $370 millones explotó por un número
+**Miniatura:** `MiniErr8-Cohete` → "NO CUPO"
+**Imagen:** combina las tres herramientas: dos tomas realistas en Blender con Cinematic City (la explosión y el Ariane 5 en
+la mesa de lanzamiento de Kourou, `blender/err8`), piezas animadas con la skill «threejs-animation» (cuentakilómetros de
+tambores, bloques que se desbordan de su caja y el despegue) y `LienzoCine` con lente nítida (poco desenfoque y grano).
+**Voz:** VoxCPM2 local y gratuito (voz "C", semilla 7), una toma de 22.6 s, 0 créditos (ver `scripts/voz-elevenlabs.json`).
+**Descripción:**
+> El cohete Ariane 5 explotó a los 39 segundos de su primer vuelo (1996) por un desbordamiento de enteros: un dato de su velocidad no cupo en una caja de 16 bits, cuyo tope es 32,767.
+> Usó el programa del Ariane 4, un cohete más lento, y la pérdida pasó de 370 millones de dólares. Así funciona un desbordamiento, explicado con un cuentakilómetros. Animación 3D.
+> Fuente: Informe de la Junta de Investigación del vuelo 501 del Ariane 5, ESA/CNES (J. L. Lions, 1996).
+**#:** #cienciadedatos #programacion #cohetes #datos #shorts

@@ -32,3 +32,9 @@ el desenfoque de movimiento mezcla un plano con el siguiente. `final.sh` ya expo
 - Cuidar la memoria: 30 millones de triángulos agotaron los 16 GB. Pocas variantes de utilería (`seed % 6`) y cajas simples lejos.
 - La bruma de la skill está pensada para cuadros horizontales: en vertical, poner `"W": 300, "H": 540` en `look.json`.
 - Con el sol de frente la bruma se quema a blanco: bajar `haze.sun` (la skill lo explica en "Common failures").
+
+## Errores #8 (Ariane 5) · `blender/err8`
+Mismo procedimiento con `err8` en lugar de `err6` (módulos `kourou,ariane`). Dos planos: 1 = explosión (`EXPL=1`, estela, bola de
+fuego, humo y restos) y 2 = el cohete en la mesa con mástil umbilical y pararrayos. `./final.sh` ya pone `EXPL=1` en el plano 1.
+- Imagen nítida: bruma muy baja (`haze.dens` 0.00012) y grano casi nulo (0.002); no usar desenfoque.
+- Solo hay 4 variantes de árbol (`variant` 0–3); otra da `IndexError` en `trees._variant`.

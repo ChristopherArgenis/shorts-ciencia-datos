@@ -188,3 +188,22 @@ export const MiniErr7: React.FC = () => (
     ]}
   />
 );
+
+/** #8 · El Ariane 5 que explotó por un número que no cupo (fondo: la toma de Blender de la explosión). */
+export const MiniErr8: React.FC = () => (
+  <Poster
+    acento="#f59f00"
+    fondo={
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(#5aa6db, #7bbce4)" }}>
+        <Img
+          src={staticFile("cine/err8/plano1.jpg")}
+          style={{ width: 1080, height: 1920, transform: "translateY(520px) scale(1.6)", transformOrigin: "525px 545px" }}
+        />
+      </div>
+    }
+    lineas={[
+      { t: "NO", color: "#14110f", size: 230, franja: "#f59f00", giro: -5 },
+      { t: "CUPO", color: "#ff6b6b", size: 210, giro: -3 },
+    ]}
+  />
+);

@@ -55,14 +55,14 @@ export const solEn = (azimut: number, altura: number, dist = 20, centro: V3 = [0
   ];
 };
 
-const RigCine: React.FC<{ cam: CamaraCine }> = ({ cam }) => {
+const RigCine: React.FC<{ cam: CamaraCine; lejos: number }> = ({ cam, lejos }) => {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   useLayoutEffect(() => {
     camera.position.set(...cam.pos);
     camera.up.set(0, 1, 0);
     camera.fov = cam.fov ?? 35;
-    camera.near = 0.1;
-    camera.far = 160;
+    camera.near = lejos > 400 ? 0.5 : 0.1;
+    camera.far = lejos;
     camera.lookAt(...cam.mira);
     camera.rotateZ(cam.roll ?? 0);
     camera.updateProjectionMatrix();
@@ -249,9 +249,12 @@ export type Lente = {
   umbral?: number;
   tinte?: V3;
   grano?: number;
+  /** Distorsión de barril y aberración cromática de la lente (por defecto 0.06 y 0.0034; bajarlas = imagen más nítida). */
+  distorsion?: number;
+  aberracion?: number;
 };
 
-const Cadena: React.FC<{ lente: Lente; foco: number; t: number }> = ({ lente, foco, t }) => {
+const Cadena: React.FC<{ lente: Lente; foco: number; t: number; lejos: number }> = ({ lente, foco, t, lejos }) => {
   const gl = useThree((s) => s.gl);
   const recursos = useMemo(() => {
     const opciones = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false };
@@ -318,6 +321,8 @@ const Cadena: React.FC<{ lente: Lente; foco: number; t: number }> = ({ lente, fo
     const d = lente.dof ?? {};
     r.mDof.uniforms.uDof.value.set(d.k ?? 150, d.foco ?? foco, d.max ?? 12);
     r.mDof.uniforms.uEdge.value = d.bordes ?? 8;
+    r.mDof.uniforms.uFar.value = lejos;
+    r.mDof.uniforms.uNear.value = lejos > 400 ? 0.5 : 0.1;
     pase(r.mDof, r.dof);
     r.mPre.uniforms.uUmbral.value = lente.umbral ?? 1.0;
     pase(r.mPre, r.niveles[0]);
@@ -339,6 +344,8 @@ const Cadena: React.FC<{ lente: Lente; foco: number; t: number }> = ({ lente, fo
     u.uBloom.value = (lente.bloom ?? 0.08) / 5;
     u.uTinte.value.set(...(lente.tinte ?? [1, 1, 1]));
     u.uGrano.value = lente.grano ?? 0.05;
+    u.uDist.value = lente.distorsion ?? 0.06;
+    u.uCA.value = lente.aberracion ?? 0.0034;
     pase(r.mPeli, null);
   }, 1);
   return null;
@@ -355,8 +362,10 @@ export const LienzoCine: React.FC<{
   ambiente?: number;
   bruma?: number;
   lente?: Lente;
+  /** Distancia máxima que ve la cámara (m); por defecto 160. */
+  lejos?: number;
   children: React.ReactNode;
-}> = ({ cam, fondo, sol, cielo, ambiente = 0.3, bruma = 0, lente = {}, children }) => {
+}> = ({ cam, fondo, sol, cielo, ambiente = 0.3, bruma = 0, lente = {}, lejos = 160, children }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const centro = sol.centro ?? [0, 0, 0];
@@ -371,10 +380,10 @@ export const LienzoCine: React.FC<{
       shadows
       dpr={1}
       gl={{ antialias: false }}
-      camera={{ fov: cam.fov ?? 35, near: 0.1, far: 160 }}
+      camera={{ fov: cam.fov ?? 35, near: lejos > 400 ? 0.5 : 0.1, far: lejos }}
       style={{ position: "absolute", inset: 0, background: fondo }}
     >
-      <RigCine cam={cam} />
+      <RigCine cam={cam} lejos={lejos} />
       <Ambiente intensidad={ambiente} />
       <color attach="background" args={[fondo]} />
       {bruma > 0 ? <fogExp2 attach="fog" args={[fondo, bruma]} /> : null}
@@ -398,7 +407,7 @@ export const LienzoCine: React.FC<{
         shadow-normalBias={0.02}
       />
       {children}
-      <Cadena lente={lente} foco={foco} t={f / fps} />
+      <Cadena lente={lente} foco={foco} t={f / fps} lejos={lejos} />
     </ThreeCanvas>
   );
 };
