@@ -1062,3 +1062,15 @@ rediseñadas con letra Lilita One (OFL, `public/fonts/LilitaOne-400.woff2`).
 > El error se llama sesgo de muestreo: las listas salieron de guías telefónicas y registros de autos, gente con dinero en plena crisis. Gallup, con 50,000 personas bien elegidas, acertó. Animación 3D.
 > Fuente: Freedman, Pisani y Purves, "Statistics" (cap. 19); Squire, Public Opinion Quarterly (1988).
 **#:** #estadistica #encuestas #cienciadedatos #historia #shorts
+
+## Errores 6: Un error de 0.34 segundos dejó pasar un misil (3D en Blender con Cinematic City, voz VoxCPM2)
+**Título:** Un error de 0.34 segundos dejó pasar un misil
+**Miniatura:** `MiniErr6-Misil` → "RELOJ ATRASADO"
+**Imagen:** escena hecha con código en Blender 5.3 (Cycles) con la skill «cinematic-blender-shots» del repositorio Cinematic City
+(Prithvi-Web, MIT): un fotograma de cine por plano (`public/cine/err6/`), movido en Remotion. Ciudad y batería ilustrativas.
+**Voz:** VoxCPM2 local y gratuito (voz "C", semilla 7), una toma de 25.9 s, 0 créditos (ver `scripts/voz-elevenlabs.json`).
+**Descripción:**
+> En 1991, una batería de misiles Patriot en Dhahran, Arabia Saudita, no detuvo un Scud por un error de 0.34 segundos en su reloj. Murieron 28 soldados.
+> La causa fue un error de redondeo: la computadora no podía guardar 0.1 exacto en binario y lo recortaba; tras 100 horas encendida, el atraso movió la búsqueda del radar casi 700 metros. Animación 3D.
+> Fuente: GAO, "Patriot Missile Defense: Software Problem Led to System Failure at Dhahran" (GAO/IMTEC-92-26, 1992).
+**#:** #matematicas #programacion #historia #cienciadedatos #shorts

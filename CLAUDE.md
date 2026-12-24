@@ -31,6 +31,11 @@
   lente, curva Hable, etalonaje cálido/frío, viñeta y grano), `mano` (cámara en mano), `colorSol`/`solEn` (sol de hora
   dorada). En los Shorts hechos con ella **no va contorno de tinta** (el look es de película); lo demás sigue igual:
   paleta saturada, sombras, zona segura, coherencia. Cambio de foco siempre en dioptrías. Primer uso: Errores #5 v2.
+- **Blender + skill «cinematic-blender-shots»** (repositorio Cinematic City, `Prithvi-Web/cinematic-city-blender`, MIT; pedido por
+  el dueño dic 2026): Blender 5.3.1 como módulo `bpy` de PyPI (GPL, gratis), Cycles en CPU, con la librería de materiales,
+  bruma con mapa de sol y etalonaje de esa skill. Copia en `.claude/skills/cinematic-blender-shots/` y receta en `blender/README.md`.
+  Aquí tarda ~3 min por fotograma de 1242×2208: **un fotograma por plano** y la cámara se mueve en Remotion. Escenas en `blender/`.
+  Primer uso: Errores #6.
 
 ## Formato de los Shorts
 - Vertical 1080×1920, ~30 s, sin cara. Voz: Alex (Kokoro), solo frases clave.

@@ -1,0 +1,34 @@
+# Escenas de Blender (skill «cinematic-blender-shots» de Cinematic City)
+
+Para los Shorts con imagen hecha en Blender. Todo es gratis y local: Blender 5.3.1 (GPL) como módulo de Python, numpy, scipy,
+OpenImageIO y ffmpeg. No hace falta GPU: Cycles corre en la CPU.
+
+## Preparar (una vez por sesión)
+```bash
+git clone --depth 1 https://github.com/Prithvi-Web/cinematic-city-blender.git <dir>/repo        # MIT
+uv venv -p python3.13 <dir>/bl && VIRTUAL_ENV=<dir>/bl uv pip install bpy==5.3.1 numpy scipy OpenImageIO
+bash <dir>/repo/skill/cinematic-blender-shots/scripts/new_shot.sh <dir>/err6                   # proyecto vacío
+cp -R blender/err6/. <dir>/err6/                                                                 # nuestra escena encima
+```
+`blender_shim.py` hace de ejecutable `blender` (los scripts de la skill lo llaman así). Crear `<dir>/bin/blender`:
+```bash
+#!/bin/bash
+exec <dir>/bl/bin/python <ruta>/blender/blender_shim.py "$@"
+```
+y exportar `BLENDER=<dir>/bin/blender PYTHON=<dir>/bl/bin/python OIDN_LIB=<dir>/bl/lib/python3.13/site-packages/bpy/lib/libOpenImageDenoise.so.2`.
+Luego `cd <dir>/err6 && "$PYTHON" lib/textures.py` (unos 4 min: ladrillo, estuco, asfalto…).
+
+En `render_pass.py` (línea 14) se cambia `use_motion_blur = True` por
+`use_motion_blur = __import__('os').environ.get('NOMB') is None`: cada "cuadro" de `shot.json` es un plano distinto, y sin esto
+el desenfoque de movimiento mezcla un plano con el siguiente. `final.sh` ya exporta `NOMB=1`.
+
+## Renderizar
+- Vista rápida sin bruma: `./preview.sh dhahran,patriot out/p1.png --frame 1 --w 300 --spp 8` (unos 15 s).
+- Cadena completa chica: `NOMB=1 ./look_test.sh lt1 360 16 1` (unos 40 s).
+- Fotogramas finales: `./final.sh 1242 32` → `out/fin1..5.png`, unos 3 min por plano. Pasarlos a
+  `public/cine/err6/planoN.jpg` (JPEG calidad 92).
+
+## Lecciones (Errores #6)
+- Cuidar la memoria: 30 millones de triángulos agotaron los 16 GB. Pocas variantes de utilería (`seed % 6`) y cajas simples lejos.
+- La bruma de la skill está pensada para cuadros horizontales: en vertical, poner `"W": 300, "H": 540` en `look.json`.
+- Con el sol de frente la bruma se quema a blanco: bajar `haze.sun` (la skill lo explica en "Common failures").
