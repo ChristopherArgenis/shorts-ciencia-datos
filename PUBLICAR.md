@@ -1074,3 +1074,15 @@ rediseñadas con letra Lilita One (OFL, `public/fonts/LilitaOne-400.woff2`).
 > La causa fue un error de redondeo: la computadora no podía guardar 0.1 exacto en binario y lo recortaba; tras 100 horas encendida, el atraso movió la búsqueda del radar casi 700 metros. Animación 3D.
 > Fuente: GAO, "Patriot Missile Defense: Software Problem Led to System Failure at Dhahran" (GAO/IMTEC-92-26, 1992).
 **#:** #matematicas #programacion #historia #cienciadedatos #shorts
+
+## Errores 7: Excel obligó a renombrar 27 genes humanos (3D con Three.js Animation + Cinematic, voz VoxCPM2)
+**Título:** Excel obligó a renombrar 27 genes humanos
+**Miniatura:** `MiniErr7-Genes` → "¿GEN O FECHA?"
+**Imagen:** Three.js con la skill «threejs-animation» (CloudAI-X, MIT): hélice de ADN con esqueleto, calendario con morph targets,
+fichas, celular y artículos animados con clips por claves; look de cine con `LienzoCine` («Three.js Cinematic»).
+**Voz:** VoxCPM2 local y gratuito (voz "C", semilla 7), una toma de 27.2 s, 0 créditos (ver `scripts/voz-elevenlabs.json`).
+**Descripción:**
+> Excel convertía nombres de genes en fechas: SEPT2 se volvía "2-sep" y MARCH1, "1-mar". En 2020, los científicos cambiaron el nombre de unos 27 genes humanos para evitarlo.
+> Un estudio encontró el error en cerca de 1 de cada 5 artículos científicos con listas de genes en Excel. Así funciona la conversión automática de datos y por qué es peligrosa. Animación 3D.
+> Fuentes: Ziemann, Eren y El-Osta, "Gene name errors are widespread in the scientific literature", Genome Biology (2016); Bruford et al., HGNC, Nature Genetics (2020).
+**#:** #excel #cienciadedatos #genetica #datos #shorts
