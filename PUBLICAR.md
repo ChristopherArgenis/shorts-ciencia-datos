@@ -1099,3 +1099,16 @@ tambores, bloques que se desbordan de su caja y el despegue) y `LienzoCine` con 
 > Usó el programa del Ariane 4, un cohete más lento, y la pérdida pasó de 370 millones de dólares. Así funciona un desbordamiento, explicado con un cuentakilómetros. Animación 3D.
 > Fuente: Informe de la Junta de Investigación del vuelo 501 del Ariane 5, ESA/CNES (J. L. Lions, 1996).
 **#:** #cienciadedatos #programacion #cohetes #datos #shorts
+
+## Errores 9: Pepsi esperaba 2 ganadores y salieron 800,000 (Blender + Three.js Animation + Cinematic, voz VoxCPM2)
+**Título:** Pepsi esperaba 2 ganadores y salieron 800,000
+**Miniatura:** `MiniErr9-Pepsi` → "349 ¿TÚ GANASTE?"
+**Imagen:** como el #8: dos tomas de Blender con Cinematic City (las tapitas con el 349 en el mostrador y una tienda sari-sari,
+`blender/err9`), piezas animadas con «threejs-animation» (la tómbola, la imprenta que estampa el 349 y el mar de tapitas
+iguales) y una multitud en Three.js, todo con la lente nítida. Sin logotipos: la marca solo se nombra.
+**Voz:** VoxCPM2 local y gratuito (voz "C", semilla 7), una toma de 23.7 s, 0 créditos (ver `scripts/voz-elevenlabs.json`).
+**Descripción:**
+> En 1992, Pepsi Filipinas anunció el 349 como número ganador de un millón de pesos. Debía haber 2 tapitas premiadas, pero el número estaba impreso en unas 800,000.
+> Pagarles a todos habría costado unos 32 mil millones de dólares. Así se ve un dato duplicado, el error de datos que convierte un premio en un desastre. Animación 3D.
+> Fuentes: Bloomberg Businessweek, "Number Fever: The Pepsi Contest That Became a Deadly Fiasco" (2020); Christian Science Monitor (1993); TIME (1993).
+**#:** #cienciadedatos #pepsi #marketing #datos #shorts

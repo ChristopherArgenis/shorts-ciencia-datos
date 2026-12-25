@@ -38,3 +38,8 @@ Mismo procedimiento con `err8` en lugar de `err6` (módulos `kourou,ariane`). Do
 fuego, humo y restos) y 2 = el cohete en la mesa con mástil umbilical y pararrayos. `./final.sh` ya pone `EXPL=1` en el plano 1.
 - Imagen nítida: bruma muy baja (`haze.dens` 0.00012) y grano casi nulo (0.002); no usar desenfoque.
 - Solo hay 4 variantes de árbol (`variant` 0–3); otra da `IndexError` en `trees._variant`.
+
+## Errores #9 (Pepsi Number Fever) · `blender/err9`
+Módulo `fiebre`: tienda sari-sari y montón de tapitas de corona (21 pliegues) con el forro "349" como textura. Las texturas
+salen de `tools/texturas.py` (PIL, del sistema) y ya están en `textures/err9`. Plano 1 = tapitas en el mostrador (cámara
+a 30 cm, `clip` de 1 cm en `shot.json`), plano 2 = la tienda. Las tapitas se apilan con un mapa de alturas para no atravesarse.

@@ -71,7 +71,7 @@ const Plano: React.FC<{ n: number; foco: [number, number]; zoom: [number, number
 };
 
 /** Tapitas héroe al frente de la toma 1 (px de pantalla). */
-const TAPAS: [number, number] = [470, 1240];
+const TAPAS: [number, number] = [470, 1150];
 const Z_GANCHO: [number, number] = [1.06, 1.12];
 
 /* ================= Texto en canvas ================= */
@@ -122,9 +122,9 @@ const Tombola: React.FC<{ s: number; sale: number }> = ({ s, sale }) => {
         pistaPos("", T, [
           [0, 0.05, 0],
           [0, 0.05, 0],
-          [0.05, 0.42, 0.1],
-          [0.02, 0.62, 0.55],
-          [0, 0.58, 0.78],
+          [0.05, 0.45, 0.1],
+          [0.02, 0.32, 0.8],
+          [0, 0.08, 1.35],
         ]),
         pistaGiro("", new THREE.Vector3(1, 0.25, 0).normalize(), T, [0, 0, 220, 330, 360]),
       ]),
@@ -338,8 +338,8 @@ const MarTapitas: React.FC<{ s: number }> = ({ s }) => {
     datos.forEach((d, i) => {
       // aparecen en ola desde el centro: primero una, luego miles
       const dist = Math.hypot(d.x, d.z);
-      const k = suave((s * 0.55 - dist * 1.6 - 0.05) / 0.25) * (dist < 0.02 ? 1 : 1);
-      const sc = Math.max(0.0001, dist < 0.02 ? 1 : k);
+      const k = suave((s * 0.9 + 0.3 - dist * 1.6) / 0.25);
+      const sc = Math.max(0.0001, k);
       e.set(0, d.yaw, 0);
       q.setFromEuler(e);
       m.compose(new THREE.Vector3(d.x, 0.0031 * sc, d.z), q, new THREE.Vector3(sc, sc, sc));
@@ -382,9 +382,9 @@ const TituloGancho: React.FC = () => (
     <Grande size={168} color={C.yellow}>
       800,000
     </Grande>
-    <Sub size={50} color={C.ink}>
+    <Etiqueta fondo={ORO} size={42}>
       tapitas con el número premiado
-    </Sub>
+    </Etiqueta>
   </CentroSeguro>
 );
 
@@ -414,8 +414,8 @@ const Analogia = () => {
   const cam = mano(
     camaraEn(
       [
-        [0, { pos: [0.55, 0.5, 2.6], mira: [0, 0.12, 0], fov: 34 }],
-        [DUR.q2, { pos: [0.25, 0.5, 2.25], mira: [0, 0.3, 0.3], fov: 34 }],
+        [0, { pos: [0.6, 0.6, 3.5], mira: [0, 0.12, 0.2], fov: 34 }],
+        [DUR.q2, { pos: [0.35, 0.5, 3.2], mira: [0, 0.1, 0.5], fov: 34 }],
       ],
       s,
     ),
@@ -461,8 +461,8 @@ const Imprime = () => {
   const cam = mano(
     camaraEn(
       [
-        [0, { pos: [0.45, 1.05, 1.15], mira: [0, 0, -0.2], fov: 38 }],
-        [DUR.q3, { pos: [0.35, 0.95, 0.95], mira: [0, 0, -0.3], fov: 38 }],
+        [0, { pos: [0.55, 1.15, 0.75], mira: [0, 0.12, -0.5], fov: 38 }],
+        [DUR.q3, { pos: [0.42, 1.05, 0.6], mira: [0, 0.1, -0.55], fov: 38 }],
       ],
       s,
     ),
@@ -542,9 +542,9 @@ const Concepto = () => {
         </Etiqueta>
         <div style={{ height: 14 }} />
         <Pop en={0.9}>
-          <Sub size={46} color={C.ink}>
+          <Etiqueta fondo="#ffffff" size={40}>
             un dato que debía ser único se repite
-          </Sub>
+          </Etiqueta>
         </Pop>
       </CentroSeguro>
       <Velo alto={340} abajo />
@@ -557,15 +557,13 @@ const Ejemplo1 = () => {
   const s = useCurrentFrame() / 30;
   return (
     <>
-      <Plano n={2} foco={[560, 860]} zoom={[1.0, 1.08]} dur={DUR.q5} s={s} />
-      <Velo alto={520} />
+      <Plano n={2} foco={[540, 1000]} zoom={[1.0, 1.07]} dur={DUR.q5} s={s} />
+      <Velo alto={700} />
       <CentroSeguro top={320}>
-        <Etiqueta fondo="#ffffff" size={52}>
+        <Etiqueta fondo="#ffffff" size={50}>
           🇵🇭 Filipinas · 25 de mayo de 1992
         </Etiqueta>
-      </CentroSeguro>
-      <Velo alto={360} abajo />
-      <CentroSeguro top={1060}>
+        <div style={{ height: 14 }} />
         <Pop en={1.2}>
           <Etiqueta fondo={ORO} size={44}>
             el 349 salió en ~800,000 tapitas
@@ -578,6 +576,7 @@ const Ejemplo1 = () => {
           </Etiqueta>
         </Pop>
       </CentroSeguro>
+      <Velo alto={360} abajo />
       <Sfx src="whoosh.wav" at={0} volume={0.2} />
       <Sfx src="pop.wav" at={Math.round(1.2 * 30)} volume={0.25} />
     </>
@@ -625,7 +624,7 @@ const Ejemplo2 = () => {
         </Etiqueta>
         <div style={{ height: 8 }} />
         <Grande size={118} color={C.yellow}>
-          US${Math.round(monto).toLocaleString("en-US")}
+          ${Math.round(monto).toLocaleString("en-US")}
         </Grande>
         <Sub size={48} color={C.ink}>
           millones de dólares
