@@ -1,0 +1,72 @@
+{
+ "fps": 24,
+ "frames": 2,
+ "aspect": 0.5625,
+ "solve": null,
+ "clip_range": [
+  0,
+  0.08333333333333333
+ ],
+ "float": 1.0,
+ "camera_keys": [
+  {
+   "at": 0,
+   "loc": [
+    -977,
+    -2507,
+    52
+   ],
+   "look": [
+    140,
+    60,
+    1802
+   ]
+  },
+  {
+   "at": 1,
+   "loc": [
+    -20,
+    -56,
+    1.4
+   ],
+   "look": [
+    0,
+    0,
+    29
+   ]
+  }
+ ],
+ "lens": 24,
+ "ease": false,
+ "sun": {
+  "elevation": 30.0,
+  "shadow_direction": 60.0,
+  "strength": 4.5,
+  "color": [
+   1.0,
+   0.86,
+   0.7
+  ]
+ },
+ "sky": {
+  "strength": 0.3,
+  "saturation": 1.05
+ },
+ "sunmap": {
+  "center": [
+   0,
+   0,
+   40
+  ],
+  "size": 700
+ },
+ "modules": [
+  "kourou",
+  "ariane"
+ ],
+ "moving_collections": [],
+ "steam": {
+  "bounces": 12,
+  "glow": 0
+ }
+}
