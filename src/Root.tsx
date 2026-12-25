@@ -8,6 +8,7 @@ import { AvionCorto, TOTAL_ERR3 } from "./shorts/errores/Avion";
 import { KnightCorto, TOTAL_ERR4 } from "./shorts/errores/Knight";
 import { EncuestaCorto, TOTAL_ERR5 } from "./shorts/errores/Encuesta";
 import { EncuestaCineCorto, TOTAL_ERR5_CINE } from "./shorts/errores/EncuestaCine";
+import { PepsiCorto, TOTAL_ERR9 } from "./shorts/errores/Pepsi";
 import { CoheteCorto, TOTAL_ERR8 } from "./shorts/errores/Cohete";
 import { GenesCorto, TOTAL_ERR7 } from "./shorts/errores/Genes";
 import { MisilCorto, TOTAL_ERR6 } from "./shorts/errores/Misil";
@@ -1164,6 +1165,14 @@ export const RemotionRoot: React.FC = () => {
           id="Err8-Cohete"
           component={CoheteCorto}
           durationInFrames={TOTAL_ERR8}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="Err9-Pepsi"
+          component={PepsiCorto}
+          durationInFrames={TOTAL_ERR9}
           fps={30}
           width={1080}
           height={1920}
