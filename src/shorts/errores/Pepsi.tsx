@@ -542,7 +542,7 @@ const Concepto = () => {
         </Etiqueta>
         <div style={{ height: 14 }} />
         <Pop en={0.9}>
-          <Etiqueta fondo="#ffffff" size={40}>
+          <Etiqueta fondo="#ffffff" size={33}>
             un dato que debía ser único se repite
           </Etiqueta>
         </Pop>
