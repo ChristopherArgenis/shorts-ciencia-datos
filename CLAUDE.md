@@ -36,6 +36,11 @@
   bruma con mapa de sol y etalonaje de esa skill. Copia en `.claude/skills/cinematic-blender-shots/` y receta en `blender/README.md`.
   Aquí tarda ~3 min por fotograma de 1242×2208: **un fotograma por plano** y la cámara se mueve en Remotion. Escenas en `blender/`.
   Primer uso: Errores #6.
+- **Skill «threejs-animation»** (`CloudAI-X/threejs-skills`, MIT, pedida por el dueño dic 2026): copia en
+  `.claude/skills/threejs-animation/` (ver `ORIGEN.md`). Animación con `AnimationClip` + pistas por claves, `AnimationMixer`,
+  esqueletos (`SkinnedMesh`) y morph targets, adaptada a Remotion en `src/kit/three/Animacion.tsx` (`useMezclador` pone el mezclador
+  en el instante exacto de cada cuadro; `ADN` con esqueleto; `geoPagina` + `clipPasaPagina`). Se combina con `LienzoCine`.
+  Primer uso: Errores #7.
 
 ## Formato de los Shorts
 - Vertical 1080×1920, ~30 s, sin cara. Voz: Alex (Kokoro), solo frases clave.

@@ -7,6 +7,7 @@ import { Cielo3D } from "../shorts/errores/Avion";
 import { SalaServidores } from "../shorts/errores/Knight";
 import { Pais, selRico } from "../shorts/errores/Encuesta";
 import { PlazaCine } from "../shorts/errores/EncuestaCine";
+import { LaboratorioGenes, ZONAS_GENES } from "../shorts/errores/Genes";
 
 // Miniaturas póster de la serie "Errores con datos que costaron carísimo".
 
@@ -165,6 +166,25 @@ export const MiniErr6: React.FC = () => (
     lineas={[
       { t: "RELOJ", color: "#14110f", size: 190, franja: "#f59f00", giro: -5 },
       { t: "ATRASADO", color: "#ff6b6b", size: 150, giro: -3 },
+    ]}
+  />
+);
+
+/** #7 · Los genes que Excel convertía en fechas (fondo: la hoja de cálculo de fichas ya volteadas, con look de cine). */
+export const MiniErr7: React.FC = () => (
+  <Poster
+    acento="#e03131"
+    fondo={
+      <LaboratorioGenes
+        cam={{ pos: [ZONAS_GENES.hoja + 0.06, 0.6, 0.5], mira: [ZONAS_GENES.hoja - 0.005, 0, -0.07], fov: 38 }}
+        zona={ZONAS_GENES.hoja}
+        e={{ adnT: 0, s: 0, hoja: 9 }}
+        lente={{ dof: { k: 60, max: 9, bordes: 6 }, exposicion: 1.45, bloom: 0.2, umbral: 1.05, grano: 0.03 }}
+      />
+    }
+    lineas={[
+      { t: "¿GEN", color: "#14110f", size: 200, franja: "#f59f00", giro: -5 },
+      { t: "O FECHA?", color: "#ff6b6b", size: 170, giro: -3 },
     ]}
   />
 );
