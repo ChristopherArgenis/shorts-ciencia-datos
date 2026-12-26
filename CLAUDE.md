@@ -55,6 +55,7 @@
   YouTube de contorno grueso: `src/kit/personajes/DonErnesto.tsx` (gestos, poses, boca para la voz, parpadeo). Diseño original:
   no copiar mascotas de marcas (p. ej., el señor de Monopoly). Hoja: `<Still id="DonErnesto-Hoja">`.
   - **Diseño aprobado por el dueño (dic 2026).** Reglas propias de esta serie (mandan sobre las de los Shorts de 30 s):
+    0. Formato **vertical 1080×1920 (Short)**, con la misma zona segura.
     1. Duración de **1 a 2 minutos**, ni más ni menos.
     2. En los **primeros 5 s** se plantea una pregunta al espectador que le deje con ganas de saber la respuesta.
     3. La respuesta llega **hasta los últimos segundos** del video, nunca antes.
