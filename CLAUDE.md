@@ -61,6 +61,14 @@
     3. La respuesta llega **hasta los últimos segundos** del video, nunca antes.
     4. **Un giro al menos cada 20 s** en medio del video; el final responde la pregunta del inicio.
     Guion en tabla Tiempo | Bloque | Voz | En pantalla, con cada giro marcado.
+  - **Consejos de la IA de YouTube Studio (dic 2026, datos de 28 días):** Shorts = 98 % de las vistas; "se quedaron viendo"
+    promedio 43.3 % (mejores: código de 6 números 53.9 %, Excel COVID 49.7 %; lo abstracto cae a ~21 %). Para Don Ernesto:
+    Short de **70–85 s** (cumple 1–2 min y su sugerencia de 55–90 s); abrir con acción + pregunta concreta en pantalla;
+    escalada cada 15–20 s (pide algo ingenuo → la IA responde absurdo → él corrige con lógica de panadero → respuesta real);
+    música acústica cálida que se corta en seco con un efecto de error cuando la IA falla; **nunca hacerlo ver tonto**: su
+    experiencia resuelve. Título con el reto primero y la serie al final ("¿Puede la IA hornear mejor que un panadero? |
+    Don Ernesto #1"); miniatura con máximo 3 palabras ("¿QUIÉN GANA?") y sin logotipos. Horario (hora de México): Mitos
+    martes y jueves 14:00, Don Ernesto sábado 12:00. Puente entre series con "Video relacionado" de Studio.
 
 ## Formato de los Shorts
 - Vertical 1080×1920, ~30 s, sin cara. Voz: Alex (Kokoro), solo frases clave.
