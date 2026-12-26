@@ -1139,3 +1139,18 @@ de Galactica con su sello y el calendario que pasa del 15 al 17 de noviembre de 
 > Fuente: MIT Technology Review, "Why Meta's latest large language model survived only three days online" (2022).
 **#:** #inteligenciaartificial #chatgpt #ia #cienciadedatos #shorts
 
+
+## Don Ernesto 1: ¿Puede la IA hornear mejor que un panadero? (2D de caricatura, voz VoxCPM2)
+**Título:** ¿Puede la IA hornear mejor que un panadero? | Don Ernesto #1
+**Miniatura:** `MiniErn1-Conchas` → "¿QUIÉN GANA?" (sin logotipos)
+**Horario sugerido:** sábado 12:00 (hora de México). En Studio, poner Mitos de la IA #1 como "Video relacionado".
+**Imagen:** 2D de caricatura con contorno grueso (`src/kit/personajes/`): Don Ernesto en su panadería, una ventana de chat
+genérica con lo que responde la IA (las respuestas equivocadas llevan el chip "Recreación"), el horno donde se quema la concha
+y la charola de conchas doradas al final. Música acústica sintetizada en local que se corta en seco con un efecto de error.
+**Voz:** VoxCPM2 local y gratuito, voz de Don Ernesto diseñada con texto ("Elderly Mexican man in his seventies, warm friendly
+grandfather, slightly raspy voice, cheerful, relaxed pace", semilla 7), una toma por frase, 75.8 s de voz, 0 créditos.
+Duración: 83.9 s (reglas de la serie: 1–2 min; pregunta en los primeros 5 s, giro cada ≤ 20 s, respuesta al final).
+**Descripción:**
+> ¿Puede la IA hacer conchas mejor que un panadero con 50 años de oficio? Don Ernesto le pide una receta al chat y descubre cómo pedirle las cosas: como a un aprendiz nuevo, diciéndole cuál, cuánto y cómo.
+> La receta sale bien hecha… hasta que manda hornear a 230 °C media hora. Su experiencia lo corrige: las conchas van a unos 180 °C, de 15 a 18 minutos. Saber pedirle y saber corregirle. Don Ernesto aprende IA #1. Recreación animada.
+**#:** #inteligenciaartificial #chatgpt #panaderia #ia #shorts

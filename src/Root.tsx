@@ -12,6 +12,7 @@ import { HojaDonErnesto } from "./kit/personajes/HojaDonErnesto";
 import { SiguientePalabraCorto, TOTAL_MIT1 } from "./shorts/mitos/SiguientePalabra";
 import { MiniMit1 } from "./miniaturas/MiniMitos";
 import { ConchasCorto, TOTAL_ERN1 } from "./shorts/ernesto/Conchas";
+import { MiniErn1 } from "./miniaturas/MiniErnesto";
 import { VasaCorto, TOTAL_ERR10 } from "./shorts/errores/Vasa";
 import { PepsiCorto, TOTAL_ERR9 } from "./shorts/errores/Pepsi";
 import { CoheteCorto, TOTAL_ERR8 } from "./shorts/errores/Cohete";
@@ -1811,6 +1812,7 @@ export const RemotionRoot: React.FC = () => {
           height={1920}
         />
         <Still id="MiniMit1-SiguientePalabra" component={MiniMit1} width={1080} height={1920} />
+        <Still id="MiniErn1-Conchas" component={MiniErn1} width={1080} height={1920} />
         <Still id="DonErnesto-Hoja" component={HojaDonErnesto} width={1920} height={1080} />
         <Still
           id="MiniErr4-Knight-v1"

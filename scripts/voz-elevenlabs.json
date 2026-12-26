@@ -351,5 +351,25 @@
    22.22
   ],
   "texto": "La inteligencia artificial no sabe nada: solo adivina la siguiente palabra. Como el teclado de tu celular: escribes buenos, y te ofrece días. Se llama modelo de lenguaje: leyó más de lo que leerías en mil vidas, y aprendió qué palabra suele venir después. En dos mil veintidós, Meta lanzó Galáctica, una inteligencia artificial para escribir ciencia. Sonaba experta, pero inventaba datos, y la quitaron a los tres días. Así que recuerda:"
+ },
+ "ern1": {
+  "motor": "VoxCPM2 local",
+  "voz": "Elderly Mexican man in his seventies, warm friendly grandfather, slightly raspy voice, cheerful, relaxed pace",
+  "semilla": 7,
+  "cfg": 2.0,
+  "pasos": 10,
+  "nota": "una toma por frase (q1–q10), silencios recortados; boca por RMS en src/datos/ern1.json",
+  "frases": [
+   "¡Cincuenta años horneando conchas! ¿Y dicen que esta cosita las hace mejor que yo? ¡A ver, a ver!",
+   "Mi nieta me dejó su celular. Le escribo, con un dedito... conchas. Listo.",
+   "¿Moluscos marinos? ¡Yo hablo de pan, criatura! ¡Ni que esto fuera marisquería!",
+   "Ah, ya entendí. Es como un aprendiz nuevo: si le digo pan, me trae cualquier cosa. Hay que decirle cuál, cuánto y cómo.",
+   "A ver: soy panadero. Quiero receta de conchas de vainilla, para veinte piezas, en gramos.",
+   "Ay, caray... harina, mantequilla, azúcar, levadura... ¡está bien hecha! ¿Me habrá ganado la maquinita?",
+   "Un momento, un momento. ¿Horno a doscientos treinta grados, media hora? ¡Eso es carbón, no concha!",
+   "A ver, muchacha, apunta: las conchas van a ciento ochenta grados, y se sacan cuando doran.",
+   "¡Y hasta me dio la razón! ¿Ves? Hay que saber pedirle... y saber corregirle.",
+   "¿Que si me ganó? No, mijo. La máquina sabe recetas... pero el pan, el pan lo sé yo. Y juntos, salieron las mejores conchas de la colonia."
+  ]
  }
 }

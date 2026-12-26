@@ -26,7 +26,7 @@ const ROJO = "#e03131";
 const VERDE = "#2b8a3e";
 const N = 10;
 /** silencio (s) después de cada frase: deja tiempo para que la IA "conteste" y para ver los giros */
-const PAUSA = [0.4, 1.9, 0.5, 0.4, 2.8, 0.5, 1.5, 1.7, 0.6, 1.4];
+const PAUSA = [0.2, 1.4, 0.3, 0.3, 2.2, 0.3, 1.0, 1.3, 0.3, 0.8];
 const INICIO: number[] = [];
 {
   let t = 0;
@@ -50,6 +50,8 @@ const frase = (t: number) => {
   return { i, s: t - INICIO[i] };
 };
 const finDe = (i: number) => INICIO[i] + DUR[`q${i + 1}`];
+/** segundo en que dice "¿Horno a 230 grados…?": ahí aparece el horno y se corta la música */
+const QUEMA = INICIO[6] + ((D.palabras.q7 ?? []).find((p) => p.w.toLowerCase().includes("horno"))?.t0 ?? 2.6);
 
 /* ================= Piezas ================= */
 
@@ -131,14 +133,32 @@ const Subtitulo: React.FC<{ t: number }> = ({ t }) => {
   if (s > DUR[`q${i + 1}`] + 0.25) return null;
   let k = ps.findIndex((p) => p.t1 > s);
   if (k < 0) k = ps.length - 1;
-  const a = Math.floor(k / 5) * 5;
-  const bloque = ps.slice(a, a + 5);
+  // bloques de hasta ~26 letras (una sola línea), que cortan después de puntuación cuando se puede
+  const bloques: number[][] = [];
+  let actual: number[] = [];
+  let largo = 0;
+  ps.forEach((p, j) => {
+    if (actual.length && largo + p.w.length > 26) {
+      bloques.push(actual);
+      actual = [];
+      largo = 0;
+    }
+    actual.push(j);
+    largo += p.w.length + 1;
+    if (/[.!?…]$/.test(p.w) && largo > 12) {
+      bloques.push(actual);
+      actual = [];
+      largo = 0;
+    }
+  });
+  if (actual.length) bloques.push(actual);
+  const bloque = bloques.find((b) => b.includes(k)) ?? [];
   return (
-    <div style={{ position: "absolute", left: 60, width: 820, top: 1150, display: "flex", justifyContent: "center" }}>
-      <div style={{ background: "rgba(20,14,10,0.82)", borderRadius: 18, padding: "8px 20px", fontFamily: "Poppins", fontWeight: 800, fontSize: 40, color: "#ffffff", textAlign: "center" }}>
-        {bloque.map((p, j) => (
-          <span key={j} style={{ color: a + j === k ? C.yellow : "#ffffff" }}>
-            {p.w}{" "}
+    <div style={{ position: "absolute", left: 60, width: 820, top: 872, display: "flex", justifyContent: "center" }}>
+      <div style={{ background: "rgba(20,14,10,0.85)", border: "4px solid #1d1510", borderRadius: 18, padding: "6px 20px", fontFamily: "Poppins", fontWeight: 800, fontSize: 44, color: "#ffffff", textAlign: "center", whiteSpace: "nowrap" }}>
+        {bloque.map((j) => (
+          <span key={j} style={{ color: j === k ? C.yellow : "#ffffff" }}>
+            {ps[j].w}{" "}
           </span>
         ))}
       </div>
@@ -195,7 +215,7 @@ const Arriba: React.FC<{ t: number }> = ({ t }) => {
     const respuesta = t > fin2 + 0.9;
     return (
       <Chat recreacion={respuesta}>
-        <Burbuja yo>{teclea("conchas", t, INICIO[1] + 0.6, fin2 - 0.1) || "…"}</Burbuja>
+        <Burbuja yo>{teclea("conchas", t, INICIO[1] + ((D.palabras.q2 ?? []).find((p) => p.w.toLowerCase().startsWith("escribo"))?.t1 ?? 2.5), fin2 - 0.4) || "…"}</Burbuja>
         {t > fin2 && !respuesta ? <Escribiendo t={t} /> : null}
         {respuesta ? (
           <Burbuja>
@@ -240,14 +260,14 @@ const Arriba: React.FC<{ t: number }> = ({ t }) => {
     const fin5 = finDe(4);
     const lineas = Math.floor(clamp01((t - fin5 - 0.6) / 2.0) * RECETA.length + 0.0001);
     const marca = i === 6;
-    const quema = i === 6 && t > finDe(6) - 0.2;
+    const quema = i === 6 && t > QUEMA;
     if (quema) {
-      const k = clamp01((t - finDe(6) + 0.2) / 1.2);
+      const k = clamp01((t - QUEMA - 0.8) / 2.5);
       return (
-        <div style={{ position: "absolute", left: 60, width: 820, top: 290, height: 560 }}>
-          <svg width={820} height={560} viewBox="0 0 820 560">
-            <Horno x={410} y={540} w={460} brasa={1} humo={k} t={t}>
-              <ConchaPan x={0} y={-80} w={170} tostado={k} />
+        <div style={{ position: "absolute", left: 60, width: 820, top: 290, height: 580 }}>
+          <svg width={820} height={580} viewBox="0 0 820 580" style={{ overflow: "visible" }}>
+            <Horno x={410} y={556} w={580} brasa={1} humo={k} t={t}>
+              <ConchaPan x={0} y={-90} w={220} tostado={k} />
             </Horno>
           </svg>
           <div style={{ position: "absolute", top: 10, width: 820, display: "flex", justifyContent: "center" }}>
@@ -289,7 +309,7 @@ const Arriba: React.FC<{ t: number }> = ({ t }) => {
   // 8–9 · Don Ernesto la corrige y la IA le da la razón
   if (i === 7 || i === 8) {
     const fin8 = finDe(7);
-    const correccion = "Las conchas van a 180 °C.";
+    const correccion = "Las conchas van a 180 °C y se sacan cuando doran.";
     return (
       <Chat>
         <Burbuja yo>{teclea(correccion, t, INICIO[7] + 0.3, fin8 - 0.1)}</Burbuja>
@@ -327,7 +347,7 @@ const Arriba: React.FC<{ t: number }> = ({ t }) => {
 const musicaVol = (f: number) => {
   const t = f / 30;
   // se corta en seco cuando la IA se equivoca (moluscos y el horno) y vuelve poco a poco
-  const cortes = [finDe(1) + 0.9, finDe(6) - 0.2];
+  const cortes = [finDe(1) + 0.9, QUEMA];
   let v = 0.11;
   for (const c of cortes) if (t > c - 0.02 && t < c + 2.2) v *= clamp01((t - c - 1.2) / 1.0);
   return v;
@@ -362,7 +382,7 @@ export const ConchasCorto: React.FC = () => {
       <Sequence from={Math.round((finDe(1) + 0.9) * 30)} durationInFrames={20}>
         <Audio src={staticFile("error.wav")} volume={0.5} />
       </Sequence>
-      <Sequence from={Math.round((finDe(6) - 0.2) * 30)} durationInFrames={20}>
+      <Sequence from={Math.round(QUEMA * 30)} durationInFrames={20}>
         <Audio src={staticFile("error.wav")} volume={0.5} />
       </Sequence>
       <Sequence from={Math.round((finDe(4) + 0.6) * 30)} durationInFrames={20}>
