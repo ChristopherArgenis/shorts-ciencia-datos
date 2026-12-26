@@ -11,6 +11,7 @@ import { EncuestaCineCorto, TOTAL_ERR5_CINE } from "./shorts/errores/EncuestaCin
 import { HojaDonErnesto } from "./kit/personajes/HojaDonErnesto";
 import { SiguientePalabraCorto, TOTAL_MIT1 } from "./shorts/mitos/SiguientePalabra";
 import { MiniMit1 } from "./miniaturas/MiniMitos";
+import { ConchasCorto, TOTAL_ERN1 } from "./shorts/ernesto/Conchas";
 import { VasaCorto, TOTAL_ERR10 } from "./shorts/errores/Vasa";
 import { PepsiCorto, TOTAL_ERR9 } from "./shorts/errores/Pepsi";
 import { CoheteCorto, TOTAL_ERR8 } from "./shorts/errores/Cohete";
@@ -1193,6 +1194,14 @@ export const RemotionRoot: React.FC = () => {
           id="Mitos1-SiguientePalabra"
           component={SiguientePalabraCorto}
           durationInFrames={TOTAL_MIT1}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="Ernesto1-Conchas"
+          component={ConchasCorto}
+          durationInFrames={TOTAL_ERN1}
           fps={30}
           width={1080}
           height={1920}
