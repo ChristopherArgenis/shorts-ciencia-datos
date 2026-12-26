@@ -224,3 +224,19 @@ export const MiniErr9: React.FC = () => (
     ]}
   />
 );
+
+export const MiniErr10: React.FC = () => (
+  <Poster
+    acento="#c92a2a"
+    fondo={
+      <Img
+        src={staticFile("cine/err10/plano1.jpg")}
+        style={{ width: 1080, height: 1920, transform: "scale(1.45)", transformOrigin: "540px 1080px" }}
+      />
+    }
+    lineas={[
+      { t: "12 ≠ 11", color: "#14110f", size: 220, franja: "#f59f00", giro: -5 },
+      { t: "¡SE HUNDE!", color: "#ff6b6b", size: 140, giro: -3 },
+    ]}
+  />
+);
