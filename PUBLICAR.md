@@ -1126,3 +1126,16 @@ reglas que crecen a 10 pies y el corte del casco que se voltea hacia el lado pes
 > Fuentes: Museo Vasa, "Fragment of a carpenter's rule" (vasamuseet.se); The World / PRI (2013); Archaeology (2012).
 **#:** #cienciadedatos #historia #datos #barcos #shorts
 
+## Mitos de la IA 1: La IA no sabe nada, solo adivina la siguiente palabra (Three.js Animation + Cinematic, voz VoxCPM2)
+**Título:** La IA no sabe nada: solo adivina la siguiente palabra
+**Miniatura:** `MiniMit1-SiguientePalabra` → "¿PIENSA? NO: APUESTA" (sin número de serie; "Mito #1" solo va dentro del video)
+**Imagen:** Three.js con `LienzoCine` y lente nítida + «threejs-animation»: fichas de palabras con barras de probabilidad
+(ejemplo simplificado), un celular con sugerencias del teclado, mil pilas de libros que aparecen en ola, el artículo inventado
+de Galactica con su sello y el calendario que pasa del 15 al 17 de noviembre de 2022.
+**Voz:** VoxCPM2 local y gratuito (voz "C", semilla 7), una toma de 23.4 s, 0 créditos (ver `scripts/voz-elevenlabs.json`).
+**Descripción:**
+> ChatGPT, Gemini y Claude no buscan la respuesta en una lista de datos verdaderos: un modelo de lenguaje adivina cuál es la palabra más probable que sigue, como el teclado de tu celular.
+> Por eso puede sonar experto y aun así inventar. En 2022, Meta lanzó Galactica, una IA para escribir ciencia, y la retiró a los tres días porque inventaba datos. Mitos de la IA #1. Animación 3D.
+> Fuente: MIT Technology Review, "Why Meta's latest large language model survived only three days online" (2022).
+**#:** #inteligenciaartificial #chatgpt #ia #cienciadedatos #shorts
+

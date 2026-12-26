@@ -332,5 +332,24 @@
    24.2
   ],
   "texto": "Un barco de guerra se hundió en su primer viaje porque lo midieron con dos reglas distintas. Como armar un librero con dos cintas métricas: los lados no quedan iguales. Se llama unidades inconsistentes: el mismo número, pero de distinto tamaño, y los datos ya no cuadran. En el Vása, en mil seiscientos veintiocho, había reglas suecas de doce pulgadas y holandesas de once. Un costado quedó más pesado, y se volcó a mil trescientos metros del muelle. Y por eso"
+ },
+ "mit1": {
+  "motor": "VoxCPM2 local (openbmb/VoxCPM2, Apache-2.0), CPU",
+  "voz": "C · diseñada: Young Mexican man, bright and energetic YouTube science narrator, fast lively pace, clear diction",
+  "semilla": 7,
+  "cfg": 2.0,
+  "pasos": 10,
+  "tomas": 1,
+  "creditos": 0,
+  "tempo": 1.0,
+  "cortes_s": [
+   0,
+   3.79,
+   7.58,
+   13.46,
+   18.64,
+   22.22
+  ],
+  "texto": "La inteligencia artificial no sabe nada: solo adivina la siguiente palabra. Como el teclado de tu celular: escribes buenos, y te ofrece días. Se llama modelo de lenguaje: leyó más de lo que leerías en mil vidas, y aprendió qué palabra suele venir después. En dos mil veintidós, Meta lanzó Galáctica, una inteligencia artificial para escribir ciencia. Sonaba experta, pero inventaba datos, y la quitaron a los tres días. Así que recuerda:"
  }
 }

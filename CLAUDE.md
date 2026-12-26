@@ -46,6 +46,15 @@
   `dof.max` ≈ 2.5, grano ≈ 0.02, `distorsion`/`aberracion` casi en 0) y bruma baja en Blender. `LienzoCine` acepta `lejos`
   (plano lejano de la cámara) para escenas grandes. Los `useMezclador` van en componentes **dentro** del lienzo.
 
+## Series nuevas (dic 2026, pedidas por el dueño)
+- **Mitos de la IA:** cosas que la gente cree que la IA hace y no hace. Número en el video (chip chico "Mito #N", nunca etiqueta
+  grande en el cuadro 0) y **no** en la miniatura. Misma plantilla de guion y voz "C". Código en `src/shorts/mitos/`,
+  miniaturas en `src/miniaturas/MiniMitos.tsx`.
+- **Don Ernesto aprende IA:** panadero jubilado, amable, curioso y chistoso, que aprende a usar Gemini, ChatGPT y Claude (solo se
+  nombran, sin logotipos). Personaje 2D de caricatura **con cara** (excepción al "sin cara", pedida por el dueño), estilo
+  YouTube de contorno grueso: `src/kit/personajes/DonErnesto.tsx` (gestos, poses, boca para la voz, parpadeo). Diseño original:
+  no copiar mascotas de marcas (p. ej., el señor de Monopoly). Hoja: `<Still id="DonErnesto-Hoja">`.
+
 ## Formato de los Shorts
 - Vertical 1080×1920, ~30 s, sin cara. Voz: Alex (Kokoro), solo frases clave.
 - Datos reales con fuente en pantalla; ejemplos ilustrativos marcados como "Ejemplo simplificado".
