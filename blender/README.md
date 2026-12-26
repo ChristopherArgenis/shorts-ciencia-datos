@@ -43,3 +43,11 @@ fuego, humo y restos) y 2 = el cohete en la mesa con mástil umbilical y pararra
 Módulo `fiebre`: tienda sari-sari y montón de tapitas de corona (21 pliegues) con el forro "349" como textura. Las texturas
 salen de `tools/texturas.py` (PIL, del sistema) y ya están en `textures/err9`. Plano 1 = tapitas en el mostrador (cámara
 a 30 cm, `clip` de 1 cm en `shot.json`), plano 2 = la tienda. Las tapitas se apilan con un mapa de alturas para no atravesarse.
+
+## Errores #10 (el Vasa, 1628) · `blender/err10`
+Módulo `vasa`: galeón ilustrativo de 47 m (casco por secciones con `ancho(x, z)`, dos filas de portas con tapas rojas, popa
+roja y dorada con galerías, león dorado en la proa, tres mástiles con cofas, vergas, obenques y banderas suecas), agua `sea`,
+espuma, Estocolmo con casas de frontón, el castillo de las tres coronas y nubes planas. Con `HEEL=1` el barco navega con
+4 velas y se escora 31° a babor (plano 1); sin ella está amarrado al muelle (plano 2). `final.sh` ya pasa `HEEL=1` al plano 1.
+Babor es +y en el modelo; la ciudad y las nubes se giran 180° para quedar detrás de la cámara del plano 1.
+

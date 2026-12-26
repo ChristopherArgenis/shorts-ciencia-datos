@@ -1112,3 +1112,17 @@ iguales) y una multitud en Three.js, todo con la lente nítida. Sin logotipos: l
 > Pagarles a todos habría costado unos 32 mil millones de dólares. Así se ve un dato duplicado, el error de datos que convierte un premio en un desastre. Animación 3D.
 > Fuentes: Bloomberg Businessweek, "Number Fever: The Pepsi Contest That Became a Deadly Fiasco" (2020); Christian Science Monitor (1993); TIME (1993).
 **#:** #cienciadedatos #pepsi #marketing #datos #shorts
+
+## Errores 10: Un barco de guerra se hundió por usar dos reglas (Blender + Three.js Animation + Cinematic, voz VoxCPM2)
+**Título:** Un barco de guerra se hundió por usar dos reglas
+**Miniatura:** `MiniErr10-Vasa` → "12 ≠ 11 ¡SE HUNDE!"
+**Imagen:** como el #8 y el #9: dos tomas de Blender con Cinematic City (el Vasa escorándose en el puerto de Estocolmo y
+amarrado al muelle, `blender/err10`), piezas animadas con «threejs-animation» (el librero chueco medido con dos cintas, las dos
+reglas que crecen a 10 pies y el corte del casco que se voltea hacia el lado pesado), todo con la lente nítida.
+**Voz:** VoxCPM2 local y gratuito (voz "C", semilla 7), una toma de 25.3 s, 0 créditos (ver `scripts/voz-elevenlabs.json`).
+**Descripción:**
+> El buque de guerra Vasa se hundió en su primer viaje (Estocolmo, 1628) a unos 1,300 metros del muelle. En el pecio aparecieron reglas suecas, con pies de 12 pulgadas, y holandesas, con pies de 11.
+> Un costado quedó más pesado que el otro: unidades inconsistentes, el mismo número con distinto tamaño. Así se ve el error de datos que hunde proyectos, explicado con un librero chueco. Animación 3D.
+> Fuentes: Museo Vasa, "Fragment of a carpenter's rule" (vasamuseet.se); The World / PRI (2013); Archaeology (2012).
+**#:** #cienciadedatos #historia #datos #barcos #shorts
+

@@ -1,6 +1,6 @@
 import { Composition, Folder, Still } from "remotion";
 import { MiniFund1, MiniFund2, MiniFund3 } from "./miniaturas/MiniFundadores";
-import { MiniErr1, MiniErr2, MiniErr3, MiniErr4, MiniErr4v1, MiniErr4v2, MiniErr4v3, MiniErr5, MiniErr5v1, MiniErr6, MiniErr7, MiniErr8, MiniErr9 } from "./miniaturas/MiniErrores";
+import { MiniErr1, MiniErr2, MiniErr3, MiniErr4, MiniErr4v1, MiniErr4v2, MiniErr4v3, MiniErr5, MiniErr5v1, MiniErr6, MiniErr7, MiniErr8, MiniErr9, MiniErr10 } from "./miniaturas/MiniErrores";
 import { MiniCiber3, MiniCiber4, MiniCiber5, MiniCiber6, MiniCiber7, MiniCiber8, MiniCiber9, MiniCiber10 } from "./miniaturas/MiniCiber3a10";
 import { MarteCorto, TOTAL_ERR1 } from "./shorts/errores/Marte";
 import { ExcelCorto, TOTAL_ERR2 } from "./shorts/errores/Excel";
@@ -8,6 +8,7 @@ import { AvionCorto, TOTAL_ERR3 } from "./shorts/errores/Avion";
 import { KnightCorto, TOTAL_ERR4 } from "./shorts/errores/Knight";
 import { EncuestaCorto, TOTAL_ERR5 } from "./shorts/errores/Encuesta";
 import { EncuestaCineCorto, TOTAL_ERR5_CINE } from "./shorts/errores/EncuestaCine";
+import { VasaCorto, TOTAL_ERR10 } from "./shorts/errores/Vasa";
 import { PepsiCorto, TOTAL_ERR9 } from "./shorts/errores/Pepsi";
 import { CoheteCorto, TOTAL_ERR8 } from "./shorts/errores/Cohete";
 import { GenesCorto, TOTAL_ERR7 } from "./shorts/errores/Genes";
@@ -1178,6 +1179,14 @@ export const RemotionRoot: React.FC = () => {
           height={1920}
         />
         <Composition
+          id="Err10-Vasa"
+          component={VasaCorto}
+          durationInFrames={TOTAL_ERR10}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
           id="Fund1-Google"
           component={GoogleCorto}
           durationInFrames={TOTAL_FUND1}
@@ -1772,6 +1781,12 @@ export const RemotionRoot: React.FC = () => {
         <Still
           id="MiniErr9-Pepsi"
           component={MiniErr9}
+          width={1080}
+          height={1920}
+        />
+        <Still
+          id="MiniErr10-Vasa"
+          component={MiniErr10}
           width={1080}
           height={1920}
         />
