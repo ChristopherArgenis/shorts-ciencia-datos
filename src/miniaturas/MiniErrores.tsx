@@ -207,3 +207,20 @@ export const MiniErr8: React.FC = () => (
     ]}
   />
 );
+
+/** #9 · Pepsi y el 349 impreso en 800,000 tapitas (fondo: la toma de Blender de las tapitas en el mostrador). */
+export const MiniErr9: React.FC = () => (
+  <Poster
+    acento="#1c3faa"
+    fondo={
+      <Img
+        src={staticFile("cine/err9/plano1.jpg")}
+        style={{ width: 1080, height: 1920, transform: "translateY(-150px) scale(1.4)", transformOrigin: "470px 1500px" }}
+      />
+    }
+    lineas={[
+      { t: "349", color: "#14110f", size: 260, franja: "#f59f00", giro: -5 },
+      { t: "¿TÚ GANASTE?", color: "#ff6b6b", size: 130, giro: -3 },
+    ]}
+  />
+);
