@@ -348,7 +348,8 @@ const Letras: React.FC<{ s: number; erres: number[] | null; junta: number | null
         const y = (y0 + alza) * (1 - j) + 0.15 * j;
         const e = 1 - j;
         if (e < 0.02) return null;
-        return <Ficha key={k} t={l} color={color} ancho={0.54} alto={0.62} pos={[x, y, 0]} escala={e} />;
+        // la clave incluye el color: así la ficha se vuelve a montar y su textura cambia a amarillo
+        return <Ficha key={`${k}-${color}`} t={l} color={color} ancho={0.54} alto={0.62} pos={[x, y, 0]} escala={e} />;
       })}
       {grande > 0.01 ? (
         <group position={[0, 0.15, 0.05]} rotation={[voltea * Math.PI, 0, 0]} scale={grande}>
