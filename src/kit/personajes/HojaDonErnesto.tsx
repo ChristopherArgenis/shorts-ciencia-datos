@@ -67,3 +67,29 @@ export const HojaDonErnesto: React.FC = () => (
     ))}
   </AbsoluteFill>
 );
+
+/** Hoja de gestos y poses (revisión de expresiones). */
+export const HojaGestos: React.FC = () => {
+  const gestos: [Gesto, Pose][] = [
+    ["enojado", "cabeza"],
+    ["duda", "pensando"],
+    ["orgulloso", "jarras"],
+    ["asustado", "cabeza"],
+    ["preocupado", "celular"],
+    ["curioso", "senala"],
+    ["risa", "charola"],
+    ["sorprendido", "abiertos"],
+  ];
+  return (
+    <AbsoluteFill style={{ background: "#e8590c" }}>
+      {gestos.map(([g, p], k) => (
+        <div key={k} style={{ position: "absolute", left: (k % 4) * 480 + 20, top: Math.floor(k / 4) * 540 + 20 }}>
+          <DonErnesto gesto={g} pose={p} boca={0.5} t={0.3} ancho={340} />
+          <div style={{ position: "absolute", top: 0, left: 0, fontFamily: "Poppins", fontWeight: 800, fontSize: 30, color: "#fff" }}>
+            {g} · {p}
+          </div>
+        </div>
+      ))}
+    </AbsoluteFill>
+  );
+};

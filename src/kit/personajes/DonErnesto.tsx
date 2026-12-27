@@ -5,8 +5,8 @@ import React from "react";
 // filipina blanca, pañoleta roja y mandil azul con harina. Todo es paramétrico para animarlo cuadro a cuadro en Remotion:
 // gesto, apertura de la boca (sincronía con la voz), parpadeo, mirada y pose de los brazos.
 
-export type Gesto = "feliz" | "curioso" | "sorprendido" | "risa" | "preocupado";
-export type Pose = "abiertos" | "celular" | "rodillo" | "saluda" | "pensando";
+export type Gesto = "feliz" | "curioso" | "sorprendido" | "risa" | "preocupado" | "enojado" | "duda" | "orgulloso" | "asustado";
+export type Pose = "abiertos" | "celular" | "rodillo" | "saluda" | "pensando" | "jarras" | "cabeza" | "senala" | "charola";
 
 const TINTA = "#1d1510";
 const PIEL = "#f4c39a";
@@ -47,15 +47,34 @@ const Mano: React.FC<{ x: number; y: number; giro?: number; espejo?: boolean; pu
   </g>
 );
 
-const Ojo: React.FC<{ cx: number; cy: number; gesto: Gesto; parpado: number; mx: number; my: number }> = ({ cx, cy, gesto, parpado, mx, my }) => {
+const Ojo: React.FC<{ cx: number; cy: number; gesto: Gesto; parpado: number; mx: number; my: number; izq: boolean }> = ({ cx, cy, gesto, parpado, mx, my, izq }) => {
   if (gesto === "feliz" || gesto === "risa") {
     // ojos cerrados de alegría: arco hacia arriba
     return <path d={`M${cx - 22} ${cy + 8} Q${cx} ${cy - 22} ${cx + 22} ${cy + 8}`} fill="none" {...trazo} strokeWidth={8} />;
   }
-  const rx = gesto === "sorprendido" ? 27 : 24;
-  const ry = gesto === "sorprendido" ? 33 : 28;
-  const pr = gesto === "sorprendido" ? 8 : 11;
-  const cierra = Math.max(0, Math.min(1, parpado));
+  const grande = gesto === "sorprendido" || gesto === "asustado";
+  const rx = grande ? 28 : 24;
+  const ry = grande ? 34 : 28;
+  const pr = gesto === "asustado" ? 6 : gesto === "sorprendido" ? 8 : 11;
+  // párpado de enojo, de duda (un ojo entrecerrado) y de orgullo (ojos a media asta)
+  const media = gesto === "orgulloso" ? 0.45 : gesto === "duda" && !izq ? 0.5 : gesto === "enojado" ? 0.3 : 0;
+  const cierra = Math.max(media, Math.min(1, parpado));
+  if (gesto === "enojado" && cierra < 0.7) {
+    // ojo con el párpado cortado en diagonal (ceño)
+    const inclina = izq ? 1 : -1;
+    return (
+      <g>
+        <clipPath id={`ceno-${cx}`}>
+          <path d={`M${cx - 40} ${cy - 4 - inclina * 14} L${cx + 40} ${cy - 4 + inclina * 14} L${cx + 40} ${cy + 50} L${cx - 40} ${cy + 50} Z`} />
+        </clipPath>
+        <g clipPath={`url(#ceno-${cx})`}>
+          <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="#ffffff" {...trazo} strokeWidth={5} />
+          <circle cx={cx + mx * 9} cy={cy + 6 + my * 8} r={pr} fill={TINTA} />
+        </g>
+        <path d={`M${cx - 28} ${cy - 4 - inclina * 10} L${cx + 28} ${cy - 4 + inclina * 10}`} {...trazo} strokeWidth={7} />
+      </g>
+    );
+  }
   return (
     <g>
       <ellipse cx={cx} cy={cy} rx={rx} ry={ry * (1 - 0.95 * cierra)} fill="#ffffff" {...trazo} strokeWidth={5} />
@@ -85,6 +104,38 @@ const Boca: React.FC<{ gesto: Gesto; abre: number }> = ({ gesto, abre }) => {
       <g>
         <ellipse cx={300} cy={474 + r * 0.4} rx={r * 0.85} ry={r} fill="#7a1f1a" {...trazo} strokeWidth={6} />
         <ellipse cx={300} cy={474 + r * 0.9} rx={r * 0.5} ry={r * 0.35} fill="#e0605a" />
+      </g>
+    );
+  }
+  if (gesto === "asustado") {
+    const r = 20 + 12 * a;
+    return (
+      <g>
+        <path d={`M${300 - r * 1.3} ${478} Q300 ${470 - r * 0.3} ${300 + r * 1.3} 478 Q${300 + r} ${478 + r * 1.6} 300 ${478 + r * 1.7} Q${300 - r} ${478 + r * 1.6} ${300 - r * 1.3} 478 Z`} fill="#7a1f1a" {...trazo} strokeWidth={6} />
+        <path d={`M${300 - r} 482 L${300 + r} 482`} stroke="#ffffff" strokeWidth={8} strokeLinecap="round" />
+      </g>
+    );
+  }
+  if (gesto === "enojado") {
+    // gruñido: boca ancha con los dientes apretados
+    const h = 14 + 22 * a;
+    return (
+      <g>
+        <path d={`M252 474 Q300 ${466} 348 474 L344 ${476 + h} Q300 ${482 + h} 256 ${476 + h} Z`} fill="#7a1f1a" {...trazo} strokeWidth={6} />
+        <path d={`M258 478 Q300 472 342 478 L341 ${478 + Math.min(14, h * 0.45)} Q300 ${474 + Math.min(14, h * 0.45)} 259 ${478 + Math.min(14, h * 0.45)} Z`} fill="#ffffff" />
+      </g>
+    );
+  }
+  if (gesto === "duda") {
+    // boca chueca hacia un lado
+    const h = 4 + 20 * a;
+    return <path d={`M272 486 Q300 ${476 - h * 0.2} 336 470 Q312 ${484 + h} 272 486 Z`} fill="#7a1f1a" {...trazo} strokeWidth={6} />;
+  }
+  if (gesto === "orgulloso") {
+    const h = 6 + 26 * a;
+    return (
+      <g>
+        <path d={`M256 466 Q300 ${476 + h} 348 462 Q300 ${478} 256 466 Z`} fill="#7a1f1a" {...trazo} strokeWidth={6} />
       </g>
     );
   }
@@ -159,6 +210,70 @@ const Brazos: React.FC<{ pose: Pose; t: number; delante: boolean }> = ({ pose, t
       </g>
     );
   }
+  if (pose === "jarras") {
+    // manos en la cintura (orgullo): brazos atrás, puños delante sobre la cadera
+    if (delante)
+      return (
+        <g>
+          <Mano x={170} y={690} giro={-60} puno />
+          <Mano x={430} y={690} giro={60} puno />
+        </g>
+      );
+    return (
+      <g>
+        <Tubo d="M186 560 Q100 610 160 690" color={FILIPINA} ancho={46} />
+        <Tubo d="M414 560 Q500 610 440 690" color={FILIPINA} ancho={46} />
+      </g>
+    );
+  }
+  if (pose === "cabeza") {
+    // manos en la cabeza (susto o coraje); van delante de la cabeza
+    if (!delante) return null;
+    return (
+      <g>
+        <Tubo d="M186 560 Q90 480 150 330" color={FILIPINA} ancho={46} />
+        <Tubo d="M414 560 Q510 480 450 330" color={FILIPINA} ancho={46} />
+        <Mano x={160} y={300} giro={20} espejo />
+        <Mano x={440} y={300} giro={-20} />
+      </g>
+    );
+  }
+  if (pose === "senala") {
+    // dedo índice arriba ("¡un momento!") con la otra mano en la cintura
+    if (delante) return <Mano x={170} y={690} giro={-60} puno />;
+    return (
+      <g>
+        <Tubo d="M186 560 Q100 610 160 690" color={FILIPINA} ancho={46} />
+        <Tubo d={`M414 560 Q500 560 ${506 + ola * 0.15} 450`} color={FILIPINA} ancho={46} />
+        <g transform={`translate(${508 + ola * 0.15} 420)`}>
+          <path d="M-8 -6 L-8 -70" stroke={TINTA} strokeWidth={24 + T} strokeLinecap="round" />
+          <path d="M-8 -6 L-8 -70" stroke={PIEL} strokeWidth={22} strokeLinecap="round" />
+          <path d="M-30 -18 C-34 -40 30 -42 32 -16 C40 10 20 32 -4 30 C-26 30 -34 8 -30 -18 Z" fill={PIEL} {...trazo} />
+        </g>
+      </g>
+    );
+  }
+  if (pose === "charola") {
+    // carga una charola con conchas frente al pecho
+    if (!delante) return null;
+    const panes = ["#f6e3b8", "#7b4a2a", "#f6e3b8", "#7b4a2a", "#f6e3b8"];
+    return (
+      <g>
+        <Tubo d="M186 560 Q150 650 170 690" color={FILIPINA} ancho={46} />
+        <Tubo d="M414 560 Q450 650 430 690" color={FILIPINA} ancho={46} />
+        {panes.map((c, k) => (
+          <g key={k} transform={`translate(${130 + k * 85} ${662 - (k % 2) * 6})`}>
+            <ellipse cx={0} cy={6} rx={40} ry={18} fill="#d08a3e" {...trazo} strokeWidth={5} />
+            <path d="M-38 4 C-36 -26 36 -26 38 4 C20 12 -20 12 -38 4 Z" fill={c} {...trazo} strokeWidth={5} />
+            <path d="M0 6 L-14 -14 M0 6 L0 -18 M0 6 L14 -14" stroke={c === "#7b4a2a" ? "#4a2a16" : "#d6b98a"} strokeWidth={4} strokeLinecap="round" />
+          </g>
+        ))}
+        <rect x={84} y={680} width={432} height={26} rx={10} fill="#adb5bd" {...trazo} />
+        <Mano x={150} y={700} giro={80} espejo puno />
+        <Mano x={450} y={700} giro={-80} puno />
+      </g>
+    );
+  }
   // rodillo
   if (!delante) return null;
   return (
@@ -188,17 +303,33 @@ export const DonErnesto: React.FC<{
   t?: number;
   /** inclinación de la cabeza en grados */
   cabeza?: number;
+  /** inclinación del cuerpo entero en grados (pivote en los pies) */
+  inclina?: number;
   ancho?: number;
   style?: React.CSSProperties;
-}> = ({ gesto = "feliz", pose = "abiertos", boca = 0, parpado = 0, mirada = [0, 0], t = 0, cabeza = 0, ancho = 600, style }) => {
+}> = ({ gesto = "feliz", pose = "abiertos", boca = 0, parpado = 0, mirada = [0, 0], t = 0, cabeza = 0, inclina = 0, ancho = 600, style }) => {
   const respira = Math.sin(t * 2.2) * 4;
-  const cejaAlza = gesto === "sorprendido" ? 22 : gesto === "curioso" ? 0 : gesto === "preocupado" ? 6 : 6;
-  const cejaAng = gesto === "preocupado" ? -16 : gesto === "risa" ? 6 : 0;
+  const CEJAS: Record<Gesto, [number, number, number, number]> = {
+    // [alza izq, ángulo izq, alza der, ángulo der]
+    feliz: [6, 0, 6, 0],
+    curioso: [18, -10, 0, 0],
+    sorprendido: [22, 0, 22, 0],
+    risa: [6, 6, 6, 6],
+    preocupado: [6, -16, 6, -16],
+    enojado: [-8, 24, -8, 24],
+    duda: [24, -12, -6, 14],
+    orgulloso: [12, -6, 12, -6],
+    asustado: [32, -14, 32, -14],
+  };
+  const [ai, gi, ad, gd] = CEJAS[gesto];
+  // el bigote tiembla con el susto o la preocupación
+  const tiembla = gesto === "asustado" || gesto === "preocupado" ? Math.sin(t * 38) * 3 : 0;
+  const sudor = gesto === "asustado" || gesto === "preocupado";
   return (
     <svg viewBox="0 0 600 900" width={ancho} height={(ancho * 900) / 600} style={{ overflow: "visible", ...style }}>
       {/* sombra en el piso */}
       <ellipse cx={300} cy={892} rx={210} ry={18} fill="rgba(0,0,0,0.28)" />
-      <g transform={`translate(0 ${respira})`}>
+      <g transform={`rotate(${inclina} 300 900) translate(0 ${respira})`}>
         <Brazos pose={pose} t={t} delante={false} />
         {/* cuerpo: filipina blanca cruzada */}
         <path d="M178 520 C150 600 128 760 120 900 L480 900 C472 760 450 600 422 520 C380 500 220 500 178 520 Z" fill={FILIPINA} {...trazo} />
@@ -236,8 +367,8 @@ export const DonErnesto: React.FC<{
           <ellipse cx={200} cy={420} rx={30} ry={18} fill="#ef8f7d" opacity={0.6} />
           <ellipse cx={400} cy={420} rx={30} ry={18} fill="#ef8f7d" opacity={0.6} />
           {/* ojos detrás de los lentes */}
-          <Ojo cx={240} cy={340} gesto={gesto} parpado={parpado} mx={mirada[0]} my={mirada[1]} />
-          <Ojo cx={360} cy={340} gesto={gesto} parpado={parpado} mx={mirada[0]} my={mirada[1]} />
+          <Ojo cx={240} cy={340} gesto={gesto} parpado={parpado} mx={mirada[0]} my={mirada[1]} izq />
+          <Ojo cx={360} cy={340} gesto={gesto} parpado={parpado} mx={mirada[0]} my={mirada[1]} izq={false} />
           {/* lentes redondos */}
           <circle cx={240} cy={340} r={50} fill="rgba(200,230,255,0.18)" stroke={TINTA} strokeWidth={8} />
           <circle cx={360} cy={340} r={50} fill="rgba(200,230,255,0.18)" stroke={TINTA} strokeWidth={8} />
@@ -246,8 +377,14 @@ export const DonErnesto: React.FC<{
           <path d="M214 312 Q224 302 238 302" fill="none" stroke="#ffffff" strokeWidth={6} strokeLinecap="round" opacity={0.8} />
           <path d="M334 312 Q344 302 358 302" fill="none" stroke="#ffffff" strokeWidth={6} strokeLinecap="round" opacity={0.8} />
           {/* cejas */}
-          <Ceja cx={240} cy={268} alza={cejaAlza + (gesto === "curioso" ? 18 : 0)} ang={cejaAng + (gesto === "curioso" ? -10 : 0)} izq />
-          <Ceja cx={360} cy={268} alza={cejaAlza} ang={cejaAng} izq={false} />
+          <Ceja cx={240} cy={268} alza={ai} ang={gi} izq />
+          <Ceja cx={360} cy={268} alza={ad} ang={gd} izq={false} />
+          {gesto === "enojado" ? (
+            <>
+              <ellipse cx={200} cy={420} rx={36} ry={22} fill="#e8590c" opacity={0.45} />
+              <ellipse cx={400} cy={420} rx={36} ry={22} fill="#e8590c" opacity={0.45} />
+            </>
+          ) : null}
           {/* boca (debajo del bigote) */}
           <Boca gesto={gesto} abre={boca} />
           {/* nariz de bola */}
@@ -257,7 +394,7 @@ export const DonErnesto: React.FC<{
           {[1, -1].map((s) => (
             <path
               key={s}
-              transform={`translate(300 0) scale(${s} 1) translate(-300 0)`}
+              transform={`translate(300 0) scale(${s} 1) translate(-300 0) rotate(${tiembla * s} 300 430)`}
               d="M300 420 C282 412 254 410 232 420 C206 430 184 446 178 470 C192 462 204 462 212 470 C222 458 236 458 244 468 C254 456 270 458 278 466 C286 456 296 456 300 462 Z"
               fill={CANAS}
               {...trazo}
@@ -265,6 +402,9 @@ export const DonErnesto: React.FC<{
             />
           ))}
           <path d="M300 426 L300 456" stroke={CANAS_SOMBRA} strokeWidth={4} strokeLinecap="round" />
+          {sudor ? (
+            <path d={`M438 ${262 + ((t * 40) % 30)} C452 ${284 + ((t * 40) % 30)} 448 ${300 + ((t * 40) % 30)} 436 ${300 + ((t * 40) % 30)} C424 ${300 + ((t * 40) % 30)} 422 ${284 + ((t * 40) % 30)} 438 ${262 + ((t * 40) % 30)} Z`} fill="#74c0fc" {...trazo} strokeWidth={4} />
+          ) : null}
           {/* gorro de panadero */}
           <g transform="rotate(-6 300 200)">
             <path

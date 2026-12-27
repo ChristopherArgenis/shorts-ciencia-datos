@@ -1141,6 +1141,11 @@ de Galactica con su sello y el calendario que pasa del 15 al 17 de noviembre de 
 
 
 ## Don Ernesto 1: ¿Puede la IA hornear mejor que un panadero? (2D de caricatura, voz VoxCPM2)
+**Versión 2 (la que se sube):** composición `Ernesto1-ConchasV2` → `out/Ernesto1-ConchasV2.mp4`. Pedida por el dueño tras ver la v1
+("plano y aburrido"): 33 planos de 2–5 s con cámara 2D (acercamientos, sacudidas, paneos), cuatro escenarios (mostrador, cocina,
+horno, calle) más el celular en primer plano, Don Ernesto que entra caminando, brinca y sale por la puerta con la charola, y nueve
+gestos (orgullo, duda, susto, enojo, risa, preocupación con el bigote temblando…) que cambian varias veces por frase.
+Misma voz y mismos tiempos que la v1.
 **Título:** ¿Puede la IA hornear mejor que un panadero? | Don Ernesto #1
 **Miniatura:** `MiniErn1-Conchas` → "¿QUIÉN GANA?" (sin logotipos)
 **Horario sugerido:** sábado 12:00 (hora de México). En Studio, poner Mitos de la IA #1 como "Video relacionado".
