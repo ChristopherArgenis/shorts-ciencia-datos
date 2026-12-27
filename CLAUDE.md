@@ -11,8 +11,6 @@
   utilería con biselados, booleanos, engranes y texto 3D (`text3d`); exporta `.glb`. Uso:
   `node <clon>/bin/sculta.mjs eval --strict --scene --out pieza.glb --render pieza.png < pieza.sculta`
   (o `npx -y sculta-3d`). Solo como herramienta: no se copia su código al proyecto.
-- Skills de motion graphics (iart-ai, MIT): `tiktok-video-skills`, `explainer-video-skills`,
-  `data-animation-skills`. Sin sus alternativas de pago (transcripción en la nube, After Effects).
 - No usar: HeyGen, `hyperframes cloud`/`lambda`, Remotion Lambda, ni servicios de pago.
 - **Excepción ElevenLabs (aprobada por el dueño, dic 2026):** se permite solo con los 10,000 créditos gratuitos
   de su cuenta. Nunca plan de pago, recarga ni uso que genere cobro; si los créditos se acaban o no alcanzan
