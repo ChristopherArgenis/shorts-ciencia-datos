@@ -69,6 +69,11 @@
     experiencia resuelve. Título con el reto primero y la serie al final ("¿Puede la IA hornear mejor que un panadero? |
     Don Ernesto #1"); miniatura con máximo 3 palabras ("¿QUIÉN GANA?") y sin logotipos. Horario (hora de México): Mitos
     martes y jueves 14:00, Don Ernesto sábado 12:00. Puente entre series con "Video relacionado" de Studio.
+  - **Opinión del dueño sobre el #1 (dic 2026): "buen primer borrador", pero plano y aburrido.** Para la v2 y los siguientes:
+    más **dinamismo** (Don Ernesto se mueve: camina, se inclina, gesticula, entra y sale de cuadro; cámara 2D con zooms,
+    paneos y cortes a primer plano), **fondos que cambian** (mostrador, horno, cocina, calle, primer plano del celular; nunca
+    el mismo fondo todo el video) y **más expresiones faciales** (enojo, asombro, risa, duda, orgullo, cejas y ojos animados
+    por frase, no un gesto fijo por línea). Cambio visual cada ≤ 4 s también en esta serie.
 
 ## Formato de los Shorts
 - Vertical 1080×1920, ~30 s, sin cara. Voz: Alex (Kokoro), solo frases clave.
