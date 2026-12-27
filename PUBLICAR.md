@@ -1175,3 +1175,19 @@ sola ficha, la 73,700.
 > En 2024 se volvió viral: respondían que "strawberry" tiene dos erres, pero son tres. Para la IA esa palabra es una sola ficha, la número 73,700. Así funciona la tokenización. Mitos de la IA #2. Animación 3D.
 > Fuente: TechCrunch, "Why AI can't spell 'strawberry'" (27 de agosto de 2024). Tokens verificados con el tokenizador de GPT-4.
 **#:** #inteligenciaartificial #chatgpt #tokens #ia #shorts
+
+## Mitos de la IA 3: La IA no aprende de ti (Three.js + Cinematic, voz VoxCPM2)
+**Título:** La IA no aprende de ti (aunque te dé la razón)
+**Miniatura:** `MiniMit3-Congelada` → "¿TE ESCUCHA? NO" (sin número de serie; "Mito #3" solo va dentro del video)
+**Horario sugerido:** martes o jueves 14:00 (hora de México). En Studio, poner Mitos #2 como "Video relacionado".
+**Imagen:** Three.js con `LienzoCine` y lente nítida: el celular con la corrección ("No, es Canberra" → "¡Tienes razón!") que da
+la vuelta y al otro día repite "Sídney" (ejemplo simplificado); un libro impreso que se raya con plumón mientras la imprenta saca
+originales; una red neuronal que se congela en un bloque de hielo y una plática que solo se relee; un robot genérico (Tay) que se
+traga mensajes, se enoja con los insultos y se apaga, con el contador de tuits hasta 96,000 y "16 h".
+**Dato verificado:** Tay salió el 23 de marzo de 2016, publicó más de 96,000 tuits y Microsoft la apagó unas 16 horas después.
+**Voz:** VoxCPM2 local y gratuito (voz "C", semilla 7), una toma de 26.9 s, 0 créditos (ver `scripts/voz-elevenlabs.json`).
+**Descripción:**
+> ¿Corregiste a ChatGPT, te dio la razón… y al otro día repitió el error? Un modelo de lenguaje aprende una sola vez, en su entrenamiento, y luego se congela: en tu chat solo relee la conversación. La "memoria" de algunos chats guarda notas, pero no cambia el modelo.
+> En 2016, Microsoft lanzó Tay, un bot de Twitter que sí aprendía de cada mensaje: le enseñaron insultos y lo apagaron en 16 horas. Por eso las IA de hoy no aprenden de lo que les escribes. Mitos de la IA #3. Animación 3D.
+> Fuente: TechCrunch, "Microsoft silences its new A.I. bot Tay, after Twitter users teach it racism" (24 de marzo de 2016).
+**#:** #inteligenciaartificial #chatgpt #ia #cienciadedatos #shorts

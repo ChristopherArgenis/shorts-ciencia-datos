@@ -2,6 +2,7 @@ import React from "react";
 import { Poster } from "./Poster";
 import { LienzoPrediccion } from "../shorts/mitos/SiguientePalabra";
 import { LienzoErres } from "../shorts/mitos/Fresa";
+import { LienzoHielo } from "../shorts/mitos/Congelada";
 
 // Miniaturas de la serie "Mitos de la IA" (sin número: el número solo va dentro del video).
 
@@ -33,6 +34,22 @@ export const MiniMit2: React.FC = () => (
     lineas={[
       { t: "¿CUÁNTAS R?", color: "#14110f", size: 118, franja: "#ffd43b", giro: -4 },
       { t: "2 ✗", color: "#ff6b6b", size: 230, giro: -3 },
+    ]}
+  />
+);
+
+export const MiniMit3: React.FC = () => (
+  <Poster
+    acento="#1c7ed6"
+    arriba={230}
+    fondo={
+      <div style={{ position: "absolute", inset: 0, transform: "translateY(240px)" }}>
+        <LienzoHielo />
+      </div>
+    }
+    lineas={[
+      { t: "¿TE ESCUCHA?", color: "#14110f", size: 124, franja: "#ffd43b", giro: -4 },
+      { t: "NO", color: "#74c0fc", size: 260, giro: -3 },
     ]}
   />
 );

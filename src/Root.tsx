@@ -10,10 +10,11 @@ import { EncuestaCorto, TOTAL_ERR5 } from "./shorts/errores/Encuesta";
 import { EncuestaCineCorto, TOTAL_ERR5_CINE } from "./shorts/errores/EncuestaCine";
 import { HojaDonErnesto, HojaGestos } from "./kit/personajes/HojaDonErnesto";
 import { SiguientePalabraCorto, TOTAL_MIT1 } from "./shorts/mitos/SiguientePalabra";
-import { MiniMit1, MiniMit2 } from "./miniaturas/MiniMitos";
+import { MiniMit1, MiniMit2, MiniMit3 } from "./miniaturas/MiniMitos";
 import { ConchasCorto, TOTAL_ERN1 } from "./shorts/ernesto/Conchas";
 import { MiniErn1 } from "./miniaturas/MiniErnesto";
 import { FresaCorto, TOTAL_MIT2 } from "./shorts/mitos/Fresa";
+import { CongeladaCorto, TOTAL_MIT3 } from "./shorts/mitos/Congelada";
 import { ConchasV2Corto, TOTAL_ERN1V2 } from "./shorts/ernesto/ConchasV2";
 import { VasaCorto, TOTAL_ERR10 } from "./shorts/errores/Vasa";
 import { PepsiCorto, TOTAL_ERR9 } from "./shorts/errores/Pepsi";
@@ -1202,6 +1203,14 @@ export const RemotionRoot: React.FC = () => {
           height={1920}
         />
         <Composition
+          id="Mitos3-Congelada"
+          component={CongeladaCorto}
+          durationInFrames={TOTAL_MIT3}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
           id="Mitos2-Fresa"
           component={FresaCorto}
           durationInFrames={TOTAL_MIT2}
@@ -1831,6 +1840,7 @@ export const RemotionRoot: React.FC = () => {
         />
         <Still id="MiniMit1-SiguientePalabra" component={MiniMit1} width={1080} height={1920} />
         <Still id="MiniMit2-Fresa" component={MiniMit2} width={1080} height={1920} />
+        <Still id="MiniMit3-Congelada" component={MiniMit3} width={1080} height={1920} />
         <Still id="MiniErn1-Conchas" component={MiniErn1} width={1080} height={1920} />
         <Still id="DonErnesto-Gestos" component={HojaGestos} width={1920} height={1100} />
         <Still id="DonErnesto-Hoja" component={HojaDonErnesto} width={1920} height={1080} />
