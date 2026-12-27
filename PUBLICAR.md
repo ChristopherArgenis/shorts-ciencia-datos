@@ -1154,3 +1154,19 @@ Duración: 83.9 s (reglas de la serie: 1–2 min; pregunta en los primeros 5 s, 
 > ¿Puede la IA hacer conchas mejor que un panadero con 50 años de oficio? Don Ernesto le pide una receta al chat y descubre cómo pedirle las cosas: como a un aprendiz nuevo, diciéndole cuál, cuánto y cómo.
 > La receta sale bien hecha… hasta que manda hornear a 230 °C media hora. Su experiencia lo corrige: las conchas van a unos 180 °C, de 15 a 18 minutos. Saber pedirle y saber corregirle. Don Ernesto aprende IA #1. Recreación animada.
 **#:** #inteligenciaartificial #chatgpt #panaderia #ia #shorts
+
+## Mitos de la IA 2: La IA que escribe ensayos no sabe contar letras (Three.js + Cinematic, voz VoxCPM2)
+**Título:** La IA que escribe ensayos no sabe contar letras
+**Miniatura:** `MiniMit2-Fresa` → "¿CUÁNTAS R? 2 ✗" (sin número de serie; "Mito #2" solo va dentro del video)
+**Horario sugerido:** martes o jueves 14:00 (hora de México). En Studio, poner Mitos #1 como "Video relacionado".
+**Imagen:** Three.js con `LienzoCine` y lente nítida: el chat con la respuesta equivocada, dos sellos que estampan "FRE" y "SA",
+la frase "Me encantan las fresas" cortada en fichas con su número real y STRAW/BERRY en fichas de letras que se juntan en una
+sola ficha, la 73,700.
+**Dato verificado:** tokenizador de GPT-4 (cl100k): "Me encantan las fresas" → Me | enc | antan | las | f | resas
+(7979, 3289, 67289, 5252, 282, 39054); en la pregunta, " strawberry" es una sola ficha: la 73700.
+**Voz:** VoxCPM2 local y gratuito (voz "C", semilla 7), una toma de 26.7 s, 0 créditos (ver `scripts/voz-elevenlabs.json`).
+**Descripción:**
+> ¿Por qué ChatGPT o Claude pueden escribir un ensayo pero fallan al contar las erres de "strawberry" (fresa en inglés)? Porque la IA no lee letras: corta el texto en fichas llamadas tokens y cada ficha se vuelve un número.
+> En 2024 se volvió viral: respondían que "strawberry" tiene dos erres, pero son tres. Para la IA esa palabra es una sola ficha, la número 73,700. Así funciona la tokenización. Mitos de la IA #2. Animación 3D.
+> Fuente: TechCrunch, "Why AI can't spell 'strawberry'" (27 de agosto de 2024). Tokens verificados con el tokenizador de GPT-4.
+**#:** #inteligenciaartificial #chatgpt #tokens #ia #shorts

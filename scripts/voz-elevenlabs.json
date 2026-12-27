@@ -371,5 +371,24 @@
    "¡Y hasta me dio la razón! ¿Ves? Hay que saber pedirle... y saber corregirle.",
    "¿Que si me ganó? No, mijo. La máquina sabe recetas... pero el pan, el pan lo sé yo. Y juntos, salieron las mejores conchas de la colonia."
   ]
+ },
+ "mit2": {
+  "motor": "VoxCPM2 local (openbmb/VoxCPM2, Apache-2.0), CPU",
+  "voz": "C · diseñada: Young Mexican man, bright and energetic YouTube science narrator, fast lively pace, clear diction",
+  "semilla": 7,
+  "cfg": 2.0,
+  "pasos": 10,
+  "tomas": 1,
+  "creditos": 0,
+  "tempo": 1.0,
+  "cortes_s": [
+   0.0,
+   3.722,
+   8.613,
+   14.545,
+   20.073,
+   25.86
+  ],
+  "texto": "La inteligencia artificial que escribe ensayos no sabe contar las erres de una palabra. Es como leer con sellos: cada uno estampa una sílaba entera, y nunca ves las letras. Se llama tokenización: la inteligencia artificial corta el texto en fichas, y cada ficha es un número. En dos mil veinticuatro, Chat GPT y Cláud decían que estróberri, fresa en inglés, tiene dos erres. Son tres. Pero la inteligencia artificial solo vio una ficha: la número setenta y tres mil setecientos. Y por eso"
  }
 }
