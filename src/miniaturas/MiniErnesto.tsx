@@ -18,7 +18,7 @@ export const MiniErn1: React.FC = () => (
           </Horno>
         </svg>
         <div style={{ position: "absolute", left: 330, top: 760 }}>
-          <DonErnesto gesto="sorprendido" pose="abiertos" boca={0.7} ancho={700} cabeza={-4} />
+          <DonErnesto gesto="asustado" pose="cabeza" boca={0.7} ancho={700} cabeza={-4} t={0.2} />
         </div>
       </div>
     }
