@@ -21,6 +21,7 @@ export const PUESTO = {
   cocina: { x: 190, y: 832, w: 700 },
   horno: { x: 470, y: 1080, w: 560 },
   calle: { x: 190, y: 832, w: 700 },
+  biblioteca: { x: 190, y: 832, w: 700 },
 } as const;
 export type Escenario = keyof typeof PUESTO;
 
@@ -244,5 +245,71 @@ export const FondoCalle: React.FC<{ t: number }> = ({ t }) => (
     {Array.from({ length: 16 }).map((_, i) => (
       <path key={i} d={`M${-600 + i * 160} 1820 L${-600 + i * 160} 3000`} stroke="#6c757d" strokeWidth={5} />
     ))}
+  </Mundo>
+);
+
+/* ================= Biblioteca ================= */
+
+const LOMOS = ["#c92a2a", "#1971c2", "#2b8a3e", "#e67700", "#5f3dc4", "#0b7285", "#a61e4d", "#5c3a21"];
+
+export const FondoBiblioteca: React.FC<{ t: number }> = ({ t }) => (
+  <Mundo>
+    <rect x={-600} y={-400} width={2280} height={3400} fill="#3b2a6b" />
+    {/* libreros a todo lo ancho */}
+    {[-600, 160, 920].map((x0) => (
+      <g key={x0}>
+        <rect x={x0} y={-200} width={740} height={2000} fill="#6b3a17" {...trazo} />
+        {Array.from({ length: 8 }).map((_, r) => {
+          const y = -150 + r * 240;
+          return (
+            <g key={r}>
+              {Array.from({ length: 16 }).map((_, k) => {
+                const w = 30 + ((k * 7 + r * 3) % 4) * 6;
+                const h = 150 + ((k * 5 + r) % 3) * 22;
+                const x = x0 + 20 + k * 44;
+                const inclinado = (k + r) % 9 === 4;
+                return (
+                  <g key={k} transform={inclinado ? `rotate(12 ${x} ${y + 200})` : undefined}>
+                    <rect x={x} y={y + 200 - h} width={w} height={h} rx={4} fill={LOMOS[(k + r * 3) % LOMOS.length]} stroke={TINTA} strokeWidth={4} />
+                    <rect x={x + 5} y={y + 200 - h + 24} width={w - 10} height={10} fill="#ffd43b" opacity={0.85} />
+                  </g>
+                );
+              })}
+              <rect x={x0} y={y + 200} width={740} height={30} fill="#8a4b20" {...trazo} />
+            </g>
+          );
+        })}
+      </g>
+    ))}
+    {/* escalera recargada */}
+    <g transform="rotate(-10 1000 1700)">
+      <rect x={940} y={300} width={22} height={1450} fill="#c98a4b" {...trazo} />
+      <rect x={1100} y={300} width={22} height={1450} fill="#c98a4b" {...trazo} />
+      {Array.from({ length: 10 }).map((_, k) => (
+        <rect key={k} x={950} y={400 + k * 135} width={160} height={18} fill="#c98a4b" {...trazo} />
+      ))}
+    </g>
+    {/* lámpara colgante que se mece */}
+    <g transform={`rotate(${Math.sin(t * 1.5) * 3} 540 -400)`}>
+      <path d="M540 -400 L540 380" stroke={TINTA} strokeWidth={6} />
+      <path d="M440 470 L640 470 L590 380 L490 380 Z" fill="#2f9e44" {...trazo} />
+      <ellipse cx={540} cy={478} rx={60} ry={16} fill="#fff3bf" />
+    </g>
+    <rect x={-600} y={1800} width={2280} height={1200} fill="#5c2c0e" />
+  </Mundo>
+);
+
+/** Mesa de lectura delante de Don Ernesto con libros apilados y una lupa. */
+export const FrenteBiblioteca: React.FC = () => (
+  <Mundo>
+    <rect x={-600} y={1750} width={2280} height={1400} fill="#7a3e16" {...trazo} />
+    <rect x={-600} y={1730} width={2280} height={44} fill="#a0582a" {...trazo} />
+    {[0, 1, 2, 3].map((k) => (
+      <rect key={k} x={-60 + k * 14} y={1690 - k * 44} width={250 - k * 20} height={44} rx={6} fill={LOMOS[k + 2]} {...trazo} />
+    ))}
+    <g transform="rotate(-25 840 1690)">
+      <circle cx={840} cy={1660} r={60} fill="#a5d8ff" opacity={0.7} {...trazo} strokeWidth={10} />
+      <rect x={828} y={1720} width={24} height={110} rx={10} fill="#5c3a21" {...trazo} />
+    </g>
   </Mundo>
 );

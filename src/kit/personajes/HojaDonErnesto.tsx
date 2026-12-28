@@ -75,8 +75,8 @@ export const HojaGestos: React.FC = () => {
     ["duda", "pensando"],
     ["orgulloso", "jarras"],
     ["asustado", "cabeza"],
-    ["preocupado", "celular"],
-    ["curioso", "senala"],
+    ["duda", "libro"],
+    ["curioso", "telefono"],
     ["risa", "charola"],
     ["sorprendido", "abiertos"],
   ];

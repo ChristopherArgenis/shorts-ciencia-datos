@@ -6,7 +6,7 @@ import React from "react";
 // gesto, apertura de la boca (sincronía con la voz), parpadeo, mirada y pose de los brazos.
 
 export type Gesto = "feliz" | "curioso" | "sorprendido" | "risa" | "preocupado" | "enojado" | "duda" | "orgulloso" | "asustado";
-export type Pose = "abiertos" | "celular" | "rodillo" | "saluda" | "pensando" | "jarras" | "cabeza" | "senala" | "charola";
+export type Pose = "abiertos" | "celular" | "rodillo" | "saluda" | "pensando" | "jarras" | "cabeza" | "senala" | "charola" | "telefono" | "libro";
 
 const TINTA = "#1d1510";
 const PIEL = "#f4c39a";
@@ -271,6 +271,44 @@ const Brazos: React.FC<{ pose: Pose; t: number; delante: boolean }> = ({ pose, t
         <rect x={84} y={680} width={432} height={26} rx={10} fill="#adb5bd" {...trazo} />
         <Mano x={150} y={700} giro={80} espejo puno />
         <Mano x={450} y={700} giro={-80} puno />
+      </g>
+    );
+  }
+  if (pose === "telefono") {
+    // habla por teléfono: celular en la oreja derecha, la otra mano en la cintura
+    if (delante)
+      return (
+        <g>
+          <Mano x={170} y={690} giro={-60} puno />
+          <Tubo d="M414 560 Q520 540 468 430" color={FILIPINA} ancho={46} />
+          <g transform="rotate(14 452 380)">
+            <rect x={428} y={300} width={56} height={118} rx={14} fill="#2b2f3a" {...trazo} />
+            <rect x={438} y={312} width={20} height={26} rx={7} fill="#454b5a" stroke={TINTA} strokeWidth={3} />
+          </g>
+          <Mano x={466} y={420} giro={-150} puno />
+        </g>
+      );
+    return <Tubo d="M186 560 Q100 610 160 690" color={FILIPINA} ancho={46} />;
+  }
+  if (pose === "libro") {
+    // lee un libro abierto frente al pecho
+    if (!delante) return null;
+    return (
+      <g>
+        <Tubo d="M186 560 Q150 680 190 712" color={FILIPINA} ancho={46} />
+        <Tubo d="M414 560 Q450 680 410 712" color={FILIPINA} ancho={46} />
+        <path d="M300 640 Q240 616 166 628 L172 752 Q240 742 300 764 Z" fill="#fff8e7" {...trazo} />
+        <path d="M300 640 Q360 616 434 628 L428 752 Q360 742 300 764 Z" fill="#fff8e7" {...trazo} />
+        <path d="M300 640 L300 764" stroke={TINTA} strokeWidth={6} />
+        {[0, 1, 2, 3].map((k) => (
+          <g key={k}>
+            <path d={`M${190} ${660 + k * 22} L${282} ${664 + k * 22}`} stroke="#adb5bd" strokeWidth={6} strokeLinecap="round" />
+            <path d={`M${318} ${664 + k * 22} L${410} ${660 + k * 22}`} stroke="#adb5bd" strokeWidth={6} strokeLinecap="round" />
+          </g>
+        ))}
+        <path d="M160 760 L300 778 L440 760 L436 772 L300 792 L164 772 Z" fill="#c92a2a" {...trazo} strokeWidth={5} />
+        <Mano x={178} y={720} giro={70} espejo />
+        <Mano x={422} y={720} giro={-70} />
       </g>
     );
   }

@@ -1191,3 +1191,20 @@ traga mensajes, se enoja con los insultos y se apaga, con el contador de tuits h
 > En 2016, Microsoft lanzó Tay, un bot de Twitter que sí aprendía de cada mensaje: le enseñaron insultos y lo apagaron en 16 horas. Por eso las IA de hoy no aprenden de lo que les escribes. Mitos de la IA #3. Animación 3D.
 > Fuente: TechCrunch, "Microsoft silences its new A.I. bot Tay, after Twitter users teach it racism" (24 de marzo de 2016).
 **#:** #inteligenciaartificial #chatgpt #ia #cienciadedatos #shorts
+
+## Don Ernesto 2: ¿Le puedes creer todo a la IA? (2D de caricatura, voz VoxCPM2)
+**Título:** ¿Le puedes creer todo a la IA? | Don Ernesto #2
+**Miniatura:** `MiniErn2-Inventa` → "¿TE MINTIÓ?" (Don Ernesto escéptico en la biblioteca con el libro tachado; sin logotipos)
+**Horario sugerido:** sábado 12:00 (hora de México). En Studio, poner Don Ernesto #1 como "Video relacionado".
+**Imagen:** mismo estilo que la v2 del #1 (cámara 2D con acercamientos y sacudidas, gestos que cambian varias veces por frase),
+con cinco escenarios (mostrador, cocina, horno, biblioteca nueva y calle) más el celular y una computadora en primer plano.
+El nieto le manda la tarea por mensaje; la IA responde un inventor, una fecha y un libro inventados (chip "Recreación");
+Don Ernesto busca el libro en la biblioteca, en internet y con su compadre: sello "NO EXISTE". Poses nuevas: teléfono y libro.
+**Dato del remate:** no hay un inventor documentado de la concha; lo más aceptado es que viene de masas tipo brioche traídas por
+panaderos franceses (Chilango, Gastrolab, Wikipedia).
+**Voz:** VoxCPM2 local y gratuito, la voz de Don Ernesto del #1 (semilla 7), una toma por frase, 81.6 s de voz, 0 créditos.
+Duración: 84.9 s (pregunta en los primeros 5 s; giros en 13 s, 22 s, 38 s, 51 s y 61 s; respuesta en los últimos 13 s).
+**Descripción:**
+> ¿Le puedes creer todo a ChatGPT, Gemini o Claude? Don Ernesto le pregunta a la IA quién inventó la concha y le responde con nombre, fecha y hasta un libro… que no existe. Eso es una alucinación: cuando la IA no sabe, inventa algo que suena bien.
+> Su regla de panadero: "si es cierto, enséñame de dónde lo sacaste". Úsala, pero pídele la fuente y revísala tú. (¿Y la concha? Nadie sabe quién la inventó: se cree que viene del brioche francés.) Don Ernesto aprende IA #2. Recreación animada.
+**#:** #inteligenciaartificial #chatgpt #panaderia #ia #shorts
