@@ -1225,3 +1225,21 @@ a los dos abogados y a su despacho.
 > Al abogado y a su despacho les pusieron una multa de 5,000 dólares (caso Mata contra Avianca). Sonar seguro no es saber: pide la fuente y revísala. Mitos de la IA #4. Animación 3D.
 > Fuentes: CBS News y Bloomberg Law (22 de junio de 2023); Engadget (mayo de 2023).
 **#:** #inteligenciaartificial #chatgpt #ia #abogados #shorts
+
+## Don Ernesto 3: ¿Puede la IA hacer un pan? (2D de caricatura, voz VoxCPM2)
+**Título:** ¿Puede la IA hacer un pan? | Don Ernesto #3
+**Miniatura:** `MiniErn3-Horno` → "IA vs. NARIZ" (Don Ernesto huele los bolillos frente al horno; sin logotipos)
+**Horario sugerido:** sábado 12:00 (hora de México). En Studio, poner Don Ernesto #2 como "Video relacionado".
+**Imagen:** mismo estilo que el #2 (cámara 2D, gestos que cambian por frase) con mostrador, cocina, horno con bolillos, biblioteca y
+calle, más el celular en primer plano. Doña Lupe le encarga 100 bolillos; la IA le da una receta (los bolillos no salen del celular);
+la receta dice 20 min a 200 °C, pero su horno de 1970 calienta como volcán: a los 15 min la nariz le avisa (con la receta, se queman).
+Manda una foto: "se ven doraditos, pero no puedo saber cómo están por dentro"; luego el truco del golpecito (si suena hueco, ya está),
+el mismo de su abuelo. Poses nuevas: charola de bolillos y "toc, toc" al bolillo. Mensajes del chat: recreación.
+**Idea central:** un chatbot sabe lo que la gente escribió (por eso conoce el truco del golpecito), pero no huele, no toca y no conoce
+tu horno: te da la receta y los trucos; el pan lo hacen tus manos.
+**Voz:** VoxCPM2 local y gratuito, la voz de Don Ernesto (semilla 7), una toma por frase, 76.1 s de voz, 0 créditos.
+Duración: 79.4 s (pregunta en los primeros 5 s; giros en 10 s, 17 s, 24 s, 33 s, 41 s, 49 s, 56 s y 63 s; respuesta en los últimos 8 s).
+**Descripción:**
+> ¿Puede ChatGPT, Gemini o Claude hornear un pan? Don Ernesto le pide a la IA cien bolillos y le contesta… con una receta. Su horno de 1970 calienta como volcán y la receta los habría quemado: la nariz de un panadero avisa antes.
+> La IA sabe hasta el truco del golpecito porque lo leyó: aprendió de lo que la gente escribe, pero no huele, no toca y no conoce tu horno. Te da la receta y los trucos; el pan lo hacen tus manos. Don Ernesto aprende IA #3. Recreación animada.
+**#:** #inteligenciaartificial #chatgpt #panaderia #ia #shorts

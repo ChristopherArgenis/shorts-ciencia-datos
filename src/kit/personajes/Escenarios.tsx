@@ -1,5 +1,5 @@
 import React from "react";
-import { ConchaPan, Horno, PANES } from "./Panaderia";
+import { BolilloPan, ConchaPan, Horno, PANES } from "./Panaderia";
 
 // Escenarios 2D de Don Ernesto en coordenadas de "mundo" (más grandes que la pantalla de 1080×1920, para que la cámara
 // pueda acercarse, panear y alejarse sin ver bordes). Cada escenario tiene un fondo (detrás de Don Ernesto) y, si hace falta,
@@ -163,7 +163,7 @@ export const FrenteCocina: React.FC = () => (
 
 /* ================= Horno ================= */
 
-export const FondoHorno: React.FC<{ tostado: number; humo: number; t: number; brasa?: number }> = ({ tostado, humo, t, brasa = 1 }) => (
+export const FondoHorno: React.FC<{ tostado: number; humo: number; t: number; brasa?: number; pan?: "concha" | "bolillos" }> = ({ tostado, humo, t, brasa = 1, pan = "concha" }) => (
   <Mundo>
     <rect x={-600} y={-400} width={2280} height={3400} fill="#5c2214" />
     {Array.from({ length: 40 }).map((_, r) =>
@@ -172,7 +172,11 @@ export const FondoHorno: React.FC<{ tostado: number; humo: number; t: number; br
       )),
     )}
     <Horno x={330} y={1250} w={640} brasa={brasa} humo={humo} t={t}>
-      <ConchaPan x={0} y={-80} w={230} tostado={tostado} />
+      {pan === "concha" ? (
+        <ConchaPan x={0} y={-80} w={230} tostado={tostado} />
+      ) : (
+        [-110, 0, 110].map((dx, k) => <BolilloPan key={dx} x={dx} y={-62 - (k % 2) * 10} w={120} tostado={tostado} />)
+      )}
     </Horno>
     {/* pala de panadero recargada */}
     <g transform="rotate(12 -120 1200)">

@@ -428,5 +428,45 @@
    22.867
   ],
   "texto": "Un abogado le preguntó a la inteligencia artificial si sus casos eran reales, y le dijo: sí. Es como un GPS que, muy tranquilo, te manda a un lago. Sonar seguro no es saber. Se llama alucinación: la inteligencia artificial arma la respuesta más probable, aunque sea inventada. En dos mil veintitrés, ese abogado presentó seis juicios que no existían. Y les pusieron una multa de cinco mil dólares. Y lo peor es que, antes de presentarlos,"
+ },
+ "ern2": {
+  "motor": "VoxCPM2 local",
+  "voz": "Elderly Mexican man in his seventies, warm friendly grandfather, slightly raspy voice, cheerful, relaxed pace",
+  "semilla": 7,
+  "cfg": 2.0,
+  "pasos": 10,
+  "nota": "una toma por frase (q1–q10), silencios recortados; boca por RMS en src/datos/ern2.json",
+  "frases": [
+   "¡Mi nieto me mandó su tarea! ¿Quién inventó la concha? Uy, eso ni yo lo sé... ¿Le pregunto a la maquinita?",
+   "A ver, con un dedito: ¿quién inventó la concha? Listo.",
+   "¡Órale! Dice que la inventó un panadero francés, Juan Pedro Conchár, en mil ochocientos veintitrés. ¡Hasta con fecha!",
+   "¿Conchár? Cincuenta años en esto, y nunca oí ese nombre... Esto huele a pan quemado.",
+   "Como les digo a mis aprendices: si es cierto, enséñame de dónde lo sacaste. A ver, muchacha: dame tu fuente.",
+   "Me da un libro: El gran libro de la concha, del mismo Conchár, de mil ochocientos noventa. ¡Pues a buscarlo!",
+   "Busqué en la biblioteca, en internet, le pregunté a mi compadre el historiador... ¡Ese libro no existe!",
+   "Se lo digo, y me contesta: tiene razón, disculpe, no encontré una fuente confiable. ¡Ah, caray! ¿Y por qué lo dijo tan seguro?",
+   "Así es la maquinita: cuando no sabe, no dice no sé. Inventa algo que suene bonito, como aprendiz que no quiere quedar mal. A eso le llaman alucinación.",
+   "¿Que si le puedes creer todo? No, mijo. Úsala, pero pídele la fuente, y revísala tú. ¿Y la concha? Nadie sabe quién la inventó... pero sí quién hace las mejores."
+  ]
+ },
+ "ern3": {
+  "motor": "VoxCPM2 local",
+  "voz": "Elderly Mexican man in his seventies, warm friendly grandfather, slightly raspy voice, cheerful, relaxed pace",
+  "semilla": 7,
+  "cfg": 2.0,
+  "pasos": 10,
+  "nota": "una toma por frase (q1–q10), silencios recortados; boca por RMS en src/datos/ern3.json",
+  "frases": [
+   "¡Me encargaron cien bolillos para mañana! Y yo pensé: ¿y si la maquinita hornea por mí? ¿Podrá la IA hacer un pan?",
+   "A ver: hazme cien bolillos. Listo. Y me contestó en un segundo... con una receta.",
+   "Muy bonita: harina, agua, sal y levadura. Pero los bolillos no salen del celular... Pues a amasar.",
+   "La receta dice: veinte minutos a doscientos grados. Pero mi horno es de mil novecientos setenta, y calienta como volcán.",
+   "Al cuarto de hora, la nariz me dijo: ¡ya! Los saqué, y estaban perfectos. Si le hago caso a la receta, se queman.",
+   "Le mandé una foto: ¿ya están? Y me dijo: se ven doraditos, pero no puedo saber cómo están por dentro. ¡Qué honesta!",
+   "Y luego me dice: dale un golpecito abajo; si suena hueco, ya está. ¡Órale! Ese truco me lo enseñó mi abuelo.",
+   "¿Y cómo lo sabe, si nunca ha tocado un pan? Porque lo leyó: miles de panaderos lo escribieron antes.",
+   "La maquinita aprendió de lo que la gente escribe. Pero no tiene nariz, ni manos, ni sabe cómo calienta mi horno.",
+   "¿Que si la IA puede hacer un pan? No, mijo. Te da la receta y hasta los trucos... pero el pan lo hornean tus manos."
+  ]
  }
 }

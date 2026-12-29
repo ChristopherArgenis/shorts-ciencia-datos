@@ -6,7 +6,7 @@ import React from "react";
 // gesto, apertura de la boca (sincronía con la voz), parpadeo, mirada y pose de los brazos.
 
 export type Gesto = "feliz" | "curioso" | "sorprendido" | "risa" | "preocupado" | "enojado" | "duda" | "orgulloso" | "asustado";
-export type Pose = "abiertos" | "celular" | "rodillo" | "saluda" | "pensando" | "jarras" | "cabeza" | "senala" | "charola" | "telefono" | "libro";
+export type Pose = "abiertos" | "celular" | "rodillo" | "saluda" | "pensando" | "jarras" | "cabeza" | "senala" | "charola" | "telefono" | "libro" | "bolillos" | "toca";
 
 const TINTA = "#1d1510";
 const PIEL = "#f4c39a";
@@ -30,6 +30,18 @@ const Tubo: React.FC<{ d: string; color: string; ancho: number }> = ({ d, color,
 );
 
 /** Mano de caricatura (cuatro dedos) centrada en (x, y), girada `giro` grados; espejo = mano izquierda. */
+/** Bolillo: pan alargado y dorado con su greña al centro. */
+const Bolillo: React.FC<{ x: number; y: number; giro?: number; escala?: number; volteado?: boolean }> = ({ x, y, giro = 0, escala = 1, volteado }) => (
+  <g transform={`translate(${x} ${y}) rotate(${giro}) scale(${escala})`}>
+    <path d="M-46 6 C-46 -22 -20 -26 0 -24 C20 -26 46 -22 46 6 C46 22 -46 22 -46 6 Z" fill={volteado ? "#c47a2c" : "#d9902f"} stroke={TINTA} strokeWidth={5} strokeLinejoin="round" />
+    {volteado ? (
+      <path d="M-30 10 Q0 18 30 10" fill="none" stroke="#9c5a1c" strokeWidth={4} strokeLinecap="round" />
+    ) : (
+      <path d="M-30 -6 Q0 -22 30 -6" fill="none" stroke="#f6d38f" strokeWidth={7} strokeLinecap="round" />
+    )}
+  </g>
+);
+
 const Mano: React.FC<{ x: number; y: number; giro?: number; espejo?: boolean; puno?: boolean }> = ({ x, y, giro = 0, espejo, puno }) => (
   <g transform={`translate(${x} ${y}) rotate(${giro}) scale(${espejo ? -1 : 1} 1)`}>
     {puno ? (
@@ -250,6 +262,36 @@ const Brazos: React.FC<{ pose: Pose; t: number; delante: boolean }> = ({ pose, t
           <path d="M-8 -6 L-8 -70" stroke={PIEL} strokeWidth={22} strokeLinecap="round" />
           <path d="M-30 -18 C-34 -40 30 -42 32 -16 C40 10 20 32 -4 30 C-26 30 -34 8 -30 -18 Z" fill={PIEL} {...trazo} />
         </g>
+      </g>
+    );
+  }
+  if (pose === "bolillos") {
+    // charola con bolillos recién horneados frente al pecho
+    if (!delante) return null;
+    return (
+      <g>
+        <Tubo d="M186 560 Q150 650 170 690" color={FILIPINA} ancho={46} />
+        <Tubo d="M414 560 Q450 650 430 690" color={FILIPINA} ancho={46} />
+        {[0, 1, 2, 3, 4].map((k) => (
+          <Bolillo key={k} x={130 + k * 85} y={662 - (k % 2) * 8} giro={k % 2 ? -8 : 8} />
+        ))}
+        <rect x={84} y={680} width={432} height={26} rx={10} fill="#adb5bd" {...trazo} />
+        <Mano x={150} y={700} giro={80} espejo puno />
+        <Mano x={450} y={700} giro={-80} puno />
+      </g>
+    );
+  }
+  if (pose === "toca") {
+    // sostiene un bolillo boca abajo y le da golpecitos con los nudillos para oír si suena hueco
+    if (!delante) return null;
+    const golpe = Math.abs(Math.sin(t * 9)) * 26;
+    return (
+      <g>
+        <Tubo d="M186 560 Q150 640 230 640" color={FILIPINA} ancho={46} />
+        <Bolillo x={290} y={610} giro={-12} escala={1.5} volteado />
+        <Mano x={236} y={640} giro={60} espejo puno />
+        <Tubo d={`M414 560 Q470 640 ${400 + golpe * 0.4} ${560 + golpe}`} color={FILIPINA} ancho={46} />
+        <Mano x={392 + golpe * 0.4} y={566 + golpe} giro={-120} puno />
       </g>
     );
   }

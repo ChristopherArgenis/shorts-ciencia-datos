@@ -34,6 +34,19 @@ export const ConchaPan: React.FC<{ x: number; y: number; w?: number; tostado?: n
   );
 };
 
+/** Bolillo visto de lado: pan alargado con la greña al centro. `tostado` 0 = dorado, 1 = carbón. */
+export const BolilloPan: React.FC<{ x: number; y: number; w?: number; tostado?: number }> = ({ x, y, w = 120, tostado = 0 }) => {
+  const k = Math.max(0, Math.min(1, tostado));
+  const mezcla = (a: [number, number, number], b: [number, number, number]) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(",")})`;
+  const h = w * 0.42;
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path d={`M${-w / 2} ${h * 0.2} C${-w / 2} ${-h * 0.6} ${-w * 0.2} ${-h * 0.7} 0 ${-h * 0.66} C${w * 0.2} ${-h * 0.7} ${w / 2} ${-h * 0.6} ${w / 2} ${h * 0.2} C${w / 2} ${h * 0.55} ${-w / 2} ${h * 0.55} ${-w / 2} ${h * 0.2} Z`} fill={mezcla([217, 144, 47], [38, 26, 20])} {...trazo} />
+      <path d={`M${-w * 0.32} ${-h * 0.1} Q0 ${-h * 0.55} ${w * 0.32} ${-h * 0.1}`} fill="none" stroke={mezcla([246, 211, 143], [25, 18, 14])} strokeWidth={8} strokeLinecap="round" />
+    </g>
+  );
+};
+
 /** Concha de mar (vieira) para la respuesta equivocada. */
 export const ConchaMar: React.FC<{ x: number; y: number; w?: number }> = ({ x, y, w = 120 }) => (
   <g transform={`translate(${x} ${y}) scale(${w / 120})`}>
