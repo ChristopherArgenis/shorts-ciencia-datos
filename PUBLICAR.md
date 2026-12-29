@@ -1243,3 +1243,22 @@ Duración: 79.4 s (pregunta en los primeros 5 s; giros en 10 s, 17 s, 24 s, 33 s
 > ¿Puede ChatGPT, Gemini o Claude hornear un pan? Don Ernesto le pide a la IA cien bolillos y le contesta… con una receta. Su horno de 1970 calienta como volcán y la receta los habría quemado: la nariz de un panadero avisa antes.
 > La IA sabe hasta el truco del golpecito porque lo leyó: aprendió de lo que la gente escribe, pero no huele, no toca y no conoce tu horno. Te da la receta y los trucos; el pan lo hacen tus manos. Don Ernesto aprende IA #3. Recreación animada.
 **#:** #inteligenciaartificial #chatgpt #panaderia #ia #shorts
+
+## Mitos de la IA 5: La IA entiende lo que dice (Three.js + Cinematic, voz VoxCPM2)
+**Título:** 5 kiwis chiquitos hicieron fallar a la IA
+**Miniatura:** `MiniMit5-Kiwis` → "¿190 O 185?" (sin número de serie; "Mito #5" solo va dentro del video)
+**Horario sugerido:** martes o jueves 14:00 (hora de México). En Studio, poner Mitos #4 como "Video relacionado".
+**Imagen:** Three.js con `LienzoCine` y lente nítida: una caja de kiwis (algunos partidos) con cinco chiquitos marcados en rojo; un
+examen que cambia "manzanas" por "peras" y pasa de 10 a 5; fichas "pero 5 se cayeron → −5", "pero 5 se comieron → −5",
+"pero 5 eran chiquitos → −5 ✗" (ejemplo simplificado); el celular con el problema real traducido y la respuesta 185; barras de
+aciertos que caen.
+**Dato verificado:** GSM-Symbolic (Mirzadeh et al., Apple, octubre de 2024; ICLR 2025). Al agregar a problemas de primaria una frase
+que parece importante pero no cambia la respuesta, el rendimiento cayó hasta 65 % en todos los modelos probados. Ejemplo del estudio:
+Oliver junta 44 kiwis el viernes, 58 el sábado y el domingo el doble que el viernes, "pero cinco eran un poco más chicos": la
+respuesta es 190 y varios modelos restaron los cinco (185).
+**Voz:** VoxCPM2 local y gratuito (voz "C", semilla 7), una toma de 25.6 s, 0 créditos (ver `scripts/voz-elevenlabs.json`).
+**Descripción:**
+> ¿La IA entiende lo que dice? Si le cuentas que cinco de 190 kiwis eran chiquitos, responde que hay 185. No razona como tú: reconoce patrones, y "pero cinco…" casi siempre significa restar.
+> En 2024, investigadores de Apple agregaron frases que no importaban a problemas de primaria y los aciertos de los modelos cayeron hasta 65 %. Mitos de la IA #5. Animación 3D.
+> Fuente: Mirzadeh et al., "GSM-Symbolic: Understanding the Limitations of Mathematical Reasoning in Large Language Models" (Apple, 2024).
+**#:** #inteligenciaartificial #chatgpt #ia #matematicas #shorts
