@@ -55,7 +55,7 @@ const texto = (g: CanvasRenderingContext2D, t: string, x: number, y: number, siz
 
 /* ================= Ficha 3D con texto ================= */
 
-const Ficha: React.FC<{ t: string; color: string; tinta?: string; ancho?: number; alto?: number; pos?: [number, number, number]; escala?: number; giro?: number; mono?: boolean }> = ({
+export const Ficha: React.FC<{ t: string; color: string; tinta?: string; ancho?: number; alto?: number; pos?: [number, number, number]; escala?: number; giro?: number; mono?: boolean }> = ({
   t,
   color,
   tinta = TINTA,
@@ -94,7 +94,7 @@ const Ficha: React.FC<{ t: string; color: string; tinta?: string; ancho?: number
 
 /* ================= 1 · El chat: lo corriges hoy, mañana repite ================= */
 
-type Globo = { yo?: boolean; lineas: string[]; color?: string };
+export type Globo = { yo?: boolean; lineas: string[]; color?: string };
 
 const dibujaChat = (titulo: string, globos: Globo[]) => (g: CanvasRenderingContext2D) => {
   const W = 540;
@@ -142,7 +142,7 @@ const MANANA: Globo[] = [
   { lineas: ["Sídney."], color: ROJO },
 ];
 
-const formaCelular = (W: number, H: number) => {
+export const formaCelular = (W: number, H: number) => {
   const r = 0.14;
   const sh = new THREE.Shape();
   sh.moveTo(-W / 2 + r, -H / 2);
@@ -159,7 +159,7 @@ const formaCelular = (W: number, H: number) => {
   return g;
 };
 
-const Pantalla: React.FC<{ titulo: string; globos: Globo[]; W: number; H: number }> = ({ titulo, globos, W, H }) => {
+export const Pantalla: React.FC<{ titulo: string; globos: Globo[]; W: number; H: number }> = ({ titulo, globos, W, H }) => {
   const tex = useTexLetras(540, 1100, dibujaChat(titulo, globos));
   return (
     <mesh position={[0, 0, 0.068]}>

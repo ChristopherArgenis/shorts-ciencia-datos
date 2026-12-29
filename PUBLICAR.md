@@ -1208,3 +1208,20 @@ Duración: 84.9 s (pregunta en los primeros 5 s; giros en 13 s, 22 s, 38 s, 51 s
 > ¿Le puedes creer todo a ChatGPT, Gemini o Claude? Don Ernesto le pregunta a la IA quién inventó la concha y le responde con nombre, fecha y hasta un libro… que no existe. Eso es una alucinación: cuando la IA no sabe, inventa algo que suena bien.
 > Su regla de panadero: "si es cierto, enséñame de dónde lo sacaste". Úsala, pero pídele la fuente y revísala tú. (¿Y la concha? Nadie sabe quién la inventó: se cree que viene del brioche francés.) Don Ernesto aprende IA #2. Recreación animada.
 **#:** #inteligenciaartificial #chatgpt #panaderia #ia #shorts
+
+## Mitos de la IA 4: Si la IA lo dice muy segura, es verdad (Three.js + Cinematic, voz VoxCPM2)
+**Título:** La IA le dijo que sí… y le costó 5,000 dólares
+**Miniatura:** `MiniMit4-Abogado` → "MUY SEGURA / INVENTÓ" (sin número de serie; "Mito #4" solo va dentro del video)
+**Horario sugerido:** martes o jueves 14:00 (hora de México). En Studio, poner Mitos #3 o Don Ernesto #2 como "Video relacionado".
+**Imagen:** Three.js con `LienzoCine` y lente nítida: el chat del abogado ("¿Varghese es un caso real?" → "Sí" → sello ERA FALSO);
+un GPS muy tranquilo que manda un coche al lago; fichas con su probabilidad que arman la cita falsa "Varghese v. China Southern
+Airlines (2019)" (porcentajes: ejemplo simplificado); seis expedientes sellados "NO EXISTE"; el mazo del juez y "$5,000".
+**Dato verificado:** Mata contra Avianca (Nueva York). El abogado Steven Schwartz citó seis casos inventados por ChatGPT; antes de
+presentarlos le preguntó si eran reales y le dijo que sí. El 22 de junio de 2023 el juez P. Kevin Castel multó con 5,000 dólares
+a los dos abogados y a su despacho.
+**Voz:** VoxCPM2 local y gratuito (voz "C", semilla 7), una toma de 25.1 s, 0 créditos (ver `scripts/voz-elevenlabs.json`).
+**Descripción:**
+> ¿Si ChatGPT lo dice muy seguro, es verdad? En 2023 un abogado de Nueva York le preguntó a la IA si sus casos eran reales, le dijo que sí… y los seis eran inventados. Eso es una alucinación: la IA arma la respuesta más probable, aunque no exista.
+> Al abogado y a su despacho les pusieron una multa de 5,000 dólares (caso Mata contra Avianca). Sonar seguro no es saber: pide la fuente y revísala. Mitos de la IA #4. Animación 3D.
+> Fuentes: CBS News y Bloomberg Law (22 de junio de 2023); Engadget (mayo de 2023).
+**#:** #inteligenciaartificial #chatgpt #ia #abogados #shorts

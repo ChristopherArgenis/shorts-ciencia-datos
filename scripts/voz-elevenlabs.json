@@ -409,5 +409,24 @@
    23.902
   ],
   "texto": "La inteligencia artificial no aprende de ti: la corriges hoy, y mañana repite el error. Es como un libro impreso: rayas tu copia, pero la imprenta sigue sacando el original. Se llama entrenamiento: el modelo aprende una vez, y se congela; en tu chat, solo relee la plática. En dos mil dieciséis, Máicrosoft lanzó Téi, un robot de Tuíter que sí aprendía de cada mensaje. Le enseñaron insultos, y lo apagaron en dieciséis horas. Así que, aunque te diga: gracias por corregirme,"
+ },
+ "mit4": {
+  "motor": "VoxCPM2 local (openbmb/VoxCPM2, Apache-2.0), CPU",
+  "voz": "C · diseñada: Young Mexican man, bright and energetic YouTube science narrator, fast lively pace, clear diction",
+  "semilla": 7,
+  "cfg": 2.0,
+  "pasos": 10,
+  "tomas": 1,
+  "creditos": 0,
+  "tempo": 1.0,
+  "cortes_s": [
+   0.0,
+   5.253,
+   10.27,
+   15.927,
+   20.204,
+   22.867
+  ],
+  "texto": "Un abogado le preguntó a la inteligencia artificial si sus casos eran reales, y le dijo: sí. Es como un GPS que, muy tranquilo, te manda a un lago. Sonar seguro no es saber. Se llama alucinación: la inteligencia artificial arma la respuesta más probable, aunque sea inventada. En dos mil veintitrés, ese abogado presentó seis juicios que no existían. Y les pusieron una multa de cinco mil dólares. Y lo peor es que, antes de presentarlos,"
  }
 }
