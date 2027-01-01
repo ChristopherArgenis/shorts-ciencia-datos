@@ -1262,3 +1262,45 @@ respuesta es 190 y varios modelos restaron los cinco (185).
 > En 2024, investigadores de Apple agregaron frases que no importaban a problemas de primaria y los aciertos de los modelos cayeron hasta 65 %. Mitos de la IA #5. Animación 3D.
 > Fuente: Mirzadeh et al., "GSM-Symbolic: Understanding the Limitations of Mathematical Reasoning in Large Language Models" (Apple, 2024).
 **#:** #inteligenciaartificial #chatgpt #ia #matematicas #shorts
+
+## Don Ernesto 4: ¿Puede la IA imitar la voz de tu nieto? (2D de caricatura, voz VoxCPM2)
+**Título:** ¿Puede la IA imitar la voz de tu nieto? | Don Ernesto #4
+**Miniatura:** `MiniErn4-Telefono` → "¿ES ÉL?" (Don Ernesto desconfiado con el teléfono y la cara de Beto mitad robot; sin logotipos)
+**Horario sugerido:** sábado 12:00 (hora de México). En Studio, poner Don Ernesto #3 como "Video relacionado".
+**Imagen:** mismo estilo que el #3 (cámara 2D, gestos que cambian por frase) con horno al amanecer (tono azul), mostrador, cocina y
+calle, más cuatro pantallas en primer plano: la llamada de "Número desconocido" con la onda de la voz, el chat con la IA, el video
+que sube Beto con su abuelo (ahí está su voz) y el cuarto de Beto dormido. Personaje nuevo: Beto, el nieto (`src/kit/personajes/Beto.tsx`).
+**Historia:** a las 6 a.m. "Beto" llama llorando: chocó el carro y necesita dinero. Es su voz, pero Beto no tiene carro y a esa hora
+duerme. La IA le confirma que con unos segundos de grabación se puede imitar una voz. Vuelven a llamar pidiendo 5,000 pesos; Don
+Ernesto pregunta "¿qué pan te guardo siempre?" y cuelgan. Le marca a Beto al número de siempre: estaba dormido. Era una IA.
+**Datos verificados:** FTC, alerta del 20 de marzo de 2023 (llamadas de "familiares en apuros" con voces clonadas; consejo: llamar
+al número que ya conoces). McAfee, "Beware the Artificial Impostor" (mayo de 2023): en una prueba, 3 segundos de audio bastaron para
+un clon con 85 % de parecido. Las voces de Beto y del impostor son la misma voz sintética (VoxCPM2), nunca la de una persona real.
+**Voz:** VoxCPM2 local y gratuito: Don Ernesto (semilla 7) y Beto (voz diseñada con texto, filtro de teléfono), una toma por frase,
+72.4 s de voz, 0 créditos. Duración: 77.9 s (pregunta en el cuadro 0; giros en 6 s, 14 s, 28 s, 37 s, 44 s, 52 s y 57 s; respuesta en los últimos 17 s).
+**Descripción:**
+> ¿Puede la IA imitar la voz de tu nieto? A Don Ernesto le llamó "Beto" a las seis de la mañana pidiendo dinero… con su voz idéntica. Con unos segundos de grabación, hay programas que copian la voz de cualquiera.
+> Su truco de panadero: hacer una pregunta que solo su nieto sabe, colgar y marcarle al número de siempre. Pónganse una palabra secreta en familia. Don Ernesto aprende IA #4. Recreación animada.
+> Fuentes: FTC (alerta del 20 de marzo de 2023); McAfee, "Beware the Artificial Impostor" (2023).
+**#:** #inteligenciaartificial #estafas #fraude #ia #shorts
+
+## Don Ernesto 5: ¿Le contarías tu receta secreta a la IA? (2D de caricatura, voz VoxCPM2)
+**Título:** ¿Le contarías tu receta secreta a la IA? | Don Ernesto #5
+**Miniatura:** `MiniErn5-Secreto` → "¿SE LO DIGO?" (Don Ernesto con el celular y el cuaderno "RECETA SECRETA" con candado; sin logotipos)
+**Horario sugerido:** sábado 12:00 (hora de México). En Studio, poner Don Ernesto #4 como "Video relacionado".
+**Imagen:** mostrador, cocina, calle (el chisme del compadre Chuy con globos "psst…"), biblioteca y horno, más el chat con el
+borrador de la receta (el ingrediente secreto tachado con tinta y el botón "Enviar" que no aprieta), la recreación de la noticia de
+2023 con el sello "PROHIBIDO" y el aviso de privacidad de Gemini traducido.
+**Historia:** está por mandarle a la IA la receta de sus conchas con el ingrediente de su abuela. Se acuerda del compadre chismoso y
+primero pregunta quién lee lo que escribe: las pláticas se pueden usar para mejorar el sistema y a veces las revisan personas. Lo
+de Samsung y el aviso de Google lo confirman. Borra el secreto, pregunta solo su duda y recibe buenos consejos.
+**Datos verificados:** Bloomberg, 2 de mayo de 2023: Samsung prohibió a su personal usar ChatGPT y otras IA después de que unos
+ingenieros subieran código interno. Aviso de privacidad de las apps de Gemini: "no ingreses información confidencial que no quieras
+que vea un revisor"; algunas pláticas las revisan personas.
+**Voz:** VoxCPM2 local y gratuito, la voz de Don Ernesto (semilla 7), una toma por frase con los silencios internos acortados,
+80.3 s de voz, 0 créditos. Duración: 83.9 s (pregunta en el cuadro 0; giros en 17 s, 31 s, 36 s, 43 s, 51 s y 58 s; respuesta en los últimos 20 s).
+**Descripción:**
+> ¿Le contarías tu receta secreta a ChatGPT, Gemini o Claude? Don Ernesto casi le manda a la IA la receta de sus conchas… hasta que le preguntó quién lee lo que le escribe: tus pláticas pueden servir para mejorar el sistema y a veces las revisan personas.
+> En 2023 Samsung prohibió estas herramientas después de que sus ingenieros pegaran código secreto en el chat. Regla de panadero: tus dudas, sí; tus secretos, no (ni recetas, ni contraseñas, ni datos del banco). Don Ernesto aprende IA #5. Recreación animada.
+> Fuentes: Bloomberg (2 de mayo de 2023); aviso de privacidad de las apps de Gemini (Google).
+**#:** #inteligenciaartificial #chatgpt #privacidad #ia #shorts

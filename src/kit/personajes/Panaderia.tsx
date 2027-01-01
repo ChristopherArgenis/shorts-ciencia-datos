@@ -58,6 +58,18 @@ export const ConchaMar: React.FC<{ x: number; y: number; w?: number }> = ({ x, y
   </g>
 );
 
+/** Oreja (palmera de hojaldre): dos espirales doradas en forma de corazón. */
+export const OrejaPan: React.FC<{ x: number; y: number; w?: number }> = ({ x, y, w = 120 }) => (
+  <g transform={`translate(${x} ${y}) scale(${w / 120})`}>
+    <path d="M0 40 C-20 30 -62 10 -60 -18 C-58 -44 -24 -50 -6 -30 L0 -20 L6 -30 C24 -50 58 -44 60 -18 C62 10 20 30 0 40 Z" fill="#e0a050" {...trazo} />
+    {[1, -1].map((s) => (
+      <path key={s} transform={`scale(${s} 1)`} d="M-4 -16 C-14 -34 -44 -34 -46 -14 C-48 4 -24 10 -18 -6 C-14 -16 -26 -22 -30 -12" fill="none" stroke="#9c5a1f" strokeWidth={5} strokeLinecap="round" />
+    ))}
+    <ellipse cx={-30} cy={-24} rx={6} ry={3} fill="#fff3bf" opacity={0.8} />
+    <ellipse cx={26} cy={-28} rx={5} ry={3} fill="#fff3bf" opacity={0.8} />
+  </g>
+);
+
 /** Horno de ladrillo con boca de arco; `brasa` 0–1 sube el brillo; `humo` 0–1 dibuja humo negro saliendo. */
 export const Horno: React.FC<{ x: number; y: number; w?: number; brasa?: number; humo?: number; t?: number; children?: React.ReactNode }> = ({
   x,

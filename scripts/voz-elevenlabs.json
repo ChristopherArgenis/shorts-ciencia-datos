@@ -487,5 +487,50 @@
    23.53
   ],
   "texto": "Para la inteligencia artificial, cinco kiwis chiquitos no cuentan: de ciento noventa kiwis, dice que hay ciento ochenta y cinco. Es como el alumno que memorizó el examen: le cambias una palabra, y se pierde. Se llama reconocer patrones: vio miles de problemas donde pero cinco significa restar, y resta. En dos mil veinticuatro, Ápol agregó frases que no importaban a problemas de primaria. Y los aciertos cayeron hasta sesenta y cinco por ciento. Y así, aunque estén igual de ricos,"
+ },
+ "ern4": {
+  "motor": "VoxCPM2 local",
+  "voz": "Elderly Mexican man in his seventies, warm friendly grandfather, slightly raspy voice, cheerful, relaxed pace",
+  "semilla": 7,
+  "cfg": 2.0,
+  "pasos": 10,
+  "nota": "una toma por frase (q1–q12), silencios recortados; q2, q7 y q10 con la voz sintética de Beto (misma voz para el impostor y el Beto real) y filtro de teléfono; boca por RMS en src/datos/ern4.json",
+  "frases": [
+   "¡Me habló mi nieto a las seis de la mañana, bien asustado! ¿Pero de veras era él... o era la IA?",
+   "¡Abuelo, soy yo, Beto! Choqué el carro y necesito dinero, ¡ya! No le digas a mi mamá.",
+   "Era su voz, idéntica. Pero mi Beto no tiene carro... y a las seis de la mañana, ese muchacho está bien dormido.",
+   "Le dije: ahorita te marco, mijo. Colgué, y le pregunté a la maquinita: ¿se puede copiar la voz de alguien?",
+   "Y me contestó: sí. Con unos cuantos segundos de grabación, hay programas que imitan la voz de cualquiera.",
+   "¿Unos segundos? ¡Si mi Beto sube videos conmigo, haciendo conchas! Ahí está su voz, para quien la quiera.",
+   "¡Abuelo, contesta! ¡Deposítame cinco mil pesos, es urgente!",
+   "Y le hice una pregunta de panadero: a ver, mijo, ¿qué pan te guardo siempre? Se quedó callado... y colgó.",
+   "Entonces le marqué a mi Beto, al número de siempre.",
+   "¿Bueno? Abuelo, estaba dormido... ¿qué pasó?",
+   "¿Que si era mi nieto o una IA? Era una IA, mijo. Imitó su voz, pero no sabía que le guardo sus orejas.",
+   "Si te pasa, cuelga y márcale tú al número de siempre. Y pónganse una palabra secreta, como nosotros: orejitas."
+  ],
+  "voz_beto": "Young Mexican man, about twenty years old, talking on the phone, emotional and fast",
+  "quien": "EBEEEEBEEBEE"
+ },
+ "ern5": {
+  "motor": "VoxCPM2 local",
+  "voz": "Elderly Mexican man in his seventies, warm friendly grandfather, slightly raspy voice, cheerful, relaxed pace",
+  "semilla": 7,
+  "cfg": 2.0,
+  "pasos": 10,
+  "nota": "una toma por frase (q1–q11), silencios internos acortados a 0.25 s para no pasar de 85 s; boca por RMS en src/datos/ern5.json",
+  "frases": [
+   "Cincuenta años guardando la receta secreta de mis conchas... ¡y hoy casi se la cuento a la maquinita! ¿Le puedes contar tus secretos a la IA?",
+   "Quería que me ayudara a hacerlas más esponjosas. Ya tenía todo escrito, hasta el ingrediente secreto de mi abuela.",
+   "Pero antes de mandarlo, me acordé de mi compadre Chuy: le cuentas algo, y al rato lo sabe toda la colonia.",
+   "Así que primero le pregunté: oye, ¿quién lee lo que te escribo?",
+   "Y me contestó: tus pláticas se pueden usar para mejorar el sistema, y a veces las revisan personas. ¡Ándale!",
+   "Luego leí que en dos mil veintitrés, unos ingenieros de Sámsung pegaron código secreto de su empresa en el chat... y la empresa prohibió usarlo.",
+   "Y la IA de Gúgol lo avisa en sus reglas: no escribas nada confidencial que no quieras que lea un revisor.",
+   "Entonces hice como con mi compadre: le pedí ayuda, pero sin contarle el secreto.",
+   "¿Cómo hago unas conchas más esponjosas? Y me dijo: más reposo, y la masa un poquito más húmeda. ¡Y no le conté nada!",
+   "¿Que si le puedes contar tus secretos a la IA? Tus dudas, sí. Tus secretos, no: ni recetas, ni contraseñas, ni datos del banco.",
+   "Pídele ayuda como a un desconocido muy listo: cuéntale el problema, no el secreto. Y la receta de mis conchas... ¡esa se queda aquí!"
+  ]
  }
 }
