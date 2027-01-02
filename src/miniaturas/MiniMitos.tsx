@@ -5,6 +5,7 @@ import { LienzoErres } from "../shorts/mitos/Fresa";
 import { LienzoHielo } from "../shorts/mitos/Congelada";
 import { LienzoExpedientes } from "../shorts/mitos/Abogado";
 import { LienzoKiwis } from "../shorts/mitos/Kiwis";
+import { LienzoSesgo } from "../shorts/mitos/Sesgo";
 
 // Miniaturas de la serie "Mitos de la IA" (sin número: el número solo va dentro del video).
 
@@ -84,6 +85,22 @@ export const MiniMit5: React.FC = () => (
     lineas={[
       { t: "¿190", color: "#14110f", size: 190, franja: "#ffd43b", giro: -4 },
       { t: "O 185?", color: "#ff6b6b", size: 190, giro: -3 },
+    ]}
+  />
+);
+
+export const MiniMit6: React.FC = () => (
+  <Poster
+    acento="#c2552d"
+    arriba={230}
+    fondo={
+      <div style={{ position: "absolute", inset: 0, transform: "translateY(230px)" }}>
+        <LienzoSesgo />
+      </div>
+    }
+    lineas={[
+      { t: "¿POR SER", color: "#14110f", size: 170, franja: "#ffd43b", giro: -4 },
+      { t: "MUJER?", color: "#ff6b6b", size: 200, giro: -3 },
     ]}
   />
 );

@@ -1304,3 +1304,22 @@ que vea un revisor"; algunas pláticas las revisan personas.
 > En 2023 Samsung prohibió estas herramientas después de que sus ingenieros pegaran código secreto en el chat. Regla de panadero: tus dudas, sí; tus secretos, no (ni recetas, ni contraseñas, ni datos del banco). Don Ernesto aprende IA #5. Recreación animada.
 > Fuentes: Bloomberg (2 de mayo de 2023); aviso de privacidad de las apps de Gemini (Google).
 **#:** #inteligenciaartificial #chatgpt #privacidad #ia #shorts
+
+## Mitos de la IA 6: Una máquina no tiene prejuicios (Three.js + Cinematic, voz VoxCPM2)
+**Título:** La IA de Amazon que descartaba a las mujeres
+**Miniatura:** `MiniMit6-Sesgo` → "¿POR SER MUJER?" (sin número de serie; "Mito #6" solo va dentro del video; sin logotipos)
+**Horario sugerido:** martes o jueves 14:00 (hora de México). En Studio, poner Mitos #5 como "Video relacionado".
+**Imagen:** Three.js con `LienzoCine` y lente nítida: un currículum en el escritorio ("Club de robótica de mujeres") que recibe el
+sello "PENALIZADO"; el dibujo de un niño que le pone bigote al doctor; una balanza con nueve cubos azules contra uno naranja
+(ejemplo simplificado); diez pilas de currículums casi todas azules; "Capitana del club de ajedrez femenil" tachada y el sello
+"ABANDONADA". Cierre en bucle: "Y así, sin que nadie se lo pidiera," → "La inteligencia artificial de Amazon…".
+**Dato verificado:** Reuters (Jeffrey Dastin, 10 de octubre de 2018). Desde 2014 Amazon probó un sistema para calificar currículums
+que aprendió de los que recibió en 10 años, casi todos de hombres; penalizaba los que decían "women's" (como "women's chess club
+captain") y a egresadas de dos universidades solo para mujeres. Amazon abandonó el proyecto y dice que sus reclutadores nunca lo
+usaron para evaluar candidatos. El nombre "Ana López" y la proporción de las pilas son ilustrativos.
+**Voz:** VoxCPM2 local y gratuito (voz "C", semilla 7), una toma de 25.8 s, 0 créditos (ver `scripts/voz-elevenlabs.json`).
+**Descripción:**
+> ¿Una máquina no tiene prejuicios? La IA que Amazon probó para contratar gente le bajaba puntos a los currículums que decían "de mujeres", como "capitana del club de ajedrez femenil". Nadie se lo pidió: la IA copia los patrones de sus datos, y aprendió de 10 años de currículums, casi todos de hombres.
+> Eso se llama sesgo, y por eso Amazon abandonó el proyecto. Mitos de la IA #6. Animación 3D; currículum de ejemplo.
+> Fuente: Reuters, "Amazon scraps secret AI recruiting tool that showed bias against women" (10 de octubre de 2018).
+**#:** #inteligenciaartificial #sesgo #ia #cienciadedatos #shorts

@@ -532,5 +532,25 @@
    "¿Que si le puedes contar tus secretos a la IA? Tus dudas, sí. Tus secretos, no: ni recetas, ni contraseñas, ni datos del banco.",
    "Pídele ayuda como a un desconocido muy listo: cuéntale el problema, no el secreto. Y la receta de mis conchas... ¡esa se queda aquí!"
   ]
+ },
+ "mit6": {
+  "motor": "VoxCPM2 local (openbmb/VoxCPM2, Apache-2.0), CPU",
+  "voz": "C · diseñada: Young Mexican man, bright and energetic YouTube science narrator, fast lively pace, clear diction",
+  "semilla": 7,
+  "cfg": 2.0,
+  "pasos": 10,
+  "tomas": 1,
+  "creditos": 0,
+  "tempo": 1.0,
+  "cortes_s": [
+   0.0,
+   5.553,
+   9.804,
+   14.451,
+   18.481,
+   22.936,
+   25.76
+  ],
+  "texto": "La inteligencia artificial de Ámazon para contratar gente le bajaba puntos a todo currículum que dijera: de mujeres. Es como un niño que solo vio doctores hombres: dibuja uno, y le pone bigote. Se llama sesgo: la IA no opina, copia los patrones de sus datos. Aprendió de diez años de currículums, y casi todos eran de hombres. Castigaba hasta: capitana del club de ajedrez femenil. Y Ámazon la abandonó. Y así, sin que nadie se lo pidiera,"
  }
 }

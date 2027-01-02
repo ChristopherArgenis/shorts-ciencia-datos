@@ -10,13 +10,14 @@ import { EncuestaCorto, TOTAL_ERR5 } from "./shorts/errores/Encuesta";
 import { EncuestaCineCorto, TOTAL_ERR5_CINE } from "./shorts/errores/EncuestaCine";
 import { HojaDonErnesto, HojaGestos } from "./kit/personajes/HojaDonErnesto";
 import { SiguientePalabraCorto, TOTAL_MIT1 } from "./shorts/mitos/SiguientePalabra";
-import { MiniMit1, MiniMit2, MiniMit3, MiniMit4, MiniMit5 } from "./miniaturas/MiniMitos";
+import { MiniMit1, MiniMit2, MiniMit3, MiniMit4, MiniMit5, MiniMit6 } from "./miniaturas/MiniMitos";
 import { ConchasCorto, TOTAL_ERN1 } from "./shorts/ernesto/Conchas";
 import { MiniErn1, MiniErn2, MiniErn3, MiniErn4, MiniErn5 } from "./miniaturas/MiniErnesto";
 import { FresaCorto, TOTAL_MIT2 } from "./shorts/mitos/Fresa";
 import { CongeladaCorto, TOTAL_MIT3 } from "./shorts/mitos/Congelada";
 import { AbogadoCorto, TOTAL_MIT4 } from "./shorts/mitos/Abogado";
 import { KiwisCorto, TOTAL_MIT5 } from "./shorts/mitos/Kiwis";
+import { SesgoCorto, TOTAL_MIT6 } from "./shorts/mitos/Sesgo";
 import { ConchasV2Corto, TOTAL_ERN1V2 } from "./shorts/ernesto/ConchasV2";
 import { InventaCorto, TOTAL_ERN2 } from "./shorts/ernesto/Inventa";
 import { HornoCorto, TOTAL_ERN3 } from "./shorts/ernesto/Horno";
@@ -1209,6 +1210,14 @@ export const RemotionRoot: React.FC = () => {
           height={1920}
         />
         <Composition
+          id="Mitos6-Sesgo"
+          component={SesgoCorto}
+          durationInFrames={TOTAL_MIT6}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
           id="Mitos5-Kiwis"
           component={KiwisCorto}
           durationInFrames={TOTAL_MIT5}
@@ -1897,6 +1906,7 @@ export const RemotionRoot: React.FC = () => {
         <Still id="MiniMit3-Congelada" component={MiniMit3} width={1080} height={1920} />
         <Still id="MiniMit4-Abogado" component={MiniMit4} width={1080} height={1920} />
         <Still id="MiniMit5-Kiwis" component={MiniMit5} width={1080} height={1920} />
+        <Still id="MiniMit6-Sesgo" component={MiniMit6} width={1080} height={1920} />
         <Still id="MiniErn1-Conchas" component={MiniErn1} width={1080} height={1920} />
         <Still id="MiniErn2-Inventa" component={MiniErn2} width={1080} height={1920} />
         <Still id="MiniErn3-Horno" component={MiniErn3} width={1080} height={1920} />
