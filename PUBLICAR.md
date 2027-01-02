@@ -1310,8 +1310,9 @@ que vea un revisor"; algunas pláticas las revisan personas.
 **Miniatura:** `MiniMit6-Sesgo` → "¿POR SER MUJER?" (sin número de serie; "Mito #6" solo va dentro del video; sin logotipos)
 **Horario sugerido:** martes o jueves 14:00 (hora de México). En Studio, poner Mitos #5 como "Video relacionado".
 **Imagen:** Three.js con `LienzoCine` y lente nítida: un currículum en el escritorio ("Club de robótica de mujeres") que recibe el
-sello "PENALIZADO"; el dibujo de un niño que le pone bigote al doctor; una balanza con nueve cubos azules contra uno naranja
-(ejemplo simplificado); diez pilas de currículums casi todas azules; "Capitana del club de ajedrez femenil" tachada y el sello
+sello "PENALIZADO" (el sello entra, estampa y se va; su cara mide lo mismo que la marca); el dibujo de un niño que le pone bigote al
+doctor; una balanza escolar que empieza inclinada hacia el único cubo naranja y, al caer uno por uno nueve cubos azules (gravedad
+y rebote), oscila y se va del lado azul (ejemplo simplificado); diez pilas de currículums casi todas azules; "Capitana del club de ajedrez femenil" tachada y el sello
 "ABANDONADA". Cierre en bucle: "Y así, sin que nadie se lo pidiera," → "La inteligencia artificial de Amazon…".
 **Dato verificado:** Reuters (Jeffrey Dastin, 10 de octubre de 2018). Desde 2014 Amazon probó un sistema para calificar currículums
 que aprendió de los que recibió en 10 años, casi todos de hombres; penalizaba los que decían "women's" (como "women's chess club

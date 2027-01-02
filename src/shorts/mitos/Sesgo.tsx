@@ -6,6 +6,7 @@ import { C, MONO } from "../../kit/theme";
 import { Corto, type EscenaCorta, linea } from "../../kit/corto";
 import { CentroSeguro } from "../../kit/zona";
 import { camaraEn } from "../../kit/three/Camara";
+import { G, rebote, resorte } from "../../kit/three/Fisica";
 import { LienzoCine, mano, colorSol } from "../../kit/three/Cine";
 import { useTexLetras } from "../../kit/three/Utileria";
 import { Etiqueta, Pop, Velo } from "../ciber/Llamada";
@@ -30,10 +31,6 @@ const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const suave = (x: number) => {
   const k = clamp01(x);
   return k * k * (3 - 2 * k);
-};
-const rebote = (x: number) => {
-  const k = clamp01(x);
-  return 1 - Math.cos(k * Math.PI * 2.5) * Math.exp(-k * 5) * (1 - k);
 };
 
 /** Momentos clave dentro de cada frase (segundos desde que empieza; salen de la transcripción). */
@@ -104,7 +101,7 @@ const dibujaCV = (linea: string, marca: boolean, tachada: boolean, sello?: strin
   }
   if (sello) {
     g.save();
-    g.translate(330, 700);
+    g.translate(330, 735);
     g.rotate(-0.12);
     g.font = '900 62px "Poppins"';
     const ws = g.measureText(sello).width;
@@ -129,28 +126,30 @@ const HojaCV: React.FC<{ linea: string; marca?: boolean; tachada?: boolean; sell
 };
 
 /** Sello de goma que baja sobre la hoja en el instante `en`. */
-const SelloGoma: React.FC<{ s: number; en: number; pos: [number, number, number] }> = ({ s, en, pos }) => {
+const SelloGoma: React.FC<{ s: number; en: number; pos: [number, number, number]; giro?: number; desde?: [number, number]; ancho?: number }> = ({ s, en, pos, giro = 0.15, desde = [1.55, 0.7], ancho = 0.96 }) => {
   const entra = suave((s - (en - 0.75)) / 0.4) * (1 - suave((s - en - 0.35) / 0.45));
   const baja = s < en ? 1 - suave((s - (en - 0.3)) / 0.3) : suave((s - en - 0.15) / 0.3);
-  const y = 0.02 + baja * 0.45 * entra;
-  const x = pos[0] + (1 - entra) * 1.55;
-  const z = pos[2] + (1 - entra) * 0.7;
+  // en reposo está sobre el escritorio (y = 0); al estampar, sobre la hoja (y = pos[1])
+  const y = entra * (pos[1] + baja * 0.35);
+  const x = pos[0] + (1 - entra) * desde[0];
+  const z = pos[2] + (1 - entra) * desde[1];
   return (
-    <group position={[x, pos[1] + y, z]} rotation={[0, 0.4, 0]}>
-      <mesh castShadow position={[0, 0.05, 0]}>
-        <boxGeometry args={[0.62, 0.1, 0.34]} />
+    // la cara de goma mide lo mismo que la marca impresa (0.96 × 0.26) y tiene su mismo ángulo
+    <group position={[x, y, z]} rotation={[0, giro, 0]}>
+      <mesh castShadow position={[0, 0.03, 0]}>
+        <boxGeometry args={[ancho, 0.06, 0.26]} />
         <meshStandardMaterial color={ROJO} roughness={0.5} />
       </mesh>
-      <mesh castShadow position={[0, 0.14, 0]}>
-        <boxGeometry args={[0.66, 0.08, 0.38]} />
-        <meshStandardMaterial color="#5c3a21" roughness={0.6} />
-      </mesh>
-      <mesh castShadow position={[0, 0.34, 0]}>
-        <cylinderGeometry args={[0.06, 0.08, 0.34, 14]} />
+      <mesh castShadow position={[0, 0.1, 0]}>
+        <boxGeometry args={[ancho + 0.06, 0.08, 0.32]} />
         <meshStandardMaterial color="#8a4b20" roughness={0.6} />
       </mesh>
-      <mesh castShadow position={[0, 0.56, 0]}>
-        <sphereGeometry args={[0.13, 18, 14]} />
+      <mesh castShadow position={[0, 0.27, 0]}>
+        <cylinderGeometry args={[0.05, 0.07, 0.26, 14]} />
+        <meshStandardMaterial color="#5c3a21" roughness={0.6} />
+      </mesh>
+      <mesh castShadow position={[0, 0.45, 0]}>
+        <sphereGeometry args={[0.11, 18, 14]} />
         <meshStandardMaterial color="#212529" roughness={0.4} />
       </mesh>
     </group>
@@ -176,8 +175,8 @@ const MesaCV: React.FC<{ s: number; selloEn: number }> = ({ s, selloEn }) => {
           <meshStandardMaterial color={k % 2 ? "#f8f9fa" : "#e9ecef"} roughness={0.9} />
         </mesh>
       ))}
-      <HojaCV key={marcado ? "m" : "n"} linea="Club de robótica|de mujeres" marca={s >= selloEn - 1.2} sello={marcado ? "PENALIZADO" : undefined} pos={[-0.2, 0.08, 0.1]} giro={-0.06} />
-      <SelloGoma s={s} en={selloEn} pos={[-0.15, 0.08, 0.82]} />
+      <HojaCV key={marcado ? "m" : "n"} linea="Club de robótica|de mujeres" marca={s >= selloEn - 1.2} sello={marcado ? "PENALIZADO" : undefined} pos={[-0.2, 0.062, 0.1]} giro={-0.06} />
+      <SelloGoma s={s} en={selloEn} pos={[-0.175, 0.063, 0.91]} />
     </group>
   );
 };
@@ -283,41 +282,75 @@ const Dibujo: React.FC<{ s: number; bigoteEn: number }> = ({ s, bigoteEn }) => {
         <planeGeometry args={[1.6, 2.05]} />
         <meshStandardMaterial map={tex} roughness={0.85} />
       </mesh>
-      <Crayola pos={[0.95, 0.06, -0.5]} color="#e03131" giro={0.4} />
-      <Crayola pos={[1.0, 0.06, -0.1]} color="#fcc419" giro={-0.3} />
-      <Crayola pos={[0.95 + (b ? 0 : Math.sin(s * 6) * 0.05), 0.06, 0.4]} color="#212529" giro={0.9} />
+      <Crayola pos={[0.95, 0.057, -0.5]} color="#e03131" giro={0.4} />
+      <Crayola pos={[1.0, 0.057, -0.1]} color="#fcc419" giro={-0.3} />
+      <Crayola pos={[0.95, 0.057, 0.4]} color="#212529" giro={0.9} />
     </group>
   );
 };
 
 /* ================= Balanza ================= */
 
+/** Balanza escolar de platillos: los platillos van sobre el brazo y siempre quedan horizontales.
+ *  Física: cada cubo azul cae con gravedad (rebote pequeño) y al tocar el platillo el brazo busca su nuevo
+ *  equilibrio con una oscilación amortiguada. Al inicio solo hay un cubo naranja: ese lado empieza abajo. */
+const CAIDA = 3.2; // altura desde la que cae cada cubo (unidades de escena, fuera de cuadro)
+const T_CAE = Math.sqrt((2 * CAIDA) / G);
+const LLEGA = (k: number) => 0.55 + k * 0.17; // instante en que el cubo k toca el platillo
+const angulo = (n: number) => 0.3 * ((n - 1) / (n + 1)); // + = baja el lado izquierdo (azul)
+const LADO = 1.2; // del pivote a cada platillo
+const ALTO_VASTAGO = 0.32;
+const CUBO = 0.2;
+
+const inclinacion = (s: number) => {
+  let a = angulo(0);
+  for (let k = 0; k < 9; k++) a += (angulo(k + 1) - angulo(k)) * resorte(s - LLEGA(k), 1.3, 3.2);
+  return a;
+};
+
+const Cubo: React.FC<{ color: string; pos: [number, number, number] }> = ({ color, pos }) => (
+  <mesh castShadow receiveShadow position={pos}>
+    <boxGeometry args={[CUBO, CUBO, CUBO]} />
+    <meshStandardMaterial color={color} roughness={0.5} />
+  </mesh>
+);
+
+const Platillo: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+  <group position={[x, y, 0]}>
+    {/* perno en la punta del brazo y vástago vertical */}
+    <mesh castShadow rotation={[Math.PI / 2, 0, 0]}>
+      <cylinderGeometry args={[0.05, 0.05, 0.16, 14]} />
+      <meshStandardMaterial color="#495057" metalness={0.6} roughness={0.35} />
+    </mesh>
+    <mesh castShadow position={[0, ALTO_VASTAGO / 2, 0]}>
+      <cylinderGeometry args={[0.035, 0.035, ALTO_VASTAGO, 12]} />
+      <meshStandardMaterial color="#fab005" metalness={0.6} roughness={0.35} />
+    </mesh>
+    <mesh castShadow receiveShadow position={[0, ALTO_VASTAGO, 0]}>
+      <cylinderGeometry args={[0.5, 0.44, 0.06, 32]} />
+      <meshStandardMaterial color="#fab005" metalness={0.6} roughness={0.35} />
+    </mesh>
+  </group>
+);
+
 const Balanza: React.FC<{ s: number }> = ({ s }) => {
-  const llenar = clamp01((s - 0.2) / 1.2);
-  const azules = Math.round(9 * llenar);
-  const inclina = 0.3 * suave((s - 0.4) / 1.4);
-  const plato = (lado: number) => [lado * 1.2 * Math.cos(inclina), 1.2 * lado * Math.sin(inclina)] as const;
-  const [lx, ly] = plato(-1);
-  const [rx, ry] = plato(1);
-  const cubos = (n: number, color: string) =>
-    Array.from({ length: n }).map((_, k) => (
-      <mesh key={k} castShadow position={[((k % 3) - 1) * 0.22, 0.13 + Math.floor(k / 3) * 0.22, 0]}>
-        <boxGeometry args={[0.2, 0.2, 0.2]} />
-        <meshStandardMaterial color={color} roughness={0.5} />
-      </mesh>
-    ));
+  const inclina = inclinacion(s);
+  const punta = (lado: number) => [lado * LADO * Math.cos(inclina), 0.85 + lado * LADO * Math.sin(inclina)] as const;
+  const [lx, ly] = punta(-1);
+  const [rx, ry] = punta(1);
+  const base = ALTO_VASTAGO + 0.03 + CUBO / 2; // centro de un cubo apoyado en el platillo
   return (
     <group position={[0, -0.6, 0]}>
       <mesh receiveShadow position={[0, -0.95, 0]}>
-        <boxGeometry args={[10, 0.1, 6]} />
+        <boxGeometry args={[30, 0.1, 30]} />
         <meshStandardMaterial color="#e8590c" roughness={0.6} />
       </mesh>
       <mesh receiveShadow position={[0, 1, -1.5]}>
         <boxGeometry args={[10, 8, 0.1]} />
         <meshStandardMaterial color={VIOLETA} roughness={0.8} />
       </mesh>
-      {/* base y poste */}
-      <mesh castShadow position={[0, -0.85, 0]}>
+      {/* base apoyada en el piso (su cara de abajo en y = −0.9) y poste */}
+      <mesh castShadow receiveShadow position={[0, -0.83, 0]}>
         <cylinderGeometry args={[0.5, 0.6, 0.14, 24]} />
         <meshStandardMaterial color="#343a40" metalness={0.5} roughness={0.4} />
       </mesh>
@@ -325,33 +358,37 @@ const Balanza: React.FC<{ s: number }> = ({ s }) => {
         <cylinderGeometry args={[0.07, 0.09, 1.7, 14]} />
         <meshStandardMaterial color="#fab005" metalness={0.6} roughness={0.35} />
       </mesh>
-      {/* brazo */}
+      {/* brazo que gira sobre el pivote */}
       <group position={[0, 0.85, 0]} rotation={[0, 0, inclina]}>
         <mesh castShadow>
-          <boxGeometry args={[2.6, 0.08, 0.1]} />
+          <boxGeometry args={[2 * LADO, 0.08, 0.1]} />
           <meshStandardMaterial color="#fab005" metalness={0.6} roughness={0.35} />
         </mesh>
+        {/* aguja que marca el equilibrio */}
+        <mesh castShadow position={[0, 0.2, 0.06]}>
+          <boxGeometry args={[0.03, 0.34, 0.02]} />
+          <meshStandardMaterial color={ROJO} roughness={0.5} />
+        </mesh>
       </group>
-      {(
-        [
-          [lx, ly, azules, AZUL],
-          [rx, ry, 1, NARANJA],
-        ] as const
-      ).map(([x, y, n, c], k) => (
-        <group key={k} position={[x, 0.85 + y - 0.75, 0]}>
-          {[-1, 1].map((l) => (
-            <mesh key={l} position={[l * 0.3, 0.38, 0]} rotation={[0, 0, -l * 0.38]}>
-              <cylinderGeometry args={[0.01, 0.01, 0.82, 6]} />
-              <meshStandardMaterial color="#495057" />
-            </mesh>
-          ))}
-          <mesh castShadow receiveShadow>
-            <cylinderGeometry args={[0.5, 0.42, 0.06, 28]} />
-            <meshStandardMaterial color="#fab005" metalness={0.6} roughness={0.35} />
-          </mesh>
-          {cubos(n, c)}
-        </group>
-      ))}
+      <mesh castShadow position={[0, 0.85, 0.06]} rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[0.07, 0.07, 0.08, 16]} />
+        <meshStandardMaterial color="#343a40" metalness={0.6} roughness={0.35} />
+      </mesh>
+      <Platillo x={lx} y={ly} />
+      <Platillo x={rx} y={ry} />
+      {/* cubo naranja: ya está en el platillo derecho desde el principio */}
+      <group position={[rx, ry, 0]}>
+        <Cubo color={NARANJA} pos={[0, base, 0]} />
+      </group>
+      {/* cubos azules: caen uno por uno y se apilan de 3 en 3 */}
+      <group position={[lx, ly, 0]}>
+        {Array.from({ length: 9 }).map((_, k) => {
+          const t = s - (LLEGA(k) - T_CAE);
+          if (t < 0) return null;
+          const alto = rebote(t, CAIDA, 0.12);
+          return <Cubo key={k} color={AZUL} pos={[((k % 3) - 1) * 0.22, base + Math.floor(k / 3) * CUBO + alto, 0]} />;
+        })}
+      </group>
     </group>
   );
 };
@@ -436,6 +473,8 @@ const MesaAjedrez: React.FC<{ s: number; capitana: number; abandono: number }> =
     <group>
       <Escritorio color="#862e9c" />
       <HojaCV key={`${tachada}${sello}`} linea="Capitana del club|de ajedrez femenil" marca={s >= capitana} tachada={tachada} sello={sello} pos={[-0.25, 0.012, 0]} giro={0.05} />
+      {/* entra desde abajo a la derecha, lejos de la reina */}
+      <SelloGoma s={s} en={abandono} pos={[-0.15, 0.013, 0.82]} giro={0.23} ancho={1.1} desde={[1.6, 1.15]} />
       <group scale={0.75}>
         <Reina pos={[1.15, 0, 1.2]} />
       </group>
@@ -546,8 +585,8 @@ const Concepto = () => {
   const cam = mano(
     camaraEn(
       [
-        [0, { pos: [0.3, -0.6, 10.5], mira: [0.3, -1.35, 0], fov: 40 }],
-        [DUR.q3, { pos: [0.3, -0.65, 10.0], mira: [0.3, -1.35, 0], fov: 40 }],
+        [0, { pos: [0.3, 0.2, 11.0], mira: [0.3, -0.55, 0], fov: 40 }],
+        [DUR.q3, { pos: [0.3, 0.15, 10.6], mira: [0.3, -0.55, 0], fov: 40 }],
       ],
       s,
     ),
@@ -573,7 +612,9 @@ const Concepto = () => {
       </CentroSeguro>
       <Velo alto={300} abajo />
       <Fuente>Ejemplo simplificado</Fuente>
-      <Sfx src="whoosh.wav" at={12} volume={0.25} />
+      {Array.from({ length: 9 }).map((_, k) => (
+        <Sfx key={k} src="tick.wav" at={Math.round(LLEGA(k) * 30)} volume={0.16} />
+      ))}
     </>
   );
 };
@@ -639,7 +680,7 @@ const Ejemplo2 = () => {
         )}
       </CentroSeguro>
       <Velo alto={300} abajo />
-      <Fuente>Reuters, 10 de octubre de 2018</Fuente>
+      <Fuente top={1205}>Reuters, 10 de octubre de 2018</Fuente>
       <Sfx src="error.wav" at={Math.round((T.q5.capitana + 0.8) * 30)} volume={0.25} />
       <Sfx src="boom.wav" at={Math.round(T.q5.abandono * 30)} volume={0.3} />
     </>
@@ -686,4 +727,3 @@ export const SesgoCorto: React.FC = () => <Corto short={S} escenas={ESCENAS} ace
 /** Fondo de la miniatura: el currículum con el sello. */
 export const LienzoSesgo: React.FC = () => <LienzoCV s={6} d={1} selloEn={0.5} />;
 
-export { rebote };
